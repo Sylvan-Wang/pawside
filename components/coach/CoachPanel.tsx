@@ -5,6 +5,7 @@ import { splitLinks } from '@/lib/coach-chat/links'
 import { dateHeading, newClientId, replaceCard } from '@/lib/coach-chat/client'
 import type { CardView, ChatMessageView } from '@/lib/coach-chat/types'
 import { addPhoto } from '@/lib/photos/client'
+import { isPhotoAlbumEnabled } from '@/lib/photos/flag'
 import { CATEGORY_LABEL, MAX_PHOTOS_PER_PICK, PICKABLE_CATEGORIES, type PhotoCategory, type PhotoView } from '@/lib/photos/constants'
 import { mergeTimeline } from '@/lib/photos/timeline'
 import { dayCacheKeys, formatLocalDateKey } from '@/lib/utils'
@@ -16,7 +17,8 @@ type UiMessage = ChatMessageView & {
   retry?: { clientMessageId: string; text: string; answer?: { draftId: string; optionIndex: number } }
 }
 
-const INTRO = '嗨，我是小爪。说一句就能记饮食、运动和体重，也可以问我吃什么。照片可以存进你的相册。'
+const albumEnabled = isPhotoAlbumEnabled()
+const INTRO = `嗨，我是小爪。说一句就能记饮食、运动和体重，也可以问我吃什么。${albumEnabled ? '照片可以存进你的相册。' : ''}`
 
 /** A photo sent in this chat. Local ones are still uploading (or failed, kept for a retry with the same id). */
 type ChatPhoto = PhotoView & { local?: 'uploading' | 'failed'; file?: Blob; clientRequestId?: string }
@@ -117,10 +119,12 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
     if (!history.ok) { setNotice(history.message); setState('error'); return }
     // Photos sent in this chat live in the album; a failure here only hides them from the chat.
     const oldest = history.data.messages[0]?.created_at
-    const album = await api<{ photos: PhotoView[] }>(
-      `/api/photos?conversation_id=${conversation.data.conversation_id}&limit=100${history.data.has_more && oldest ? `&after=${encodeURIComponent(oldest)}` : ''}`,
-    )
-    setPhotos(album.ok ? album.data.photos : [])
+    const album = albumEnabled
+      ? await api<{ photos: PhotoView[] }>(
+        `/api/photos?conversation_id=${conversation.data.conversation_id}&limit=100${history.data.has_more && oldest ? `&after=${encodeURIComponent(oldest)}` : ''}`,
+      )
+      : null
+    setPhotos(album?.ok ? album.data.photos : [])
     const status = await api<{ photo_recognition?: boolean }>('/api/coach/status')
     setCanRecognize(status.ok && status.data.photo_recognition === true)
     setConversationId(conversation.data.conversation_id)
@@ -153,10 +157,12 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
     )
     if (!older.ok) { setNotice(older.message); return }
     const newOldest = older.data.messages[0]?.created_at
-    const olderPhotos = await api<{ photos: PhotoView[] }>(
-      `/api/photos?conversation_id=${conversationId}&limit=100&before=${encodeURIComponent(first.created_at)}${older.data.has_more && newOldest ? `&after=${encodeURIComponent(newOldest)}` : ''}`,
-    )
-    if (olderPhotos.ok) setPhotos((current) => [...olderPhotos.data.photos, ...current])
+    const olderPhotos = albumEnabled
+      ? await api<{ photos: PhotoView[] }>(
+        `/api/photos?conversation_id=${conversationId}&limit=100&before=${encodeURIComponent(first.created_at)}${older.data.has_more && newOldest ? `&after=${encodeURIComponent(newOldest)}` : ''}`,
+      )
+      : null
+    if (olderPhotos?.ok) setPhotos((current) => [...olderPhotos.data.photos, ...current])
     setMessages((current) => [...older.data.messages, ...current])
     setHasMore(older.data.has_more)
   }
@@ -515,16 +521,20 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
           ))}
         </div>
         <div className="flex items-end gap-2">
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden onChange={onPick} />
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            disabled={state !== 'ready' || uploading}
-            aria-label="上传照片"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-gray-200 text-lg disabled:opacity-40"
-          >
-            📷
-          </button>
+          {albumEnabled && (
+            <>
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden onChange={onPick} />
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                disabled={state !== 'ready' || uploading}
+                aria-label="上传照片"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-gray-200 text-lg disabled:opacity-40"
+              >
+                📷
+              </button>
+            </>
+          )}
           <textarea
             ref={inputRef}
             value={text}
