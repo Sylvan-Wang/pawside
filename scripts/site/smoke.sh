@@ -21,7 +21,10 @@ check() {
 sitemap=$(curl -sS -L --max-time 30 --retry 2 --retry-delay 5 "$SITE/sitemap.xml") || { echo "FAIL 拿不到 $SITE/sitemap.xml"; exit 1; }
 urls=$(printf '%s' "$sitemap" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//')
 if [ -z "$urls" ]; then
-  echo "FAIL sitemap 里没有任何 <loc>"
+  echo "FAIL sitemap 里没有任何 <loc>。响应开头："
+  printf '%s' "$sitemap" | head -c 600
+  echo
+  curl -sS -L -o /dev/null -D - --max-time 30 "$SITE/sitemap.xml" | grep -iE '^(HTTP|content-type|server|location)' || true
   exit 1
 fi
 
