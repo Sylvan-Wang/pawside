@@ -1,0 +1,20 @@
+# 官网冒烟检查：每天北京时间 8:23 请求 paw-side.com 的 sitemap 和其中每个页面，非 200 就失败；
+# 并检查仓库里的指南是否都已出现在线上 sitemap。例程环境连不上官网，早 9:30 的执行场读这里的结果。
+name: Site smoke
+
+on:
+  schedule:
+    - cron: "23 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live site
+        run: bash scripts/site/smoke.sh
