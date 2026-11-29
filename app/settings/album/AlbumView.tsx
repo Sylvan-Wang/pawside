@@ -32,7 +32,7 @@ function formatDate(date: string) {
   return `${m}月${d}日`
 }
 
-export default function AlbumPage() {
+export default function AlbumView() {
   const { show, ToastEl } = useToast()
   const [tab, setTab] = useState<Tab>('all')
   const [photos, setPhotos] = useState<PhotoView[]>([])

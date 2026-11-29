@@ -58,7 +58,7 @@ export const SITE_FEATURES: SiteFeature[] = [
     summary: '在小爪里或相册页上传照片，按身体记录、饮食、报告海报、其他分类存放。只存不看，不发给 AI。',
     status: 'planned',
     public: false,
-    heldBackBecause: '线上 Supabase 还没跑迁移、没实测上传；报告海报还没有生成功能。上线并实测后改成 live 再考虑对外',
+    heldBackBecause: '线上 Supabase 还没跑迁移、没实测上传，入口在开关 NEXT_PUBLIC_PHOTO_ALBUM 后（默认关）；报告海报还没有生成功能。上线并实测后改成 live 再考虑对外',
   },
   {
     id: 'data-control',
