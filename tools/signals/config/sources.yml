@@ -42,17 +42,19 @@ app_store_apps:
 
 # 行业新闻 RSS（只保留命中任一关键词的条目）
 news_feeds:
+  # 2026-11-30 换关键词（#113 周二任务）：下面 5 个来源 11-16 起两周 0 条——抓取正常，但最近 48 小时里命中关键词的为空。
+  # 通用科技站的总 RSS 健身内容太少，改成 Google News 按站点搜；Google News 的搜索词放宽到具体的产品说法。
   - {name: Product Hunt, url: "https://www.producthunt.com/feed"}
-  - {name: Google News 健身App, url: "https://news.google.com/rss/search?q=fitness+app+OR+AI+workout&hl=en-US&gl=US&ceid=US:en"}
-  - {name: Google News 健身App 中文, url: "https://news.google.com/rss/search?q=%E5%81%A5%E8%BA%ABApp+OR+AI%E5%81%A5%E8%BA%AB&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"}
-  - {name: TechCrunch, url: "https://techcrunch.com/feed/"}
-  - {name: The Verge, url: "https://www.theverge.com/rss/index.xml"}
+  - {name: Google News 健身App, url: "https://news.google.com/rss/search?q=%22fitness+app%22+OR+%22workout+app%22+OR+%22calorie+tracking%22+OR+%22calorie+counter%22+OR+%22AI+personal+trainer%22+OR+%22strength+training+app%22+OR+%22nutrition+app%22&hl=en-US&gl=US&ceid=US:en"}
+  - {name: Google News 健身App 中文, url: "https://news.google.com/rss/search?q=%E5%81%A5%E8%BA%ABApp+OR+AI%E5%81%A5%E8%BA%AB+OR+%E5%81%A5%E8%BA%AB%E8%BD%AF%E4%BB%B6+OR+%E5%87%8F%E8%84%82App+OR+%E5%8D%A1%E8%B7%AF%E9%87%8C&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"}
+  - {name: TechCrunch, url: "https://news.google.com/rss/search?q=site:techcrunch.com+fitness+OR+workout+OR+nutrition+OR+%22health+app%22&hl=en-US&gl=US&ceid=US:en"}
+  - {name: The Verge, url: "https://news.google.com/rss/search?q=site:theverge.com+fitness+OR+workout+OR+%22health+app%22+OR+%22fitness+tracker%22&hl=en-US&gl=US&ceid=US:en"}
 # Hacker News 搜索词（AI 健身产品、出海独立开发者的讨论）
 # 只抓主帖，且每个词都要出现在标题里；主帖少，所以多回看几天、多放几个词
 hn_queries: ["fitness app", "workout app", "AI personal trainer", "calorie tracking", "calorie counter", "habit app", "habit tracker", "health app", "strength training", "weight loss app", "nutrition app"]
 hn_lookback_hours: 72
 
-news_keywords: [fitness, 健身, 减脂, 增肌, "AI 教练", workout app, workout, "personal trainer", nutrition, "calorie", strava, whoop, peloton, fitbod, myfitnesspal, "health app"]
+news_keywords: [fitness, 健身, 减脂, 增肌, "AI 教练", workout app, workout, "personal trainer", nutrition, "calorie", 卡路里, 健身软件, "fitness tracker", strava, whoop, peloton, fitbod, myfitnesspal, hevy, macrofactor, "health app"]
 
 # 命中这些词的内容直接丢弃（伤病、医疗、进食障碍：不是我们的服务对象，也不拿来做增长）
 exclusion_keywords: [eating disorder, anorexia, bulimia, "self harm", suicide, pregnant, pregnancy, steroid, sarms, injury lawsuit]
