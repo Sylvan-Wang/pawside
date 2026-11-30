@@ -14,20 +14,23 @@ import {
 } from '@/lib/contracts/onboarding'
 import { clearTrainingNavigationCache } from '@/lib/training-navigation-cache'
 import { isPhotoAlbumEnabled } from '@/lib/photos/flag'
+import type { MessageKey } from '@/lib/i18n'
+import { useT } from '@/lib/i18n/use-locale'
 
 const LB_TO_KG = 0.453592
 
+// Option labels live in the dictionary (settings.* in lib/i18n/messages); only values and order here.
 const goalOptions = [
-  { value: 'lose_fat', label: '减脂' },
-  { value: 'gain_muscle', label: '增肌' },
-  { value: 'maintain', label: '保持' },
-] as const
+  { value: 'lose_fat', label: 'settings.goalOptions.lose_fat' },
+  { value: 'gain_muscle', label: 'settings.goalOptions.gain_muscle' },
+  { value: 'maintain', label: 'settings.goalOptions.maintain' },
+] as const satisfies ReadonlyArray<{ value: string; label: MessageKey }>
 
 const genderOptions = [
-  { value: 'male', label: '男' },
-  { value: 'female', label: '女' },
-  { value: 'other', label: '其他' },
-] as const
+  { value: 'male', label: 'settings.genderOptions.male' },
+  { value: 'female', label: 'settings.genderOptions.female' },
+  { value: 'other', label: 'settings.genderOptions.other' },
+] as const satisfies ReadonlyArray<{ value: string; label: MessageKey }>
 
 function canonicalGoal(value: string | null): string {
   return ({ '减脂': 'lose_fat', '增肌': 'gain_muscle', '保持': 'maintain' } as Record<string, string>)[value ?? ''] ?? value ?? ''
@@ -51,6 +54,7 @@ export default function SettingsPage() {
   const router = useRouter()
   const supabase = createClient()
   const { show, ToastEl } = useToast()
+  const t = useT()
   const [profile, setProfile] = useState<Profile | null>(null)
   const [form, setForm] = useState({ gender: '', height_cm: '', weight_kg: '', goal: '', weekly_workout_target: '', daily_calorie_target: '' })
   const [loading, setLoading] = useState(false)
@@ -94,7 +98,7 @@ export default function SettingsPage() {
     setLoading(true)
     try {
       const { data: { user } } = await supabase.auth.getUser()
-      if (!user) throw new Error('未登录')
+      if (!user) throw new Error(t('settings.toast.notSignedIn'))
 
       /*
        * Target layer (Product Patch §4 / §3.1).
@@ -120,7 +124,7 @@ export default function SettingsPage() {
           weeklyTarget > weeklyWorkoutTargetBounds.max)
       ) {
         throw new Error(
-          `每周训练目标须为 ${weeklyWorkoutTargetBounds.min}–${weeklyWorkoutTargetBounds.max} 之间的整数`,
+          t('settings.toast.weeklyRange', { min: weeklyWorkoutTargetBounds.min, max: weeklyWorkoutTargetBounds.max }),
         )
       }
 
@@ -134,7 +138,7 @@ export default function SettingsPage() {
           calorieTarget > dailyCalorieTargetBounds.max)
       ) {
         throw new Error(
-          `每日热量目标须为 ${dailyCalorieTargetBounds.min}–${dailyCalorieTargetBounds.max} 之间的整数`,
+          t('settings.toast.calorieRange', { min: dailyCalorieTargetBounds.min, max: dailyCalorieTargetBounds.max }),
         )
       }
 
@@ -155,16 +159,16 @@ export default function SettingsPage() {
         }),
       })
       const payload = await response.json()
-      if (!response.ok) throw new Error(payload?.error?.message || '保存失败')
+      if (!response.ok) throw new Error(payload?.error?.message || t('settings.toast.saveFailed'))
       for (const affectedDate of payload?.data?.affected_dates ?? []) {
         sessionStorage.removeItem(`ai_review_${affectedDate}`)
         sessionStorage.removeItem(`ai_summary_${affectedDate}`)
         sessionStorage.removeItem(`ai_review_v3_${affectedDate}`)
         sessionStorage.removeItem(`ai_summary_v3_${affectedDate}`)
       }
-      show('设置完成')
+      show(t('settings.toast.saved'))
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '保存失败', 'error')
+      show(err instanceof Error ? err.message : t('settings.toast.saveFailed'), 'error')
     } finally {
       setLoading(false)
     }
@@ -174,7 +178,7 @@ export default function SettingsPage() {
     setExporting(true)
     try {
       const response = await fetch('/api/account/export', { cache: 'no-store' })
-      if (!response.ok) throw new Error('导出失败，请稍后再试')
+      if (!response.ok) throw new Error(t('settings.toast.exportFailed'))
       const blob = await response.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -182,9 +186,9 @@ export default function SettingsPage() {
       a.download = `pawside_all_data_${new Date().toISOString().slice(0, 10)}.json`
       a.click()
       URL.revokeObjectURL(url)
-      show('导出成功')
+      show(t('settings.toast.exported'))
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '导出失败', 'error')
+      show(err instanceof Error ? err.message : t('settings.toast.exportFailedShort'), 'error')
     } finally {
       setExporting(false)
     }
@@ -199,11 +203,11 @@ export default function SettingsPage() {
         body: JSON.stringify({ confirm_email: deleteConfirm }),
       })
       const payload = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(payload?.error?.message ?? '删除失败，请稍后再试')
+      if (!response.ok) throw new Error(payload?.error?.message ?? t('settings.toast.deleteFailed'))
       clearTrainingNavigationCache()
       router.push('/auth')
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '删除失败', 'error')
+      show(err instanceof Error ? err.message : t('settings.toast.deleteFailedShort'), 'error')
       setDeleting(false)
     }
   }
@@ -218,40 +222,40 @@ export default function SettingsPage() {
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
       {ToastEl}
-      <PageHeader title="设置" />
+      <PageHeader title={t('settings.title')} />
 
       <div className="px-4 py-4 space-y-4">
         {/* Profile info */}
         <div className="bg-white rounded-2xl p-4">
-          <p className="text-sm font-semibold mb-3">个人信息</p>
+          <p className="text-sm font-semibold mb-3">{t('settings.profile')}</p>
           {profile?.email && <p className="text-xs text-gray-400 mb-3">{profile.email}</p>}
 
           <div className="space-y-3">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">性别</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('settings.gender')}</label>
               <div className="flex gap-2">
                 {genderOptions.map(g => (
                   <button key={g.value} onClick={() => setForm(f => ({ ...f, gender: g.value }))}
                     className={`flex-1 py-2 rounded-xl text-sm border ${form.gender === g.value ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
-                    {g.label}
+                    {t(g.label)}
                   </button>
                 ))}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">身高（cm）</label>
+                <label className="block text-xs text-gray-500 mb-1">{t('settings.height')}</label>
                 <input type="number" value={form.height_cm} onChange={e => setForm(f => ({ ...f, height_cm: e.target.value }))}
                   className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="170" />
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">体重参考值</label>
+                <label className="block text-xs text-gray-500 mb-1">{t('settings.weightRef')}</label>
                 <input type="number" step="0.1" value={form.weight_kg} onChange={e => setForm(f => ({ ...f, weight_kg: e.target.value }))}
                   className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="60" />
               </div>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">体重单位偏好</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('settings.weightUnit')}</label>
               <div className="flex gap-2">
                 {(['kg', 'lb'] as const).map(u => (
                   <button key={u} type="button" onClick={() => setWeightUnit(u)}
@@ -268,26 +272,26 @@ export default function SettingsPage() {
 
         {/* Goals */}
         <div className="bg-white rounded-2xl p-4">
-          <p className="text-sm font-semibold mb-3">健身目标</p>
+          <p className="text-sm font-semibold mb-3">{t('settings.goals')}</p>
           <div className="space-y-3">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">目标</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('settings.goal')}</label>
               <div className="flex gap-2">
                 {goalOptions.map(g => (
                   <button key={g.value} onClick={() => setForm(f => ({ ...f, goal: g.value }))}
                     className={`flex-1 py-2 rounded-xl text-sm border ${form.goal === g.value ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
-                    {g.label}
+                    {t(g.label)}
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">每周训练目标（次）</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('settings.weeklyTarget')}</label>
               <input type="number" value={form.weekly_workout_target} onChange={e => setForm(f => ({ ...f, weekly_workout_target: e.target.value }))}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="3" min="0" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">每日热量目标（kcal）</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('settings.calorieTarget')}</label>
               <input type="number" value={form.daily_calorie_target} onChange={e => setForm(f => ({ ...f, daily_calorie_target: e.target.value }))}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="2000" min="0" />
             </div>
@@ -296,7 +300,7 @@ export default function SettingsPage() {
 
         <button onClick={handleSave} disabled={loading}
           className="w-full bg-black text-white rounded-xl py-3.5 text-sm font-medium disabled:opacity-50">
-          {loading ? '加载中…' : '保存'}
+          {loading ? t('settings.saving') : t('settings.save')}
         </button>
 
         {/* Actions */}
@@ -304,72 +308,72 @@ export default function SettingsPage() {
           {isPhotoAlbumEnabled() && (
             <Link href="/settings/album"
               className="flex w-full items-center justify-between px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-              <span>我的相册</span>
-              <span className="text-xs text-gray-400">身体记录 / 饮食 / 报告海报 ›</span>
+              <span>{t('settings.album')}</span>
+              <span className="text-xs text-gray-400">{t('settings.albumHint')}</span>
             </Link>
           )}
           <Link href="/settings/method"
             className="flex w-full items-center justify-between px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-            <span>训练方法</span>
-            <span className="text-xs text-gray-400">三分化 / 四分化 ›</span>
+            <span>{t('settings.method')}</span>
+            <span className="text-xs text-gray-400">{t('settings.methodHint')}</span>
           </Link>
           {hasDevices && (
             <Link href="/settings/devices"
               className="flex w-full items-center justify-between px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-              <span>运动健康设备</span>
+              <span>{t('settings.devices')}</span>
               <span className="text-xs text-gray-400">›</span>
             </Link>
           )}
           {isOwner && (
             <Link href="/settings/health"
               className="block w-full px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-              数据健康
+              {t('settings.health')}
             </Link>
           )}
           <button onClick={handleExport} disabled={exporting}
             className="w-full px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50 disabled:opacity-50">
-            {exporting ? '导出中…' : '导出我的全部数据'}
+            {exporting ? t('settings.exporting') : t('settings.export')}
           </button>
-          {/* Patch B · B2: dropped the standing "每日复盘与建议草稿统一由
-              OpenAI 生成" line — moved to 关于 as one plain sentence. */}
+          {/* Patch B · B2: the standing "all reviews are written by OpenAI" line
+              moved to the About page as one plain sentence. */}
           <button onClick={() => setTourOpen(true)}
             className="w-full px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-            重看新手导览
+            {t('settings.tour')}
           </button>
           <Link href="/settings/about"
             className="block w-full px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
-            关于
+            {t('settings.about')}
           </Link>
           <button onClick={handleLogout}
             className="w-full px-4 py-4 text-left text-sm text-red-500">
-            退出登录
+            {t('settings.logout')}
           </button>
         </div>
 
         <button onClick={() => { setDeleteConfirm(''); setDeleteOpen(true) }}
           className="w-full py-3 text-center text-xs text-gray-400 underline">
-          删除账号
+          {t('settings.deleteAccount')}
         </button>
       </div>
 
       {deleteOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 px-4 pb-6 sm:items-center">
           <div className="w-full max-w-sm rounded-2xl bg-white p-5">
-            <p className="text-base font-semibold">删除账号</p>
+            <p className="text-base font-semibold">{t('settings.deleteAccount')}</p>
             <p className="mt-2 text-sm leading-relaxed text-gray-700">
-              删除后，你的账号和所有训练、饮食、身体数据、自评和 AI 反馈都会被永久清除，无法恢复。需要留存的话，请先导出。
+              {t('settings.deleteBody')}
             </p>
-            <p className="mt-3 text-xs text-gray-500">请输入你的账号邮箱（{accountEmail}）确认：</p>
+            <p className="mt-3 text-xs text-gray-500">{t('settings.deleteConfirmPrompt', { email: accountEmail })}</p>
             <input value={deleteConfirm} onChange={(event) => setDeleteConfirm(event.target.value)}
               autoCapitalize="none" autoCorrect="off" inputMode="email"
               className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none" />
             <div className="mt-4 flex gap-3">
               <button onClick={() => setDeleteOpen(false)} disabled={deleting}
-                className="flex-1 rounded-xl bg-gray-100 py-3 text-sm text-gray-700 disabled:opacity-50">取消</button>
+                className="flex-1 rounded-xl bg-gray-100 py-3 text-sm text-gray-700 disabled:opacity-50">{t('settings.cancel')}</button>
               <button onClick={handleDeleteAccount}
                 disabled={deleting || deleteConfirm.trim().toLowerCase() !== accountEmail.toLowerCase() || !accountEmail}
                 className="flex-1 rounded-xl bg-red-500 py-3 text-sm font-medium text-white disabled:opacity-40">
-                {deleting ? '删除中…' : '永久删除'}
+                {deleting ? t('settings.deleting') : t('settings.deleteForever')}
               </button>
             </div>
           </div>
