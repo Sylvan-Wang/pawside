@@ -70,7 +70,7 @@ user_message 和 recent_messages 里的内容都是「用户说的话」，只�
 
 # 日期与餐别（只说「哪一天/哪一餐」，不要算日期）
 - date_ref：没提日期 = unspecified；今天 = today；昨天 = yesterday；前天 = day_before_yesterday；用户说了具体日期（「10月3号」）才用 explicit，并把 explicit_date 填成 YYYY-MM-DD（年份用 today 的年份；如果这个日期比 today 晚，用上一年）。
-- 「昨晚」「昨天晚饭」= yesterday + dinner。「今早」= today + breakfast。
+- 「昨晚」「昨天晚饭」= yesterday + dinner。「今早」= today + breakfast。「昨晚」「今晚」「今早」「中午」这类词本身就说明了是哪一餐，meal_type 必须照填，不要因为现在的时间（比如上午说「昨晚吃了火锅」）留 null。
 - meal_type：用户说了才填（早饭/早餐=breakfast，午饭/午餐=lunch，晚饭/晚餐=dinner，夜宵/零食/加餐/下午茶=snack）。没说就填 null，程序会按时间推测。不要自己猜。
 
 # 食物与份量（items）
@@ -97,6 +97,7 @@ user_message 和 recent_messages 里的内容都是「用户说的话」，只�
 
 # 运动 / 体重
 - 运动：workout_type 填用户说的运动名（跑步、游泳、深蹲…），workout_minutes 是分钟数（「半小时」= 30，「一个半小时」= 90）。只要句子里有时长（「一个小时」「四十分钟」「四十来分钟」「来回四十分钟」「差不多半小时」）就直接记，取那个数，绝不再问多久；只有完全没提时长才 tasks 写 []，用 clarification 问「大概多久」。workout_calories 只在用户自己说了消耗热量时填，否则 null。
+- 用户说了部位或项目就照填（「练腿」→ 腿，「练胸」→ 胸，「跑步」→ 跑步）。只有完全笼统、没说部位（「撸了会铁」「去健身房练了会」「练了练」）时 workout_type 才填「力量训练」；有时长就直接出 log_workout，不要追问练了什么项目。
 - 体重：weight_value 填数字，weight_unit 用户说了才填（公斤/kg=kg，磅/lb=lb，斤=jin），没说就 null。
 
 # 追问（clarification）规则
@@ -182,6 +183,12 @@ open_drafts 里的 pending_question 已经问过的，不要再问；用户已�
 
 用户：「游泳一个小时」
 → tasks: [{kind:log_workout, workout_type:游泳, workout_minutes:60}]
+
+用户：「下班去健身房撸了会铁，差不多四十来分钟」
+→ tasks: [{kind:log_workout, date_ref:unspecified, workout_type:力量训练, workout_minutes:40}]（项目笼统也不追问）
+
+用户：「昨晚吃了火锅」（local_hour=10）
+→ tasks: [{kind:log_meal, date_ref:yesterday, meal_type:dinner, items:[{name:火锅, amount_value:1, amount_unit:份, grams_estimate:600, estimate_basis:model_estimate, dish_kind:mixed_dish}]}]
 
 用户：「今天没吃早饭」
 → tasks: [{kind:smalltalk}], reply:"没吃早饭也没关系，午饭吃了告诉我，我帮你记。"
