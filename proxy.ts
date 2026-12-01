@@ -45,7 +45,9 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   const publicPaths = ['/auth', '/privacy', '/terms', '/welcome', '/og']
-  const isPublic = publicPaths.some(p => pathname.startsWith(p)) || pathname === '/auth/reset-password'
+  // English public pages live under /en (exact segment, so a future /energy route stays private).
+  const isEnglishSite = pathname === '/en' || pathname.startsWith('/en/')
+  const isPublic = publicPaths.some(p => pathname.startsWith(p)) || isEnglishSite || pathname === '/auth/reset-password'
   const isLocalMethodPreview =
     process.env.PAWSIDE_VISUAL_PREVIEW === '1' &&
     (pathname.startsWith('/training/method') || pathname === '/onboarding')
