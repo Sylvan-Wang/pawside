@@ -94,3 +94,13 @@ export function applyFoodEdit(item: EditableFood, key: keyof EditableFood, value
   }
   return next
 }
+
+/**
+ * 记饮食页（app/food）从历史一键带入的一行（#40）：没有每 100 g 的基准，但有当时的
+ * 「重量 + 营养」。改重量时按同一个比例换算；没有基准或重量不是正数时返回 null，营养不动。
+ */
+export function rescaleHistoryRow(basis: NutritionBasis | null | undefined, weight: string) {
+  const value = toNumber(weight)
+  if (!basis || value === null || value <= 0) return null
+  return rescaleNutrition(basis, value)
+}
