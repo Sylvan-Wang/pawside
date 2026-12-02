@@ -6,6 +6,7 @@ import { getWeekStartKey, shiftDateKey, today } from '@/lib/utils'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { CatNote } from '@/components/CatMascot'
+import { useT } from '@/lib/i18n/use-locale'
 import {
   Bar,
   BarChart,
@@ -88,15 +89,6 @@ interface WeeklyAggregate {
   }>
 }
 
-/** Descriptive, non-clinical trend wording. Mirrors lib/nutrition/trend.ts. */
-const TREND_TEXT: Record<TrendResult['direction'], string> = {
-  increasing: '上升',
-  decreasing: '下降',
-  stable: '基本稳定',
-  volatile: '波动较大',
-  insufficient: '数据不足',
-}
-
 const TREND_CLASS: Record<TrendResult['direction'], string> = {
   increasing: 'text-gray-900',
   decreasing: 'text-gray-900',
@@ -116,6 +108,9 @@ function dayLabel(date: string): string {
 
 export default function WeeklyPage() {
   const router = useRouter()
+  const t = useT()
+  // Descriptive, non-clinical trend wording (weekly.trendText). Mirrors lib/nutrition/trend.ts.
+  const trendText = (direction: TrendResult['direction']) => t(`weekly.trendText.${direction}`)
   const [weekOffset, setWeekOffset] = useState(0)
   const [data, setData] = useState<WeeklyAggregate | null>(null)
   const [loading, setLoading] = useState(true)
@@ -127,7 +122,7 @@ export default function WeeklyPage() {
 
       const response = await fetch(`/api/weekly-log?week_start=${ws}`, { cache: 'no-store' })
       if (response.status === 401) { router.push('/auth'); return }
-      if (!response.ok) throw new Error('读取失败')
+      if (!response.ok) throw new Error(t('weekly.loadFailed'))
       const payload = await response.json()
       setData(payload.data)
     } catch (reason) {
@@ -136,17 +131,17 @@ export default function WeeklyPage() {
     } finally {
       setLoading(false)
     }
-  }, [router])
+  }, [router, t])
 
   useEffect(() => { void Promise.resolve().then(() => load(weekOffset)) }, [load, weekOffset])
 
   const weekLabel = weekOffset === 0
-    ? '本周'
+    ? t('weekly.thisWeek')
     : weekOffset === 1
-      ? '上周'
+      ? t('weekly.lastWeek')
       : data
-        ? `${data.week_start.slice(5)} 那周`
-        : `${weekOffset} 周前`
+        ? t('weekly.weekOf', { date: data.week_start.slice(5) })
+        : t('weekly.weeksAgo', { n: weekOffset })
 
   const weightSeries = (data?.body.weight_rolling_7d ?? []).map((point) => ({
     day: dayLabel(point.date),
@@ -159,61 +154,61 @@ export default function WeeklyPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      <PageHeader title="周报" back />
+      <PageHeader title={t('weekly.title')} back />
 
       <div className="px-4 py-4 space-y-4">
         {/* Week navigation */}
         <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-3">
           <button onClick={() => setWeekOffset((value) => value + 1)}
-            className="text-sm text-gray-500">← 上一周</button>
+            className="text-sm text-gray-500">{t('weekly.prev')}</button>
           <p className="text-sm font-semibold">{weekLabel}</p>
           <button onClick={() => setWeekOffset((value) => Math.max(0, value - 1))}
             disabled={weekOffset === 0}
-            className="text-sm text-gray-500 disabled:opacity-30">下一周 →</button>
+            className="text-sm text-gray-500 disabled:opacity-30">{t('weekly.next')}</button>
         </div>
 
-        {loading && <p className="text-center text-sm text-gray-400 py-8">加载中…</p>}
+        {loading && <p className="text-center text-sm text-gray-400 py-8">{t('weekly.loading')}</p>}
 
         {!loading && data && (
           <>
             {/* Hero summary */}
             <div className="bg-white rounded-2xl p-4">
-              <h2 className="text-sm font-semibold mb-3">本周概览</h2>
+              <h2 className="text-sm font-semibold mb-3">{t('weekly.overview')}</h2>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-xs text-gray-400">训练次数</p>
-                  <p className="text-sm font-semibold">{data.training.workout_count} 次</p>
+                  <p className="text-xs text-gray-400">{t('weekly.workoutCount')}</p>
+                  <p className="text-sm font-semibold">{t('weekly.workoutCountValue', { n: data.training.workout_count })}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">总时长</p>
-                  <p className="text-sm font-semibold">{data.training.total_duration_minutes} 分钟</p>
+                  <p className="text-xs text-gray-400">{t('weekly.totalDuration')}</p>
+                  <p className="text-sm font-semibold">{t('weekly.minutesValue', { n: data.training.total_duration_minutes })}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">记录饮食天数</p>
-                  <p className="text-sm font-semibold">{data.nutrition.days_logged} / 7 天</p>
+                  <p className="text-xs text-gray-400">{t('weekly.daysLogged')}</p>
+                  <p className="text-sm font-semibold">{t('weekly.daysLoggedValue', { n: data.nutrition.days_logged })}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">训练时长趋势</p>
+                  <p className="text-xs text-gray-400">{t('weekly.durationTrend')}</p>
                   <p className={`text-sm font-semibold ${TREND_CLASS[data.training.duration_trend.direction]}`}>
-                    {TREND_TEXT[data.training.duration_trend.direction]}
+                    {trendText(data.training.duration_trend.direction)}
                   </p>
                 </div>
               </div>
               {data.training.types.length > 0 && (
-                <p className="mt-3 text-xs text-gray-400">训练类型：{data.training.types.join('、')}</p>
+                <p className="mt-3 text-xs text-gray-400">{t('weekly.types', { types: data.training.types.join(t('weekly.typesSeparator')) })}</p>
               )}
             </div>
 
             {/* Training trend */}
             <div className="bg-white rounded-2xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold">训练趋势</h2>
-                <span className="text-xs text-gray-400">按天时长</span>
+                <h2 className="text-sm font-semibold">{t('weekly.trainingTrend')}</h2>
+                <span className="text-xs text-gray-400">{t('weekly.byDay')}</span>
               </div>
               {/* Product §23.1: report unavailable metrics instead of faking them. */}
               {data.training.unavailable_metrics.length > 0 && (
                 <p className="mb-2 text-xs leading-5 text-gray-400">
-                  肌群训练量与计划依从性暂不可计算，需要可靠的动作—肌群映射与规则支持。
+                  {t('weekly.unavailableMetrics')}
                 </p>
               )}
               <ResponsiveContainer width="100%" height={90}>
@@ -223,7 +218,7 @@ export default function WeeklyPage() {
                 }))}>
                   <XAxis dataKey="day" hide />
                   <Tooltip
-                    formatter={(value: number) => [`${value} 分钟`, '']}
+                    formatter={(value: number) => [t('weekly.minutesValue', { n: value }), '']}
                     labelFormatter={() => ''}
                     contentStyle={{ fontSize: 11, border: 'none', background: '#f5f5f5', borderRadius: 8 }}
                   />
@@ -231,18 +226,18 @@ export default function WeeklyPage() {
                 </BarChart>
               </ResponsiveContainer>
               <div className="mt-2 flex justify-between text-xs text-gray-400">
-                <span>完成组数 {data.training.total_completed_sets ?? '—'}</span>
+                <span>{t('weekly.completedSets', { n: data.training.total_completed_sets ?? '—' })}</span>
                 <span>
-                  总容量 {data.training.total_volume_kg === null
-                    ? '—'
-                    : `${round(data.training.total_volume_kg)} kg`}
+                  {t('weekly.totalVolume', {
+                    value: data.training.total_volume_kg === null ? '—' : `${round(data.training.total_volume_kg)} kg`,
+                  })}
                 </span>
               </div>
             </div>
 
             {/* Nutrition trend — all four macros (Product §23.2) */}
             <div className="bg-white rounded-2xl p-4">
-              <h2 className="text-sm font-semibold mb-3">营养趋势</h2>
+              <h2 className="text-sm font-semibold mb-3">{t('weekly.nutritionTrend')}</h2>
 
               {calorieSeries.some((point) => point.calories !== null) ? (
                 <ResponsiveContainer width="100%" height={90}>
@@ -257,27 +252,27 @@ export default function WeeklyPage() {
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <CatNote mood="eating" size={72} title="本周还没有饮食记录" />
+                <CatNote mood="eating" size={72} title={t('weekly.noMeals')} />
               )}
 
               <div className="mt-3 space-y-1.5">
                 {([
-                  ['热量', 'calories', data.nutrition.calories.trend, 'kcal', data.nutrition.target.calories_kcal],
-                  ['蛋白质', 'protein', data.nutrition.protein.trend, 'g', data.nutrition.target.protein_g],
-                  ['碳水', 'carbs', data.nutrition.carbs.trend, 'g', data.nutrition.target.carbs_g],
-                  ['脂肪', 'fat', data.nutrition.fat.trend, 'g', data.nutrition.target.fat_g],
+                  [t('weekly.calories'), 'calories', data.nutrition.calories.trend, 'kcal', data.nutrition.target.calories_kcal],
+                  [t('weekly.protein'), 'protein', data.nutrition.protein.trend, 'g', data.nutrition.target.protein_g],
+                  [t('weekly.carbs'), 'carbs', data.nutrition.carbs.trend, 'g', data.nutrition.target.carbs_g],
+                  [t('weekly.fat'), 'fat', data.nutrition.fat.trend, 'g', data.nutrition.target.fat_g],
                 ] as const).map(([label, key, trend, unit, target]) => (
                   <div key={key} className="flex items-baseline justify-between">
                     <span className="text-xs text-gray-500">{label}</span>
                     <span className="text-xs text-gray-600">
                       {trend.mean === null
                         ? '—'
-                        : `日均 ${round(trend.mean, unit === 'kcal' ? 0 : 1)} ${unit}`}
+                        : t('weekly.dailyAvg', { value: round(trend.mean, unit === 'kcal' ? 0 : 1), unit })}
                       {target === null
-                        ? <span className="ml-2 text-gray-400">未设目标</span>
-                        : <span className="ml-2 text-gray-400">目标 {target} {unit}</span>}
+                        ? <span className="ml-2 text-gray-400">{t('weekly.noTarget')}</span>
+                        : <span className="ml-2 text-gray-400">{t('weekly.target', { value: target, unit })}</span>}
                       <span className={`ml-2 ${TREND_CLASS[trend.direction]}`}>
-                        {TREND_TEXT[trend.direction]}
+                        {trendText(trend.direction)}
                       </span>
                     </span>
                   </div>
@@ -285,16 +280,16 @@ export default function WeeklyPage() {
               </div>
               {/* Product §23.2: reference-day counts need the Evidence engine. */}
               <p className="mt-2 text-xs text-gray-400">
-                低于 / 高于参考范围的天数需要 Evidence Registry 支持，暂不展示。
+                {t('weekly.referenceDaysNote')}
               </p>
             </div>
 
             {/* Body trend */}
             <div className="bg-white rounded-2xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold">体重趋势</h2>
+                <h2 className="text-sm font-semibold">{t('weekly.weightTrend')}</h2>
                 <span className={`text-xs ${TREND_CLASS[data.body.weight_trend.direction]}`}>
-                  {TREND_TEXT[data.body.weight_trend.direction]}
+                  {trendText(data.body.weight_trend.direction)}
                 </span>
               </div>
               {weightSeries.filter((point) => point.weight !== null).length >= 2 ? (
@@ -310,28 +305,28 @@ export default function WeeklyPage() {
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <CatNote mood="scale" size={72} title="本周体重数据不足" hint="需要至少 3 次记录才能判断趋势" />
+                <CatNote mood="scale" size={72} title={t('weekly.weightInsufficient')} hint={t('weekly.weightInsufficientHint')} />
               )}
               <p className="mt-2 text-xs text-gray-400">
-                使用 7 日滚动均值，避免单日波动被当成趋势。
+                {t('weekly.rollingNote')}
               </p>
             </div>
 
             {/* Recovery trend — Product §23.4, no composite score */}
             <div className="bg-white rounded-2xl p-4">
-              <h2 className="text-sm font-semibold mb-3">恢复趋势</h2>
+              <h2 className="text-sm font-semibold mb-3">{t('weekly.recoveryTrend')}</h2>
               {data.recovery.answered_days === 0 ? (
-                <p className="text-xs text-gray-400">本周未记录主观恢复</p>
+                <p className="text-xs text-gray-400">{t('weekly.noRecovery')}</p>
               ) : (
                 <div className="space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-xs text-gray-500">平均睡眠感受</span>
+                    <span className="text-xs text-gray-500">{t('weekly.avgSleep')}</span>
                     <span className="text-xs text-gray-700">
                       {data.recovery.average_sleep === null ? '—' : `${data.recovery.average_sleep} / 5`}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-xs text-gray-500">平均训练后恢复</span>
+                    <span className="text-xs text-gray-500">{t('weekly.avgRecovery')}</span>
                     <span className="text-xs text-gray-700">
                       {data.recovery.average_post_workout_recovery === null
                         ? '—'
@@ -339,7 +334,7 @@ export default function WeeklyPage() {
                     </span>
                   </div>
                   <p className="text-xs text-gray-400">
-                    已回答 {data.recovery.answered_days} / {data.recovery.total_days} 天 · 仅为主观自评
+                    {t('weekly.answered', { answered: data.recovery.answered_days, total: data.recovery.total_days })}
                   </p>
                 </div>
               )}
@@ -347,16 +342,16 @@ export default function WeeklyPage() {
 
             {/* Weekly Review — AI later; Product §24 slots */}
             <div className="bg-white rounded-2xl p-4">
-              <h2 className="text-sm font-semibold mb-2">本周复盘</h2>
+              <h2 className="text-sm font-semibold mb-2">{t('weekly.review')}</h2>
               <p className="text-xs leading-5 text-gray-400">
-                趋势判断由规则引擎给出，文字复盘将在 AI Composer 阶段接入。
+                {t('weekly.reviewNote')}
               </p>
             </div>
           </>
         )}
 
         {!loading && !data && (
-          <p className="text-center text-sm text-gray-400 py-8">暂时无法读取周记录</p>
+          <p className="text-center text-sm text-gray-400 py-8">{t('weekly.unavailable')}</p>
         )}
       </div>
 
