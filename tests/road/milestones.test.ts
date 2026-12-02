@@ -20,9 +20,10 @@ describe('「我的路」开关', () => {
     expect(isRoadEnabled('true')).toBe(true)
   })
 
-  it('首页入口、页面和接口都挂在开关后', () => {
-    expect(readFileSync('app/home/page.tsx', 'utf8')).toMatch(/isRoadEnabled\(\) && \(\s*<Link href="\/road"/)
-    expect(readFileSync('app/road/page.tsx', 'utf8')).toMatch(/if \(!isRoadEnabled\(\)\) notFound\(\)/)
+  it('设置页入口、页面和接口都挂在开关后，首页不放入口', () => {
+    expect(readFileSync('app/settings/page.tsx', 'utf8')).toMatch(/isRoadEnabled\(\) && \(\s*<Link href="\/settings\/road"/)
+    expect(readFileSync('app/home/page.tsx', 'utf8')).not.toMatch(/isRoadEnabled|\/settings\/road/)
+    expect(readFileSync('app/settings/road/page.tsx', 'utf8')).toMatch(/if \(!isRoadEnabled\(\)\) notFound\(\)/)
     expect(readFileSync('app/api/road/route.ts', 'utf8')).toMatch(/if \(!isRoadEnabled\(\)\) return apiError\('FEATURE_DISABLED'/)
   })
 

@@ -66,7 +66,7 @@ export const SITE_FEATURES: SiteFeature[] = [
     summary: '一条黑色公路，按有记录的天数往前走，路边花草跟着季节换；里程碑按建档时的目标定，走过的地方留下小爪的白脚印，可以生成分享图。',
     status: 'planned',
     public: false,
-    heldBackBecause: '入口在开关 NEXT_PUBLIC_ROAD_MILESTONES 后（默认关）；内测确认画面和里程碑口径、打开开关后改成 beta，全员上线后再考虑对外',
+    heldBackBecause: '入口在设置页「我的路」，挂在开关 NEXT_PUBLIC_ROAD_MILESTONES 后（默认关）；内测确认画面和里程碑口径、打开开关后改成 beta，全员上线后再考虑对外',
   },
   {
     id: 'data-control',

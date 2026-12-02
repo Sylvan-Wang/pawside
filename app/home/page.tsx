@@ -6,8 +6,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import BottomNav from '@/components/BottomNav'
 import AppTour from '@/components/AppTour'
-import CatMascot, { CatNote } from '@/components/CatMascot'
-import { isRoadEnabled } from '@/lib/road/flag'
+import { CatNote } from '@/components/CatMascot'
 import CoachCard, { type CoachCardState } from '@/components/CoachCard'
 import { getWeekStartKey, today } from '@/lib/utils'
 import { writeTodayTrainingCache } from '@/lib/training-navigation-cache'
@@ -518,15 +517,6 @@ export default function HomePage() {
               : <p className="text-xs text-gray-400 mt-1">{t('home.cards.weekTargetNote')}</p>
             }
           </div>
-          {isRoadEnabled() && (
-            <Link href="/road" className="bg-white rounded-2xl p-4 col-span-2 flex items-center justify-between">
-              <span>
-                <span className="block text-sm font-semibold">{t('road.homeEntry')}</span>
-                <span className="block text-xs text-gray-400 mt-1">{t('road.homeEntryHint')}</span>
-              </span>
-              <CatMascot mood="playful" size={44} />
-            </Link>
-          )}
         </div>
 
         {/* Today nutrition — Product §26 / §16.2 Daily Dashboard nutrition row */}

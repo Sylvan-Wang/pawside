@@ -132,6 +132,28 @@ function Paw({ x, y, angle }: { x: number; y: number; angle: number }) {
   )
 }
 
+/** 起点的小拱门（马拉松起跑那种），立在路的开头；没记录的用户就站在拱门下。 */
+function StartArch({ label }: { label: string }) {
+  const p = pointAt(MILESTONE_FRACTIONS[0])
+  const half = 34
+  const top = p.y - 74
+  const bw = Math.max(56, [...label].length * 13 + 20)
+  return (
+    <g>
+      <ellipse cx={p.x - half} cy={p.y + 9} rx={7} ry={2.5} fill="#000000" opacity={0.2} />
+      <ellipse cx={p.x + half} cy={p.y + 9} rx={7} ry={2.5} fill="#000000" opacity={0.2} />
+      <path d={`M${p.x - half} ${p.y + 8} L${p.x - half} ${top + 10} Q${p.x} ${top - 12} ${p.x + half} ${top + 10} L${p.x + half} ${p.y + 8}`}
+        stroke="#e4572e" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${p.x - half} ${p.y + 8} L${p.x - half} ${top + 10} Q${p.x} ${top - 12} ${p.x + half} ${top + 10} L${p.x + half} ${p.y + 8}`}
+        stroke="#ffffff" strokeWidth={2} strokeDasharray="5 7" fill="none" strokeLinecap="round" />
+      <rect x={p.x - bw / 2} y={top - 4} width={bw} height={20} rx={4} fill="#ffffff" stroke="#1a1a1a" strokeWidth={1.5} />
+      <text x={p.x} y={top + 10.5} textAnchor="middle" fontSize={12} fontWeight={700} fontFamily={FONT} fill="#1a1a1a">{label}</text>
+      <path d={`M${p.x - half} ${top + 6} l-10 -3 l10 -5 Z`} fill="#f2c14e" />
+      <path d={`M${p.x + half} ${top + 6} l10 -3 l-10 -5 Z`} fill="#4a90c2" />
+    </g>
+  )
+}
+
 function Marker({ fraction, label, status }: { fraction: number; label: string; status: MilestoneStatus }) {
   const p = pointAt(fraction)
   const left = p.x > ROAD_W / 2
@@ -162,13 +184,15 @@ export interface ShareText {
 }
 
 export default function RoadScene({
-  season, milestones, position, catHref, share, className, svgRef,
+  season, milestones, position, catHref, startLabel, share, className, svgRef,
 }: {
   season: Season
   milestones: SceneMilestone[]
   position: number
   /** 小爪图片；导出 PNG 时必须是 data: 地址。 */
   catHref: string
+  /** 起点拱门上的字；第一个里程碑（出发）的牌子由拱门代替。 */
+  startLabel: string
   /** 给了就画成 3:4 分享图。 */
   share?: ShareText
   className?: string
@@ -196,7 +220,8 @@ export default function RoadScene({
         </g>
       ))}
       {pawprints(catF).map((p, i) => <Paw key={i} {...p} />)}
-      {milestones.map((m, i) => <Marker key={i} fraction={MILESTONE_FRACTIONS[i]} label={m.label} status={m.status} />)}
+      {milestones.map((m, i) => i === 0 ? null : <Marker key={i} fraction={MILESTONE_FRACTIONS[i]} label={m.label} status={m.status} />)}
+      <StartArch label={startLabel} />
       <ellipse cx={cat.x} cy={cat.y + 6} rx={20} ry={4} fill="#000000" opacity={0.25} />
       <image href={catHref} x={cat.x - 32} y={cat.y - 50} width={64} height={62} />
       {share && <>

@@ -592,8 +592,7 @@ export const zh = {
   // app/training/exercises/[exerciseId]（动作走势，#48）。summary.* 的中文和改造前的 formatSummary 逐字一致
   road: {
     title: '我的路',
-    homeEntry: '我的路',
-    homeEntryHint: '看看小爪走到哪了',
+    entryHint: '看看小爪走到哪了',
     loading: '正在铺路…',
     loadFailed: '路没铺好，请稍后再试',
     retry: '重试',
@@ -617,6 +616,8 @@ export const zh = {
     shareBrand: '爪边 Pawside',
     hidden: '？？？',
     note: '按有记录的天数算，断一天不会清零。',
+    startBanner: '起点',
+    startHint: '记下第一笔，小爪就出发',
     milestones: {
       start: '出发',
       firstRecord: '第一笔',

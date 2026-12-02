@@ -73,7 +73,7 @@ export function angleAt(f: number): number {
 }
 
 /** 8 个里程碑在路上的位置（与 lib/road/milestones.ts 的顺序一一对应）。 */
-export const MILESTONE_FRACTIONS = [0.03, 0.11, 0.2, 0.3, 0.41, 0.56, 0.71, 0.87] as const
+export const MILESTONE_FRACTIONS = [0.07, 0.14, 0.22, 0.31, 0.42, 0.56, 0.71, 0.87] as const
 
 /** 里程碑序号（可以带小数）→ 路上的位置。 */
 export function fractionForPosition(position: number): number {

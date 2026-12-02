@@ -169,7 +169,7 @@ export default function RoadView() {
     <div className="flex flex-col h-[100dvh] bg-gray-50">
       <PageHeader title={t('road.title')} back />
       <div ref={scrollRef} className="flex-1 overflow-y-auto" data-testid="road-scroll">
-        <RoadScene season={data.season} milestones={scene} position={data.position} catHref={CAT_SRC} className="block w-full h-auto" />
+        <RoadScene season={data.season} milestones={scene} position={data.position} catHref={CAT_SRC} startLabel={t('road.startBanner')} className="block w-full h-auto" />
       </div>
       <div className="bg-white border-t border-gray-100 px-4 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex items-center justify-around text-center text-xs text-gray-500">
@@ -183,7 +183,7 @@ export default function RoadView() {
           </div>
           <button onClick={() => void openShare()} className="rounded-full bg-black px-4 py-2 text-sm text-white">{t('road.share')}</button>
         </div>
-        <p className="mt-1 text-center text-[11px] text-gray-400">{t('road.note')}</p>
+        <p className="mt-1 text-center text-[11px] text-gray-400">{data.recordDays === 0 ? t('road.startHint') : t('road.note')}</p>
       </div>
 
       {sharing && (
@@ -195,7 +195,7 @@ export default function RoadView() {
             </div>
             <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl shadow-lg">
               <RoadScene season={data.season} milestones={scene} position={data.position}
-                catHref={catData ?? CAT_SRC} share={shareText} svgRef={shareRef} className="block w-full h-auto" />
+                catHref={catData ?? CAT_SRC} startLabel={t('road.startBanner')} share={shareText} svgRef={shareRef} className="block w-full h-auto" />
             </div>
             <p className="mt-3 text-center text-xs text-gray-400">{t('road.shareHint')}</p>
             {shareError && <p className="mt-1 text-center text-xs text-red-500">{t('road.shareFailed')}</p>}

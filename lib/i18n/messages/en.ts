@@ -581,8 +581,7 @@ export const en: Messages = {
   },
   road: {
     title: 'My road',
-    homeEntry: 'My road',
-    homeEntryHint: 'See how far Xiaozhua has walked',
+    entryHint: 'See how far Xiaozhua has walked',
     loading: 'Laying the road…',
     loadFailed: 'Could not load your road. Please try again later.',
     retry: 'Retry',
@@ -606,6 +605,8 @@ export const en: Messages = {
     shareBrand: 'Pawside',
     hidden: '???',
     note: 'Counts days with a log. Missing a day never resets it.',
+    startBanner: 'START',
+    startHint: 'Log anything and Xiaozhua sets off',
     milestones: {
       start: 'Start',
       firstRecord: 'First log',
