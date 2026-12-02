@@ -62,6 +62,48 @@ export const EN_GUIDES: EnglishGuide[] = [
       { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
     ],
   },
+  {
+    slug: 'how-to-tell-if-you-are-progressing',
+    zhSlug: 'how-to-tell-if-you-are-progressing',
+    title: "A few months in and nothing looks different? How to tell if you're progressing",
+    seoTitle: "Not seeing results from the gym? How to tell if you're actually progressing",
+    description:
+      "Months of training, no change in the mirror, the scale barely moving. Did it all go to waste? The weights and reps you log for the same exercise answer that long before the mirror does.",
+    lede: 'The mirror and the scale change slowly. Strength changes faster. Look at your numbers first.',
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    minutes: 4,
+    body: [
+      { type: 'p', text: "Two or three months in, the mirror shows about the same person and the scale has moved a pound or two either way. This is when a lot of people start to wonder if they're doing it wrong. Hold on. Your body changes slowly, and checking every day makes the change even harder to see. There's an earlier, clearer signal: the numbers you write down every session." },
+
+      { type: 'h2', text: 'Compare the same exercise, not the whole workout' },
+      { type: 'p', text: '"Was today a good session?" is hard to answer, because the exercises and how you feel change every time. If you want to compare, compare one exercise with itself:' },
+      { type: 'list', items: [
+        'Four weeks ago you benched 40 kg (about 90 lb) for 8 reps. Now you get 10 reps with the same weight. That is progress.',
+        'Same weight, same reps, but the reps look steadier and the last one is less of a fight. Also progress.',
+        "You added a little weight and lost a rep or two. That isn't going backwards; it's a normal gear change.",
+      ] },
+      { type: 'p', text: "So write down two things for every set: the weight and how many reps you did. You won't remember them, and a few weeks later you'll have nothing to compare. (The numbers above are only an example, not a target.)" },
+
+      { type: 'h2', text: 'How often to check' },
+      { type: 'p', text: "One or two sessions don't tell you much. A bad night's sleep, eating less, or a long day at work can all knock a few reps off. Look at the trend instead: compare the same exercise across at least two or three weeks." },
+      { type: 'p', text: "And don't add weight the first time you hit your target reps. When you can do them comfortably a few sessions in a row, then add a little." },
+
+      { type: 'h2', text: '"No progress" that is actually normal' },
+      { type: 'list', items: [
+        "The first few weeks are for finding your weights. They will go up and down. The goal is a weight you can do the reps with in good form; it's too early to call anything progress or regress.",
+        "You train something different every time. Without a fixed plan there's nothing to compare. Pick one plan and go through it in order, and you'll have a before and after.",
+        "You took a break and came back. The first session back being a bit lighter is normal. Don't measure it against your best day; just keep going from there.",
+      ] },
+
+      { type: 'h2', text: 'Should you still look at the mirror and the scale?' },
+      { type: 'p', text: 'Yes, just not every day. Body weight moves with water, salt and sleep, by a pound or two in a single day. If you track it, weigh yourself at the same time of day and look at the average over a few weeks. Same with photos: one every few weeks in the same light tells you more than the mirror every morning.' },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, you tap a set when it's done and it records the weight and reps for that set, in kg or lb, so you don't need a separate notebook. Your plan goes through its days in order, so the same exercise comes back and you always have something to compare." },
+      { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
+    ],
+  },
 ]
 
 export const enGuideBySlug = (slug: string) => EN_GUIDES.find((guide) => guide.slug === slug)
