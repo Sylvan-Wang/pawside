@@ -27,3 +27,13 @@ input, select, textarea {
 .animate-fade-in {
   animation: fade-in 0.25s ease-out both;
 }
+
+/* 「我的路」：下一个里程碑的虚线圈 */
+@keyframes road-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.road-pulse { animation: road-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .road-pulse { animation: none; }
+}
