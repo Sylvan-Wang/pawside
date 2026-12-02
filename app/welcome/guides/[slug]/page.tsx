@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/site/JsonLd'
 import { GUIDES, guideBySlug, guideOgImage, guidePath, type GuideBlock } from '@/lib/site/guides'
 import { SITE_NAME, SITE_URL } from '@/lib/site/content'
+import { enGuideForZh, enGuidePath } from '@/lib/site/guides-en'
 
 export const dynamicParams = false
 
@@ -18,10 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${guide.seoTitle}｜爪边 Pawside`
   const url = guidePath(guide)
   const image = guideOgImage(guide)
+  const english = enGuideForZh(guide.slug)
   return {
     title: { absolute: title },
     description: guide.description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(english ? { languages: { 'zh-CN': url, en: enGuidePath(english) } } : {}),
+    },
     openGraph: {
       type: 'article', locale: 'zh_CN', siteName: SITE_NAME, title, description: guide.description, url, images: [image],
       publishedTime: guide.published, modifiedTime: guide.updated,

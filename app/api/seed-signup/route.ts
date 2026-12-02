@@ -15,6 +15,8 @@ const bodySchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   name: z.string().trim().max(40).optional(),
   website: z.string().optional(), // honeypot
+  // Which page the sign-up came from: the Chinese home page (default) or the /en waitlist.
+  source: z.enum(['welcome', 'en']).optional(),
 })
 
 const WINDOW_MS = 60_000
@@ -44,7 +46,7 @@ export async function POST(request: Request) {
   const { error } = await supabase.from('seed_signups').insert({
     email: parsed.data.email,
     name: parsed.data.name || null,
-    source: 'welcome',
+    source: parsed.data.source ?? 'welcome',
   })
   if (error && error.code !== '23505') {
     return apiError('DATABASE_ERROR', '暂时无法保存', 503)

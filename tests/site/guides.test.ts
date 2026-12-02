@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
-import { GUIDES, guidePath } from '@/lib/site/guides'
+import { GUIDES, guideBySlug, guidePath } from '@/lib/site/guides'
+import { EN_GUIDES, enGuidePath } from '@/lib/site/guides-en'
 import { INDEXNOW_KEY, sitemapUrls } from '../../netlify/plugins/indexnow/indexnow.js'
 
 describe('training guides (/welcome/guides)', () => {
@@ -48,5 +49,33 @@ describe('training guides (/welcome/guides)', () => {
     expect(readFileSync(file, 'utf8').trim()).toBe(INDEXNOW_KEY)
     expect(readFileSync('netlify.toml', 'utf8')).toContain('/netlify/plugins/indexnow')
     expect(sitemapUrls('<url><loc>https://paw-side.com/a</loc></url><url><loc>https://evil.example/b</loc></url>')).toEqual(['https://paw-side.com/a'])
+  })
+})
+
+describe('English training guides (/en/guides)', () => {
+  it('rewrite an existing Chinese guide, with complete metadata', () => {
+    expect(new Set(EN_GUIDES.map((guide) => guide.slug)).size).toBe(EN_GUIDES.length)
+    for (const guide of EN_GUIDES) {
+      expect(guide.slug).toMatch(/^[a-z0-9-]+$/)
+      expect(guideBySlug(guide.zhSlug), guide.slug).toBeDefined()
+      expect(guide.updated >= guide.published).toBe(true)
+      expect(guide.description.length, guide.slug).toBeGreaterThan(80)
+      expect(guide.description.length, guide.slug).toBeLessThan(200)
+      expect(guide.body.filter((block) => block.type === 'h2').length).toBeGreaterThan(2)
+      expect(guide.body.at(-1)?.type).toBe('note')
+    }
+  })
+
+  it('are written in English and say the app is Chinese for now', () => {
+    for (const guide of EN_GUIDES) {
+      const text = JSON.stringify(guide.body)
+      expect(text.match(/[\u4e00-\u9fff]/), guide.slug).toBeNull()
+      expect(text, guide.slug).toMatch(/in Chinese today/)
+    }
+  })
+
+  it('are in the sitemap', () => {
+    const urls = sitemap().map((entry) => entry.url)
+    for (const guide of EN_GUIDES) expect(urls).toContain(`https://paw-side.com${enGuidePath(guide)}`)
   })
 })
