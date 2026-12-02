@@ -9,6 +9,7 @@ import PageHeader from '@/components/PageHeader'
 import { useToast } from '@/components/Toast'
 import { invalidateDayDerivedCache } from '@/lib/utils'
 import CoachCard, { type CoachCardState } from '@/components/CoachCard'
+import { useT } from '@/lib/i18n/use-locale'
 interface WorkoutLog {
   id: string
   type: string
@@ -46,6 +47,7 @@ interface BodyMetric {
 export default function HistoryDetailPage() {
   const { date } = useParams<{ date: string }>()
   const router = useRouter()
+  const t = useT()
   const supabase = createClient()
   const { show, ToastEl } = useToast()
   const [workouts, setWorkouts] = useState<WorkoutLog[]>([])
@@ -126,14 +128,14 @@ export default function HistoryDetailPage() {
       const response = await fetch(`/api/nutrition/food-log/${id}`, { method: 'DELETE' })
       if (!response.ok) {
         const payload = await response.json().catch(() => null)
-        error = { message: payload?.error?.message || '删除失败' }
+        error = { message: payload?.error?.message || t('history.deleteFailed') }
       }
     } else if (type === 'metric') {
       ;({ error } = await supabase.from('body_metrics').delete().eq('id', id))
     }
 
     if (error) {
-      show('删除失败', 'error')
+      show(t('history.deleteFailed'), 'error')
     } else {
       const { data: { user } } = await supabase.auth.getUser()
       if (user) await invalidateDayDerivedCache(supabase, user.id, date)
@@ -142,7 +144,7 @@ export default function HistoryDetailPage() {
         sessionStorage.removeItem(`ai_review_${date}`)
         sessionStorage.removeItem(`ai_review_v3_${date}`)
       }
-      show('操作成功')
+      show(t('history.done'))
       load()
       setAiReview(null)
       triggerAIReview(true) // force refresh
@@ -161,14 +163,14 @@ export default function HistoryDetailPage() {
     })
     if (!response.ok) {
       setAiReview(r => r ? { ...r, feedback: aiReview.feedback ?? null } : r)
-      show('当前复盘缺少可追溯信息，暂不能评价', 'error')
+      show(t('history.feedbackUnavailable'), 'error')
     }
     setFeedbackSaving(false)
   }
 
   if (loading) return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <p className="text-gray-400 text-sm">加载中…</p>
+      <p className="text-gray-400 text-sm">{t('history.loading')}</p>
     </div>
   )
 
@@ -180,39 +182,39 @@ export default function HistoryDetailPage() {
       {confirmDelete && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center px-6">
           <div className="bg-white rounded-2xl p-6 w-full max-w-xs">
-            <p className="text-sm font-semibold mb-2">确认删除？</p>
-            <p className="text-xs text-gray-400 mb-5">删除后无法恢复</p>
+            <p className="text-sm font-semibold mb-2">{t('history.confirmDelete')}</p>
+            <p className="text-xs text-gray-400 mb-5">{t('history.cannotUndo')}</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirmDelete(null)}
                 className="flex-1 border border-gray-200 rounded-xl py-2.5 text-sm text-gray-600">
-                取消
+                {t('history.cancel')}
               </button>
               <button onClick={handleDelete}
                 className="flex-1 bg-red-500 text-white rounded-xl py-2.5 text-sm font-medium">
-                删除
+                {t('history.delete')}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <PageHeader title="当日记录" back />
+      <PageHeader title={t('history.title')} back />
 
       <div className="px-4 py-4 space-y-4">
         <p className="text-xs text-gray-400">{date}</p>
 
         {/* Workout */}
         <div className="bg-white rounded-2xl p-4">
-          <h2 className="text-sm font-semibold mb-3">训练记录</h2>
+          <h2 className="text-sm font-semibold mb-3">{t('history.workouts')}</h2>
           {workouts.length === 0
-            ? <CatNote mood="dumbbell" size={72} title="暂无训练记录" />
+            ? <CatNote mood="dumbbell" size={72} title={t('history.noWorkouts')} />
             : workouts.map(w => (
               <div key={w.id} className="mb-4 last:mb-0 pb-4 last:pb-0 border-b last:border-0 border-gray-50">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium">{w.type}</span>
-                      <span className="text-xs text-gray-400">{w.duration_minutes} 分钟</span>
+                      <span className="text-xs text-gray-400">{t('history.minutes', { n: w.duration_minutes })}</span>
                     </div>
                     {w.notes && <p className="text-xs text-gray-400 mt-0.5">{w.notes}</p>}
                     {w.exercises && w.exercises.length > 0 && (
@@ -228,11 +230,11 @@ export default function HistoryDetailPage() {
                   <div className="flex gap-2 ml-2 flex-shrink-0">
                     <button onClick={() => router.push(`/workout/${w.id}/edit`)}
                       className="text-xs text-black border border-gray-200 px-2.5 py-1 rounded-lg">
-                      编辑
+                      {t('history.edit')}
                     </button>
                     <button onClick={() => setConfirmDelete({ type: 'workout', id: w.id })}
                       className="text-xs text-red-400 border border-red-100 px-2.5 py-1 rounded-lg">
-                      删除
+                      {t('history.delete')}
                     </button>
                   </div>
                 </div>
@@ -243,9 +245,9 @@ export default function HistoryDetailPage() {
 
         {/* Food */}
         <div className="bg-white rounded-2xl p-4">
-          <h2 className="text-sm font-semibold mb-3">饮食记录</h2>
+          <h2 className="text-sm font-semibold mb-3">{t('history.meals')}</h2>
           {foods.length === 0
-            ? <CatNote mood="eating" size={72} title="暂无饮食记录" />
+            ? <CatNote mood="eating" size={72} title={t('history.noMeals')} />
             : foods.map(f => (
               <div key={f.id} className="mb-4 last:mb-0 pb-4 last:pb-0 border-b last:border-0 border-gray-50">
                 <div className="flex justify-between items-start">
@@ -257,8 +259,8 @@ export default function HistoryDetailPage() {
                           {item.name}
                           {(item.weight_g ?? item.weight) != null ? ` ${item.weight_g ?? item.weight}g` : ''}
                           {item.calories ? ` · ${item.calories} kcal` : ''}
-                          {item.calories == null ? ' · 营养待补' : ''}
-                          {item.protein_g ? ` · 蛋白质 ${item.protein_g}g` : ''}
+                          {item.calories == null ? ` · ${t('history.nutritionPending')}` : ''}
+                          {item.protein_g ? ` · ${t('history.protein', { g: item.protein_g })}` : ''}
                         </p>
                       ))}
                     </div>
@@ -266,11 +268,11 @@ export default function HistoryDetailPage() {
                   <div className="flex gap-2 ml-2 flex-shrink-0">
                     <button onClick={() => router.push(`/food/${f.id}/edit`)}
                       className="text-xs text-black border border-gray-200 px-2.5 py-1 rounded-lg">
-                      编辑
+                      {t('history.edit')}
                     </button>
                     <button onClick={() => setConfirmDelete({ type: 'food', id: f.id })}
                       className="text-xs text-red-400 border border-red-100 px-2.5 py-1 rounded-lg">
-                      删除
+                      {t('history.delete')}
                     </button>
                   </div>
                 </div>
@@ -282,21 +284,21 @@ export default function HistoryDetailPage() {
         {/* Body metrics */}
         <div className="bg-white rounded-2xl p-4">
           <div className="flex justify-between items-center mb-3">
-            <h2 className="text-sm font-semibold">身体数据</h2>
+            <h2 className="text-sm font-semibold">{t('history.body')}</h2>
             {metric && (
               <button onClick={() => setConfirmDelete({ type: 'metric', id: metric.id })}
                 className="text-xs text-red-400 border border-red-100 px-2.5 py-1 rounded-lg">
-                删除
+                {t('history.delete')}
               </button>
             )}
           </div>
           {!metric
-            ? <CatNote mood="scale" size={72} title="暂无身体数据" />
+            ? <CatNote mood="scale" size={72} title={t('history.noBody')} />
             : (
               <div className="space-y-1 text-sm">
-                {metric.weight_kg && <p>体重：<span className="font-medium">{metric.weight_kg} kg</span></p>}
-                {metric.body_fat_pct && <p>体脂率：<span className="font-medium">{metric.body_fat_pct}%</span></p>}
-                {metric.muscle_mass && <p>肌肉量：<span className="font-medium">{metric.muscle_mass} kg</span></p>}
+                {metric.weight_kg && <p>{t('history.weight')}<span className="font-medium">{metric.weight_kg} kg</span></p>}
+                {metric.body_fat_pct && <p>{t('history.bodyFat')}<span className="font-medium">{metric.body_fat_pct}%</span></p>}
+                {metric.muscle_mass && <p>{t('history.muscle')}<span className="font-medium">{metric.muscle_mass} kg</span></p>}
                 {metric.notes && <p className="text-gray-400 text-xs mt-1">{metric.notes}</p>}
               </div>
             )
@@ -306,7 +308,7 @@ export default function HistoryDetailPage() {
         {/* AI Daily Review */}
         <div className="bg-white rounded-2xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold">AI 今日复盘</h2>
+            <h2 className="text-sm font-semibold">{t('history.review')}</h2>
             {aiReview?.input_snapshot_id && !aiLoading && (
               <div className="flex gap-1.5">
                 <button onClick={() => handleFeedback('liked')}
@@ -323,16 +325,16 @@ export default function HistoryDetailPage() {
 
           {aiLoading && (
             <div className="py-4 text-center">
-              <p className="text-xs text-gray-400">AI 分析中…</p>
+              <p className="text-xs text-gray-400">{t('history.reviewLoading')}</p>
             </div>
           )}
 
           {aiError && !aiLoading && (
             <div className="py-2">
-              <p className="text-xs text-gray-400 mb-2">生成失败</p>
+              <p className="text-xs text-gray-400 mb-2">{t('history.reviewFailed')}</p>
               <button onClick={() => triggerAIReview()}
                 className="text-xs text-black border border-gray-200 px-3 py-1.5 rounded-lg">
-                重试
+                {t('history.retry')}
               </button>
             </div>
           )}
@@ -349,10 +351,10 @@ export default function HistoryDetailPage() {
                 actions={aiReview.actions}
                 dataQualityTip={aiReview.data_quality_tip || null}
                 onRetry={() => triggerAIReview(true)}
-                insufficientText="这一天还没有记录，没有内容可以复盘。"
+                insufficientText={t('history.reviewInsufficient')}
               />
               {aiReview.cached && (
-                <p className="text-xs text-gray-300 text-right">已缓存</p>
+                <p className="text-xs text-gray-300 text-right">{t('history.cached')}</p>
               )}
             </div>
           )}
