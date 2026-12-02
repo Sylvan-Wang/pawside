@@ -239,11 +239,13 @@ def collect_news(cfg: dict, health: Health, cutoff: float) -> list[dict]:
         feed = feedparser.parse(feed_cfg["url"], request_headers={"User-Agent": UA})
         ok = bool(feed.entries)
         kept = 0
+        recent = 0
         for e in feed.entries:
             t = e.get("published_parsed") or e.get("updated_parsed")
             ts = calendar.timegm(t) if t else 0
             if ts and ts < cutoff:
                 continue
+            recent += 1
             text = f"{e.get('title', '')} {strip_html(e.get('summary', ''))}"
             kw = match_keyword(text, kws)
             if not kw:
@@ -258,6 +260,9 @@ def collect_news(cfg: dict, health: Health, cutoff: float) -> list[dict]:
                 "created_utc": datetime.fromtimestamp(ts, tz=timezone.utc).isoformat() if ts else None,
                 "url": e.get("link", ""),
             })
+        # 诊断（2026-12-01）：换关键词后几个新闻源仍 0 条，日志里分清是没抓到、太旧还是没命中关键词
+        print(f"[news] {feed_cfg['name']}: status={feed.get('status')} entries={len(feed.entries)} "
+              f"recent={recent} matched={kept} bozo={feed.get('bozo_exception')!r}"[:300], file=sys.stderr)
         health.add("news", feed_cfg["name"], "rss", "ok" if ok else "failed", kept)
     return out
 
