@@ -1,0 +1,52 @@
+{
+  "packageId": "com.pawside.app",
+  "host": "paw-side.com",
+  "name": "爪边 Pawside",
+  "launcherName": "爪边",
+  "display": "standalone",
+  "themeColor": "#111111",
+  "themeColorDark": "#000000",
+  "navigationColor": "#111111",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": false,
+  "startUrl": "/home",
+  "iconUrl": "https://paw-side.com/icons/icon-512.png",
+  "maskableIconUrl": "https://paw-side.com/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./pawside-upload.keystore",
+    "alias": "pawside"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-core-1.28.1",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://paw-side.com/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "upload key",
+      "value": "27:6E:67:3D:D2:B3:B5:B1:67:C2:46:1D:5B:C3:D0:BD:AA:FD:E2:97:AC:68:1A:74:CF:85:93:58:72:13:36:92"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0",
+  "webManifestUrl": "https://paw-side.com/manifest.webmanifest"
+}

@@ -29,6 +29,9 @@ describe('authentication proxy matcher', () => {
       '/robots.txt',
       '/sitemap.xml',
       '/coach-cat/dumbbell-large.png',
+      '/icons/icon-512.png',
+      '/icons/icon-maskable.svg',
+      '/.well-known/assetlinks.json', // Android app ↔ site verification (android/)
       '/bf6f6f523cba5dcce8d0115ef05204d3.txt', // IndexNow key file (netlify/plugins/indexnow)
     ]) {
       expect(matches(path), path).toBe(false)

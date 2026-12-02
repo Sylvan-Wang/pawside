@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pawside.app",
+      "sha256_cert_fingerprints": [
+        "27:6E:67:3D:D2:B3:B5:B1:67:C2:46:1D:5B:C3:D0:BD:AA:FD:E2:97:AC:68:1A:74:CF:85:93:58:72:13:36:92"
+      ]
+    }
+  }
+]
