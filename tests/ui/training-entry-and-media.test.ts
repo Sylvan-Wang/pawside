@@ -36,7 +36,7 @@ describe('training entry semantics and exercise media contrast', () => {
 
   it('keeps catalog animations static and lazy until the user opens one exercise', async () => {
     const [method, today, motion] = await Promise.all([
-      readFile('app/training/method/page.tsx', 'utf8'),
+      readFile('app/training/method/MethodOverviewClient.tsx', 'utf8'),
       readFile('app/training/today/page.tsx', 'utf8'),
       readFile('components/workout/ExerciseMotion.tsx', 'utf8'),
     ])
