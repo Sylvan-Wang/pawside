@@ -9,6 +9,7 @@ import {
   AUTH_PERSISTENCE_COOKIE,
   AUTH_PERSISTENCE_MAX_AGE,
   authPersistenceFromCookie,
+  isSupabaseAuthCookie,
 } from './auth-persistence'
 
 function getBrowserCookies() {
@@ -25,9 +26,7 @@ function getBrowserAuthPersistence() {
   return authPersistenceFromCookie(preference?.value)
 }
 
-export function isSupabaseAuthCookie(name: string) {
-  return /^sb-[a-z0-9]+-auth-token(?:[.][0-9]+)?$/i.test(name)
-}
+export { isSupabaseAuthCookie }
 
 export function setAuthPersistence(rememberMe: boolean) {
   const value = rememberMe ? 'persistent' : 'session'
