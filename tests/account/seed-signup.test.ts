@@ -29,6 +29,16 @@ describe('POST /api/seed-signup', () => {
     expect(insert).toHaveBeenCalledWith({ email: 'a@b.co', name: null, source: 'welcome' })
   })
 
+  it('records sign-ups from the English waitlist as source "en"', async () => {
+    expect((await post({ email: 'en@example.com', source: 'en' })).status).toBe(200)
+    expect(insert).toHaveBeenCalledWith({ email: 'en@example.com', name: null, source: 'en' })
+  })
+
+  it('rejects an unknown source instead of storing free text', async () => {
+    expect((await post({ email: 'x@example.com', source: 'anything' })).status).toBe(400)
+    expect(insert).not.toHaveBeenCalled()
+  })
+
   it('rejects a missing or malformed email and stores nothing', async () => {
     expect((await post({ name: 'x' })).status).toBe(400)
     expect((await post({ email: 'not-an-email' })).status).toBe(400)

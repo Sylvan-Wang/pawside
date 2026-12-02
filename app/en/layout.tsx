@@ -26,7 +26,7 @@ export default function EnglishLayout({ children }: { children: React.ReactNode 
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="wrap site-header__inner">
-          <Link href="/" className="brand" aria-label="Pawside home (Chinese)">
+          <Link href="/en" className="brand" aria-label="Pawside home (English)">
             <span className="brand__mark"><PawMark size={20} /></span>
             Pawside
           </Link>

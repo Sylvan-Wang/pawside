@@ -67,7 +67,7 @@ describe('public site copy', () => {
   })
 
   it('has exactly one h1 per page', () => {
-    for (const page of ['app/welcome/page.tsx', 'app/welcome/method/page.tsx', 'app/welcome/roadmap/page.tsx', 'app/welcome/guides/page.tsx', 'app/welcome/guides/[slug]/page.tsx', 'app/en/guides/[slug]/page.tsx']) {
+    for (const page of ['app/welcome/page.tsx', 'app/welcome/method/page.tsx', 'app/welcome/roadmap/page.tsx', 'app/welcome/guides/page.tsx', 'app/welcome/guides/[slug]/page.tsx', 'app/en/page.tsx', 'app/en/guides/[slug]/page.tsx']) {
       const source = readFileSync(join(ROOT, page), 'utf8')
       expect(source.match(/<h1[\s>]/g)?.length).toBe(1)
     }
