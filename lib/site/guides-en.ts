@@ -104,6 +104,57 @@ export const EN_GUIDES: EnglishGuide[] = [
       { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
     ],
   },
+  {
+    slug: 'how-to-choose-weight',
+    zhSlug: 'how-to-choose-weight',
+    title: 'How much weight should a beginner lift? Start with "2 more reps"',
+    seoTitle: 'How much weight should I lift as a beginner? Picking and adding weight',
+    description:
+      "Not sure how heavy to go on your first sets? Use one question: how many more reps could you do? How to find your starting weight, and when to add more.",
+    lede: "Don't guess, and don't copy the person next to you. Finish the set and ask how many more reps you had left.",
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    minutes: 4,
+    body: [
+      { type: 'p', text: "Standing at a machine, the usual question is how much to put on. Too light feels like a waste, too heavy feels risky, and whatever the person before you used tells you nothing. There's a simple test anyone can use: when you finish the set, ask yourself how many more reps you could have done if you had to." },
+      { type: 'cat', pose: 'confused', caption: "How heavy? Not whatever the last person used." },
+
+      { type: 'h2', text: 'What the right weight feels like' },
+      { type: 'p', text: 'For most working sets, the target is this: when you reach the reps your plan asks for, you could still do 1 or 2 more, and every rep looks the same.' },
+      { type: 'list', items: [
+        'You hit the target reps and could easily do 4 or more extra: too light.',
+        'You hit the target reps and could do 1 or 2 more: about right.',
+        "You can't reach the target reps, or the last few turn into swinging, bouncing or arching your back: too heavy.",
+      ] },
+      { type: 'p', text: "That's why the same exercise uses different weights for 12 reps and for 8. If your bench press working sets are 12, 10 and 8 reps, the sets with fewer reps can be a little heavier." },
+
+      { type: 'h2', text: 'Finding it on your first day' },
+      { type: 'list', items: [
+        "Start with a weight you're sure you can do easily. Do one warm-up set and get a feel for the movement.",
+        'Add a little and do your first working set. When you finish, ask: how many more could I have done?',
+        "Lots more? Add a little for the next set. Couldn't finish? Take a little off.",
+        'Write down the weight that felt right, and start from there next time.',
+      ] },
+      { type: 'p', text: "Those first few sets are how you find your weights, so they aren't wasted. It's better to go a bit light and get the movement right. Once it feels steady, adding weight from there is faster than starting too heavy and losing your form." },
+      { type: 'cat', pose: 'dumbbell', caption: 'The first few sets are for finding your weight.' },
+
+      { type: 'h2', text: 'One-sided and leg exercises: steady first' },
+      { type: 'p', text: "Single-leg deadlifts, Bulgarian split squats and other one-sided exercises are hard on your balance. At first the goal isn't the weight; it's getting every rep done steadily on both sides. If you wobble or a knee caves in, drop the weight. It's normal for one side to be stronger, so choose the weight for the weaker side." },
+
+      { type: 'h2', text: 'When to add weight' },
+      { type: 'p', text: "One good session doesn't mean it's time to go up. A safer rule: when you can do every set's target reps with the same weight two sessions in a row, with 1 or 2 reps left on the last set, add the smallest step next time." },
+      { type: 'list', items: [
+        'On a barbell that usually means 2.5 kg in total (1.25 kg a side), or about 5 lb. On dumbbells and machines, go up the smallest step available.',
+        "After you add weight, it's normal to fall a rep or two short. Stay at that weight for a few sessions until you hit the reps again.",
+        "On a day when you slept badly or feel run down, use last time's weight, or even a little less. That's fine.",
+      ] },
+      { type: 'cat', pose: 'notes', caption: 'Same weight, all reps, twice in a row? Add the smallest step.' },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, each set shows its target reps, and you tap a set when it's done to record the weight and reps, in kg or lb. Next time you can look back at what you used, so you start from the right weight instead of guessing again." },
+      { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
+    ],
+  },
 ]
 
 export const enGuideBySlug = (slug: string) => EN_GUIDES.find((guide) => guide.slug === slug)
