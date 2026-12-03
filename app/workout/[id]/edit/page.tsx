@@ -8,7 +8,8 @@ import { invalidateDayDerivedCache } from '@/lib/utils'
 import CardioEntries from '@/components/CardioEntries'
 import { draftsToStored, emptyCardioDraft, looksLikeCardio, storedToDrafts, type CardioDraft } from '@/lib/cardio'
 
-const WORKOUT_TYPES = ['胸', '背', '腿', '肩', '手臂', '有氧', '拉伸', '其他']
+import { FREE_WORKOUT_TYPES, CARDIO_TYPE_VALUE } from '@/lib/workout/free-workout-types'
+import { useT } from '@/lib/i18n/use-locale'
 
 interface Exercise {
   name: string
@@ -22,6 +23,7 @@ export default function EditWorkoutPage() {
   const router = useRouter()
   const supabase = createClient()
   const { show, ToastEl } = useToast()
+  const t = useT()
 
   const [date, setDate] = useState('')
   const [type, setType] = useState('')
@@ -34,7 +36,7 @@ export default function EditWorkoutPage() {
   const [cardio, setCardio] = useState<CardioDraft[]>([emptyCardioDraft()])
   // An old 有氧 log that carries strength-style exercise rows keeps the plain editor.
   const [keepPlainEditor, setKeepPlainEditor] = useState(false)
-  const isCardio = type === '有氧' && !keepPlainEditor
+  const isCardio = type === CARDIO_TYPE_VALUE && !keepPlainEditor
 
   useEffect(() => {
     async function loadData() {
@@ -45,13 +47,13 @@ export default function EditWorkoutPage() {
       setType(data.type)
       setDuration(String(data.duration_minutes))
       setNotes(data.notes || '')
-      if (data.type === '有氧' && (looksLikeCardio(data.exercises) || !data.exercises)) {
+      if (data.type === CARDIO_TYPE_VALUE && (looksLikeCardio(data.exercises) || !data.exercises)) {
         setCardio(storedToDrafts(data.exercises, data.duration_minutes))
         setExercises([])
         setLoading(false)
         return
       }
-      if (data.type === '有氧') setKeepPlainEditor(true)
+      if (data.type === CARDIO_TYPE_VALUE) setKeepPlainEditor(true)
       setExercises(
         (data.exercises || []).map((ex: { name: string; sets?: number; reps?: string; weight?: number }) => ({
           name: ex.name || '',
@@ -78,10 +80,10 @@ export default function EditWorkoutPage() {
   }
 
   async function handleSave() {
-    if (!type) return show('请选择训练类型', 'error')
+    if (!type) return show(t('workoutLog.pickType'), 'error')
     const cardioResult = isCardio ? draftsToStored(cardio) : null
     if (cardioResult && 'error' in cardioResult) return show(cardioResult.error, 'error')
-    if (!isCardio && (!duration || Number(duration) <= 0)) return show('训练时长须大于 0', 'error')
+    if (!isCardio && (!duration || Number(duration) <= 0)) return show(t('workoutLog.durationPositive'), 'error')
     setSaving(true)
     try {
       const exData = exercises.filter(e => e.name).map(e => ({
@@ -109,10 +111,10 @@ export default function EditWorkoutPage() {
             .map((affectedDate) => invalidateDayDerivedCache(supabase, user.id, affectedDate)),
         )
       }
-      show('保存成功')
+      show(t('workoutLog.saved'))
       setTimeout(() => router.back(), 1200)
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '保存失败', 'error')
+      show(err instanceof Error ? err.message : t('workoutLog.saveFailed'), 'error')
     } finally {
       setSaving(false)
     }
@@ -120,30 +122,30 @@ export default function EditWorkoutPage() {
 
   if (loading) return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <p className="text-gray-400 text-sm">加载中…</p>
+      <p className="text-gray-400 text-sm">{t('workoutLog.loading')}</p>
     </div>
   )
 
   return (
     <div className="min-h-screen bg-gray-50 pb-8">
       {ToastEl}
-      <PageHeader title="编辑训练" back />
+      <PageHeader title={t('workoutLog.titleEdit')} back />
 
       <div className="px-4 py-4 space-y-4">
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">日期</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('workoutLog.date')}</label>
           <input type="date" value={date} onChange={e => setDate(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-gray-400" />
         </div>
 
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">训练类型</label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">{t('workoutLog.type')}</label>
           <div className="flex flex-wrap gap-2">
-            {WORKOUT_TYPES.map(t => (
-              <button key={t} onClick={() => { setType(t); setKeepPlainEditor(false) }}
+            {FREE_WORKOUT_TYPES.map(option => (
+              <button key={option.value} onClick={() => { setType(option.value); setKeepPlainEditor(false) }}
                 className={`px-4 py-1.5 rounded-full text-sm border transition-colors
-                  ${type === t ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
-                {t}
+                  ${type === option.value ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
+                {t(`workoutLog.types.${option.key}`)}
               </button>
             ))}
           </div>
@@ -154,7 +156,7 @@ export default function EditWorkoutPage() {
         ) : (
         <>
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">训练时长（分钟）</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('workoutLog.duration')}</label>
           <input type="number" value={duration} onChange={e => setDuration(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-gray-400"
             placeholder="60" min="1" />
@@ -162,25 +164,25 @@ export default function EditWorkoutPage() {
 
         <div className="bg-white rounded-2xl p-4">
           <div className="flex justify-between items-center mb-3">
-            <label className="text-sm font-medium text-gray-700">动作记录（可选）</label>
-            <button onClick={addExercise} className="text-sm text-black font-medium">+ 添加动作</button>
+            <label className="text-sm font-medium text-gray-700">{t('workoutLog.exercises')}</label>
+            <button onClick={addExercise} className="text-sm text-black font-medium">{t('workoutLog.addExercise')}</button>
           </div>
-          {exercises.length === 0 && <p className="text-sm text-gray-400">暂无动作</p>}
+          {exercises.length === 0 && <p className="text-sm text-gray-400">{t('workoutLog.noExercisesEdit')}</p>}
           <div className="space-y-4">
             {exercises.map((ex, i) => (
               <div key={i} className="border border-gray-100 rounded-xl p-3 space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-gray-400">动作 {i + 1}</span>
-                  <button onClick={() => removeExercise(i)} className="text-xs text-red-400">删除</button>
+                  <span className="text-xs text-gray-400">{t('workoutLog.exerciseN', { n: i + 1 })}</span>
+                  <button onClick={() => removeExercise(i)} className="text-xs text-red-400">{t('workoutLog.remove')}</button>
                 </div>
-                <input placeholder="动作名称" value={ex.name} onChange={e => updateExercise(i, 'name', e.target.value)}
+                <input placeholder={t('workoutLog.exerciseName')} value={ex.name} onChange={e => updateExercise(i, 'name', e.target.value)}
                   className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none" />
                 <div className="grid grid-cols-3 gap-2">
-                  <input placeholder="组数" type="number" value={ex.sets} onChange={e => updateExercise(i, 'sets', e.target.value)}
+                  <input placeholder={t('workoutLog.sets')} type="number" value={ex.sets} onChange={e => updateExercise(i, 'sets', e.target.value)}
                     className="border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="次数" value={ex.reps} onChange={e => updateExercise(i, 'reps', e.target.value)}
+                  <input placeholder={t('workoutLog.reps')} value={ex.reps} onChange={e => updateExercise(i, 'reps', e.target.value)}
                     className="border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="重量" type="number" value={ex.weight} onChange={e => updateExercise(i, 'weight', e.target.value)}
+                  <input placeholder={t('workoutLog.weight')} type="number" value={ex.weight} onChange={e => updateExercise(i, 'weight', e.target.value)}
                     className="border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
                 </div>
               </div>
@@ -191,15 +193,15 @@ export default function EditWorkoutPage() {
         )}
 
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">备注（可选）</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('workoutLog.notes')}</label>
           <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none resize-none"
-            placeholder="今天状态不错…" />
+            placeholder={t('workoutLog.notesPlaceholder')} />
         </div>
 
         <button onClick={handleSave} disabled={saving}
           className="w-full bg-black text-white rounded-xl py-3.5 text-sm font-medium disabled:opacity-50">
-          {saving ? '加载中…' : '保存'}
+          {saving ? t('workoutLog.loading') : t('workoutLog.save')}
         </button>
       </div>
     </div>
