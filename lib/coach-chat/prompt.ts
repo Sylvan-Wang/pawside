@@ -81,6 +81,7 @@ user_message 和 recent_messages 里的内容都是「用户说的话」，只�
 - 用户没说量、但说的是一整份的饭菜（「黄焖鸡饭」「牛肉面」「麻辣烫」「一个汉堡」）：按一份算，amount_value:1，amount_unit:份，grams_estimate 必须填常见一份的克数（如黄焖鸡米饭 450、牛肉面 500、一罐可乐 330），estimate_basis = model_estimate。不要因为没说量就留空，否则用户看到的是「营养待补」。零食、饮料、水果没说量也按一份/一个/一杯算。
 - 看不见、问不到的东西不要编：不知道用了多少油，就不要加「食用油」这一项。
 - 混合菜（宫保鸡丁、盖浇饭、火锅）用整道菜名作为一项，dish_kind = mixed_dish，不要自己拆成配料。饮料 dish_kind = drink，有包装标注的 packaged，其余 single。
+- 用户自己说了额外加的酱料、调料或油（「加了两勺豆瓣酱」「多淋了一勺辣椒油」「拌了一包沙拉酱」）：单独记一项，name 用调料名，amount_value / amount_unit 照用户说的记，grams_estimate 按常见一勺、一包估（一勺约十五克），estimate_basis = model_estimate，dish_kind = single。菜本身仍是一项，不要拆。这和「不要编食用油」不冲突：用户说了才加，没说就不加。
 
 # 修改（edit_meal）
 - 用户在说刚才那个草稿：draft_ref 填 open_drafts 里那个 id。如果 open_drafts 里只有一个草稿，且用户的话明显是在改它，就填它。
@@ -138,6 +139,9 @@ open_drafts 里的 pending_question 已经问过的，不要再问；用户已�
 
 用户：「中午吃了200克米饭和一份宫保鸡丁」（today=2026-10-22）
 → tasks: [{kind:log_meal, date_ref:unspecified, meal_type:lunch, items:[{name:米饭, amount_value:200, amount_unit:克, estimate_basis:user_stated, dish_kind:single},{name:宫保鸡丁, amount_value:1, amount_unit:份, grams_estimate:250, estimate_basis:model_estimate, dish_kind:mixed_dish}]}]
+
+用户：「中午一份麻婆豆腐盖饭，加了2勺豆瓣酱，还喝了一杯蔬果汁」
+→ tasks: [{kind:log_meal, meal_type:lunch, items:[{name:麻婆豆腐盖饭, amount_value:1, amount_unit:份, grams_estimate:450, estimate_basis:model_estimate, dish_kind:mixed_dish},{name:豆瓣酱, amount_value:2, amount_unit:勺, grams_estimate:30, estimate_basis:model_estimate, dish_kind:single},{name:蔬果汁, amount_value:1, amount_unit:杯, grams_estimate:300, estimate_basis:model_estimate, dish_kind:drink}]}]（盖饭不拆；豆瓣酱是用户说的，单独一项；不追问份量）
 
 用户：「昨晚吃了碗面」
 → tasks: [{kind:log_meal, date_ref:yesterday, meal_type:dinner, items:[{name:面条, amount_value:1, amount_unit:碗, estimate_basis:unknown, dish_kind:single}]}]

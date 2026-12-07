@@ -2,8 +2,13 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import {
   applyAuthPersistence,
+  AUTH_COOKIE_OPTIONS,
   AUTH_PERSISTENCE_COOKIE,
+  AUTH_RENEWED_COOKIE,
+  AUTH_RENEWED_MAX_AGE,
   authPersistenceFromCookie,
+  isSupabaseAuthCookie,
+  isTransientAuthFailure,
 } from '@/lib/supabase/auth-persistence'
 
 function redirectWithAuthCookies(url: URL, authResponse: NextResponse) {
@@ -16,6 +21,7 @@ function redirectWithAuthCookies(url: URL, authResponse: NextResponse) {
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
+  let sessionCookiesWritten = false
   const persistence = authPersistenceFromCookie(
     request.cookies.get(AUTH_PERSISTENCE_COOKIE)?.value,
   )
@@ -27,6 +33,7 @@ export async function proxy(request: NextRequest) {
       cookies: {
         getAll() { return request.cookies.getAll() },
         setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+          sessionCookiesWritten = true
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
           supabaseResponse = NextResponse.next({ request })
           cookiesToSet.forEach(({ name, value, options }) =>
@@ -41,8 +48,31 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  const hadAuthCookies = request.cookies.getAll().some(cookie => isSupabaseAuthCookie(cookie.name))
+  const { data: { user: verifiedUser }, error: authError } = await supabase.auth.getUser()
+  // Supabase unreachable for a moment (network, timeout, 5xx) is not a logout. Sending the person
+  // to the login page here made them sign in again while their session was still valid.
+  const user = verifiedUser ?? (hadAuthCookies && isTransientAuthFailure(authError) ? 'unverified' : null)
   const { pathname } = request.nextUrl
+
+  // Safari caps JavaScript-written cookies at 7 days; re-send the login cookies from the server
+  // (uncapped) once a day so a remembered login stays remembered. See AUTH_RENEWED_COOKIE.
+  if (
+    verifiedUser &&
+    persistence === 'persistent' &&
+    !sessionCookiesWritten &&
+    !request.cookies.has(AUTH_RENEWED_COOKIE)
+  ) {
+    request.cookies.getAll()
+      .filter(cookie => isSupabaseAuthCookie(cookie.name))
+      .forEach(cookie => supabaseResponse.cookies.set(cookie.name, cookie.value, AUTH_COOKIE_OPTIONS))
+    supabaseResponse.cookies.set(AUTH_RENEWED_COOKIE, '1', {
+      path: '/',
+      sameSite: 'lax',
+      httpOnly: true,
+      maxAge: AUTH_RENEWED_MAX_AGE,
+    })
+  }
 
   const publicPaths = ['/auth', '/privacy', '/terms', '/welcome', '/og']
   // English public pages live under /en (exact segment, so a future /energy route stays private).
