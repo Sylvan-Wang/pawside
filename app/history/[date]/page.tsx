@@ -9,7 +9,7 @@ import PageHeader from '@/components/PageHeader'
 import { useToast } from '@/components/Toast'
 import { invalidateDayDerivedCache } from '@/lib/utils'
 import CoachCard, { type CoachCardState } from '@/components/CoachCard'
-import { useT } from '@/lib/i18n/use-locale'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 interface WorkoutLog {
   id: string
   type: string
@@ -48,6 +48,7 @@ export default function HistoryDetailPage() {
   const { date } = useParams<{ date: string }>()
   const router = useRouter()
   const t = useT()
+  const [locale] = useLocale()
   const supabase = createClient()
   const { show, ToastEl } = useToast()
   const [workouts, setWorkouts] = useState<WorkoutLog[]>([])
@@ -221,7 +222,7 @@ export default function HistoryDetailPage() {
                       <div className="mt-1.5 space-y-0.5">
                         {w.exercises.map((ex, i) => (
                           <p key={i} className="text-xs text-gray-600">
-                            {describeLoggedExercise(ex)}
+                            {describeLoggedExercise(ex, locale)}
                           </p>
                         ))}
                       </div>
@@ -252,7 +253,7 @@ export default function HistoryDetailPage() {
               <div key={f.id} className="mb-4 last:mb-0 pb-4 last:pb-0 border-b last:border-0 border-gray-50">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
-                    <p className="text-sm font-medium mb-1">{mealTypeLabel(f.meal_type)}</p>
+                    <p className="text-sm font-medium mb-1">{mealTypeLabel(f.meal_type, locale)}</p>
                     <div className="space-y-0.5">
                       {f.foods.map((item, i) => (
                         <p key={i} className="text-xs text-gray-600">
