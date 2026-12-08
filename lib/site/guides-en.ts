@@ -155,6 +155,51 @@ export const EN_GUIDES: EnglishGuide[] = [
       { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
     ],
   },
+  {
+    slug: 'sore-muscles-can-i-train',
+    zhSlug: 'sore-muscles-can-i-train',
+    title: 'Still sore from your last workout? Can you train today?',
+    seoTitle: 'Sore after a workout: can you still train? Soreness vs pain, and what to do the next day',
+    description:
+      "Sore the day after training and not sure whether to go back? How to tell normal soreness from pain that means stop, and how a rotating split lets sore muscles rest while you train the rest.",
+    lede: "Being sore doesn't mean you trained well, and it doesn't mean you can't train. What matters is telling soreness from pain.",
+    published: '2026-12-08',
+    updated: '2026-12-08',
+    minutes: 4,
+    body: [
+      { type: 'p', text: "When you're new, or coming back after a break, it's normal to be sore for a day or two afterwards: stairs feel harder, lifting your arms aches. That's when a lot of people hesitate. Should I go today? Will I make it worse?" },
+      { type: 'cat', pose: 'cry', caption: 'Wobbly on the stairs? First, is it soreness or pain?' },
+
+      { type: 'h2', text: 'First: soreness or pain?' },
+      { type: 'table', head: ['', 'Normal muscle soreness', 'Pain that means stop'], rows: [
+        ['When it shows up', 'A day or two after training, building slowly', 'Suddenly during a set, or every time you do one movement'],
+        ['Where', 'The muscle you trained, a broad ache or tightness', 'A joint, one specific spot, or much worse on one side'],
+        ['What it feels like', 'Aches when pressed, eases once you move and warm up', 'Sharp or stabbing, worse the more you move, or swelling'],
+        ['How long', 'Fades over a few days', "Doesn't improve after a few days, or keeps getting worse"],
+      ] },
+      { type: 'p', text: "If it sounds like the right-hand column, stop training that area and see a doctor or physical therapist. Everything below is only about the ordinary soreness on the left." },
+
+      { type: 'h2', text: 'How to train when you are sore' },
+      { type: 'list', items: [
+        'Train something else. Yesterday was push and your chest and shoulders are sore? Today is pull, so train your back.',
+        "The sore muscle is up today, but it's only a little sore: warm up properly. If it feels much better after the warm-up, train as planned. If it's still very sore, go a bit lighter or do one or two fewer sets.",
+        "So sore that walking or lifting your arms is hard: rest today. That isn't slacking.",
+      ] },
+
+      { type: 'h2', text: 'Why a rotating split suits beginners' },
+      { type: 'p', text: "Push / pull / legs splits your body into three parts and rotates through them. The part you trained today doesn't come up again for two more sessions, which gives it time to recover. Go by order, not by the calendar: if you take an extra rest day, next time you just do the day that was next. Nothing to make up." },
+      { type: 'cat', pose: 'sleep', caption: 'What you trained today gets two sessions off.' },
+
+      { type: 'h2', text: "Soreness isn't how you measure progress" },
+      { type: 'p', text: "Some people think no soreness means it didn't work, so they keep pushing harder. In fact you get the most sore when you're new, after a new exercise, or after a long break. After a few weeks, the same workout leaves you much less sore. That doesn't mean it stopped working." },
+      { type: 'p', text: "A better sign is in your notes: for the same exercise, are you doing a little more weight or a rep or two more than a few weeks ago, with clean form? If so, you're progressing, sore or not." },
+      { type: 'cat', pose: 'cool', caption: "Not sore anymore? That doesn't mean it stopped working." },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, you can rate how well you slept and how recovered you feel from 1 to 5, and look back at when you recover faster or slower. Your plan goes through its days in the order you finish them, so an extra rest day doesn't throw anything off. Each set you tap records its weight and reps, so you can see your progress in numbers instead of in how sore you are." },
+      { type: 'note', text: "This is general information, not medical advice, and it can't tell you whether you're injured. For pain that doesn't go away, joint pain, swelling, or anything you're unsure about, check with a doctor or a qualified professional first." },
+    ],
+  },
 ]
 
 export const enGuideBySlug = (slug: string) => EN_GUIDES.find((guide) => guide.slug === slug)
