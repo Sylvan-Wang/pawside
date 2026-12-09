@@ -351,6 +351,18 @@ export const en: Messages = {
       dailyLoad: 'Couldn’t load today’s nutrition',
     },
   },
+  foodEdit: {
+    title: 'Edit meal',
+    loading: 'Loading…',
+    remove: 'Remove',
+    namePlaceholder: 'Food name',
+    weight: 'Weight (g)',
+    calories: 'Calories (kcal)',
+    protein: 'Protein (g)',
+    carbs: 'Carbs (g)',
+    fat: 'Fat (g)',
+    manualNote: 'Saved with the numbers you entered',
+  },
   home: {
     brand: 'Pawside',
     loading: 'Loading…',
