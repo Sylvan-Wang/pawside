@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/site/JsonLd'
 import { GUIDES, guideBySlug, guideOgImage, guidePath, type GuideBlock } from '@/lib/site/guides'
+import { relatedSlugs } from '@/lib/site/guide-links'
 import { SITE_NAME, SITE_URL } from '@/lib/site/content'
 import { enGuideForZh, enGuidePath } from '@/lib/site/guides-en'
 
@@ -66,7 +67,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = guideBySlug(slug)
   if (!guide) notFound()
   const url = `${SITE_URL}${guidePath(guide)}`
-  const others = GUIDES.filter((item) => item.slug !== guide.slug)
+  const related = relatedSlugs(guide.slug, GUIDES.map((item) => item.slug))
+    .map((s) => guideBySlug(s))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+  // 「接着看」：相关的排前面，其余按原顺序
+  const others = [
+    ...related,
+    ...GUIDES.filter((item) => item.slug !== guide.slug && !related.includes(item)),
+  ]
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -107,6 +115,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <section className="sec">
           <div className="wrap guide">
             {guide.body.map((block, index) => <Block key={index} block={block} />)}
+            {related.length > 0 && (
+              <nav aria-label="相关阅读" style={{ marginTop: 32 }}>
+                <h2 className="title guide__h2">相关阅读</h2>
+                <ul className="list">
+                  {related.map((item) => (
+                    <li key={item.slug}><Link href={guidePath(item)}>{item.title}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
             <p style={{ marginTop: 32 }}><Link href="/auth" className="btn btn--ink">开始使用</Link></p>
           </div>
         </section>
