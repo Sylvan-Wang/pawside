@@ -4,13 +4,9 @@ import { useParams, useRouter } from 'next/navigation'
 import PageHeader from '@/components/PageHeader'
 import { useToast } from '@/components/Toast'
 import { applyFoodEdit, basisOf, type EditableFood } from '@/lib/food-edit'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 
-const MEAL_TYPES = [
-  { value: 'breakfast', label: '早餐' },
-  { value: 'lunch', label: '午餐' },
-  { value: 'dinner', label: '晚餐' },
-  { value: 'snack', label: '加餐' },
-] as const
+const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack'] as const
 
 type FoodItem = EditableFood
 
@@ -18,6 +14,8 @@ export default function EditFoodPage() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const { show, ToastEl } = useToast()
+  const t = useT()
+  const [locale] = useLocale()
 
   const [date, setDate] = useState('')
   const [mealType, setMealType] = useState('')
@@ -79,10 +77,10 @@ export default function EditFoodPage() {
   }
 
   async function handleSave() {
-    if (!mealType) return show('请选择餐别', 'error')
+    if (!mealType) return show(t('food.save.needMeal'), 'error')
     // A food saved without a weight (rawOnly) stays in the record; dropping it here would delete it silently.
     const valid = foods.filter(f => f.name && (f.weight || f.rawOnly))
-    if (valid.length === 0) return show('至少填写一个食物的名称和重量', 'error')
+    if (valid.length === 0) return show(t('food.save.needFood'), 'error')
     setSaving(true)
     try {
       const response = await fetch(`/api/nutrition/food-log/${id}`, {
@@ -122,7 +120,7 @@ export default function EditFoodPage() {
         }),
       })
       const payload = await response.json()
-      if (!response.ok) throw new Error(payload?.error?.message || '保存失败')
+      if (!response.ok) throw new Error((locale === 'zh' && payload?.error?.message) || t('food.save.failed'))
 
       if (typeof window !== 'undefined') {
         for (const affectedDate of payload.data?.affected_dates ?? [date]) {
@@ -132,10 +130,10 @@ export default function EditFoodPage() {
           sessionStorage.removeItem(`ai_summary_v3_${affectedDate}`)
         }
       }
-      show('保存成功')
+      show(t('food.save.success'))
       setTimeout(() => router.back(), 1200)
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '保存失败', 'error')
+      show(err instanceof Error ? err.message : t('food.save.failed'), 'error')
     } finally {
       setSaving(false)
     }
@@ -143,30 +141,30 @@ export default function EditFoodPage() {
 
   if (loading) return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <p className="text-gray-400 text-sm">加载中…</p>
+      <p className="text-gray-400 text-sm">{t('foodEdit.loading')}</p>
     </div>
   )
 
   return (
     <div className="min-h-screen bg-gray-50 pb-8">
       {ToastEl}
-      <PageHeader title="编辑饮食" back />
+      <PageHeader title={t('foodEdit.title')} back />
 
       <div className="px-4 py-4 space-y-4">
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">日期</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('food.date')}</label>
           <input type="date" value={date} onChange={e => setDate(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-gray-400" />
         </div>
 
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm font-medium text-gray-700 mb-2">餐别</label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">{t('food.meal.label')}</label>
           <div className="flex gap-2">
             {MEAL_TYPES.map(m => (
-              <button key={m.value} onClick={() => setMealType(m.value)}
+              <button key={m} onClick={() => setMealType(m)}
                 className={`flex-1 py-2 rounded-xl text-sm border transition-colors
-                  ${mealType === m.value ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
-                {m.label}
+                  ${mealType === m ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-600'}`}>
+                {t(`food.meal.${m}`)}
               </button>
             ))}
           </div>
@@ -174,34 +172,34 @@ export default function EditFoodPage() {
 
         <div className="bg-white rounded-2xl p-4">
           <div className="flex justify-between items-center mb-3">
-            <label className="text-sm font-medium text-gray-700">食物列表</label>
-            <button onClick={addFood} className="text-sm text-black font-medium">+ 添加食物</button>
+            <label className="text-sm font-medium text-gray-700">{t('food.list.title')}</label>
+            <button onClick={addFood} className="text-sm text-black font-medium">{t('food.list.add')}</button>
           </div>
           <div className="space-y-4">
             {foods.map((food, i) => (
               <div key={i} className="border border-gray-100 rounded-xl p-3 space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs text-gray-400">食物 {i + 1}</span>
+                  <span className="text-xs text-gray-400">{t('food.row.label', { n: i + 1 })}</span>
                   {foods.length > 1 && (
-                    <button onClick={() => removeFood(i)} className="text-xs text-red-400">删除</button>
+                    <button onClick={() => removeFood(i)} className="text-xs text-red-400">{t('foodEdit.remove')}</button>
                   )}
                 </div>
-                <input placeholder="食物名称" value={food.name} onChange={e => updateFood(i, 'name', e.target.value)}
+                <input placeholder={t('foodEdit.namePlaceholder')} value={food.name} onChange={e => updateFood(i, 'name', e.target.value)}
                   className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none" />
                 <div className="grid grid-cols-2 gap-2">
-                  <input placeholder="重量(g)" type="number" value={food.weight} onChange={e => updateFood(i, 'weight', e.target.value)}
+                  <input placeholder={t('foodEdit.weight')} type="number" value={food.weight} onChange={e => updateFood(i, 'weight', e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="热量(kcal)" type="number" value={food.calories} onChange={e => updateFood(i, 'calories', e.target.value)}
+                  <input placeholder={t('foodEdit.calories')} type="number" value={food.calories} onChange={e => updateFood(i, 'calories', e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="蛋白质(g)" type="number" value={food.protein} onChange={e => updateFood(i, 'protein', e.target.value)}
+                  <input placeholder={t('foodEdit.protein')} type="number" value={food.protein} onChange={e => updateFood(i, 'protein', e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="碳水(g)" type="number" value={food.carbs} onChange={e => updateFood(i, 'carbs', e.target.value)}
+                  <input placeholder={t('foodEdit.carbs')} type="number" value={food.carbs} onChange={e => updateFood(i, 'carbs', e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
-                  <input placeholder="脂肪(g)" type="number" value={food.fat} onChange={e => updateFood(i, 'fat', e.target.value)}
+                  <input placeholder={t('foodEdit.fat')} type="number" value={food.fat} onChange={e => updateFood(i, 'fat', e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-2 py-2 text-sm outline-none" />
                 </div>
                 {food.manualNutrition && (
-                  <p className="text-xs text-gray-400">会按你填写的数字保存</p>
+                  <p className="text-xs text-gray-400">{t('foodEdit.manualNote')}</p>
                 )}
               </div>
             ))}
@@ -210,7 +208,7 @@ export default function EditFoodPage() {
 
         <button onClick={handleSave} disabled={saving}
           className="w-full bg-black text-white rounded-xl py-3.5 text-sm font-medium disabled:opacity-50">
-          {saving ? '加载中…' : '保存'}
+          {saving ? t('food.save.loading') : t('food.save.button')}
         </button>
       </div>
     </div>

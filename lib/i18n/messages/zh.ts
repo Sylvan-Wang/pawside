@@ -359,6 +359,18 @@ export const zh = {
       dailyLoad: '当日营养读取失败',
     },
   },
+  foodEdit: {
+    title: '编辑饮食',
+    loading: '加载中…',
+    remove: '删除',
+    namePlaceholder: '食物名称',
+    weight: '重量(g)',
+    calories: '热量(kcal)',
+    protein: '蛋白质(g)',
+    carbs: '碳水(g)',
+    fat: '脂肪(g)',
+    manualNote: '会按你填写的数字保存',
+  },
   home: {
     brand: '爪边',
     loading: '读取中…',
