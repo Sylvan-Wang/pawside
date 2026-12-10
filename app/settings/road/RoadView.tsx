@@ -9,6 +9,7 @@ import type { MessageKey } from '@/lib/i18n'
 import { fractionForPosition, pointAt, ROAD_W, type Season } from '@/lib/road/geometry'
 import type { RoadState } from '@/lib/road/milestones'
 import { SITE_URL } from '@/lib/site/content'
+import { isRoadRecapEnabled, parseMemory, RECAP_STORAGE_KEY } from '@/lib/road/recap'
 
 type RoadResponse = RoadState & { today: string; season: Season }
 
@@ -60,6 +61,24 @@ export default function RoadView() {
   const [shareError, setShareError] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const shareRef = useRef<SVGSVGElement>(null)
+  const recapEnabled = isRoadRecapEnabled()
+  const [recapOn, setRecapOn] = useState(true)
+
+  useEffect(() => {
+    if (!recapEnabled) return
+    let disabled = false
+    try { disabled = parseMemory(window.localStorage.getItem(RECAP_STORAGE_KEY)).disabled } catch { /* 读不到就当开着 */ }
+    void Promise.resolve().then(() => setRecapOn(!disabled))
+  }, [recapEnabled])
+
+  function toggleRecap() {
+    const next = !recapOn
+    setRecapOn(next)
+    try {
+      const memory = parseMemory(window.localStorage.getItem(RECAP_STORAGE_KEY))
+      window.localStorage.setItem(RECAP_STORAGE_KEY, JSON.stringify({ ...memory, disabled: !next }))
+    } catch { /* 存不下也只影响本机 */ }
+  }
 
   const fetchRoad = useCallback(async () => {
     try {
@@ -104,6 +123,16 @@ export default function RoadView() {
       try { setCatData(await toDataUrl(CAT_SRC)) } catch { setShareError(true) }
     }
   }
+
+  // 从开屏回顾点「生成分享图」进来（?share=1）：数据到了直接打开分享图。
+  const autoShared = useRef(false)
+  useEffect(() => {
+    if (!data || autoShared.current) return
+    if (new URLSearchParams(window.location.search).get('share') !== '1') return
+    autoShared.current = true
+    void Promise.resolve().then(openShare)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data])
 
   async function saveImage() {
     const svg = shareRef.current
@@ -184,6 +213,18 @@ export default function RoadView() {
           <button onClick={() => void openShare()} className="rounded-full bg-black px-4 py-2 text-sm text-white">{t('road.share')}</button>
         </div>
         <p className="mt-1 text-center text-[11px] text-gray-400">{data.recordDays === 0 ? t('road.startHint') : t('road.note')}</p>
+        {recapEnabled && (
+          <div className="mt-2 flex items-center justify-between gap-3 border-t border-gray-100 pt-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-700">{t('road.recap.settingLabel')}</p>
+              <p className="text-[11px] leading-4 text-gray-400">{t('road.recap.settingHint')}</p>
+            </div>
+            <button onClick={toggleRecap} role="switch" aria-checked={recapOn}
+              className={`shrink-0 rounded-full px-3 py-1 text-xs ${recapOn ? 'bg-black text-white' : 'border border-gray-300 text-gray-500'}`}>
+              {recapOn ? t('road.recap.settingOn') : t('road.recap.settingOff')}
+            </button>
+          </div>
+        )}
       </div>
 
       {sharing && (
