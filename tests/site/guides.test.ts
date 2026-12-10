@@ -18,6 +18,17 @@ describe('training guides (/welcome/guides)', () => {
     }
   })
 
+  it('open with a short answer that AI assistants and search snippets can quote', () => {
+    for (const guide of GUIDES) {
+      expect(guide.answer, guide.slug).toBeTruthy()
+      expect(guide.answer!.length, guide.slug).toBeGreaterThan(50)
+      expect(guide.answer!.length, guide.slug).toBeLessThan(160)
+    }
+    const page = readFileSync('app/welcome/guides/[slug]/page.tsx', 'utf8')
+    expect(page).toMatch(/abstract: guide\.answer/)
+    expect(page).toMatch(/guide__answer/)
+  })
+
   it('end with the medical disclaimer and never name a method author', () => {
     for (const guide of GUIDES) {
       const last = guide.body.at(-1)
