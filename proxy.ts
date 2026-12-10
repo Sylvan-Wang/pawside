@@ -114,7 +114,9 @@ export const config = {
   // getUser round trip from every data request. PWA metadata and icons must
   // also remain public so browsers can install Pawside before authentication,
   // and so must the cat stickers, which the public homepage shows too.
+  // /.well-known/assetlinks.json proves to Android that the Play Store app
+  // (android/) owns this site; Google fetches it without a session.
   matcher: [
-    '/((?!api(?:/|$)|_next/static|_next/image|favicon(?:\\.ico|\\.svg)|icon\\.svg|apple-touch-icon(?:-\\d+x\\d+)?\\.png|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|coach-cat/).*)',
+    '/((?!api(?:/|$)|_next/static|_next/image|favicon(?:\\.ico|\\.svg)|icon\\.svg|apple-touch-icon(?:-\\d+x\\d+)?\\.png|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|coach-cat/|icons/|\\.well-known/).*)',
   ],
 }
