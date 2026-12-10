@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { apiError } from '@/lib/api/response'
-import { dateKeyInTimeZone } from '@/lib/utils'
+import { dateKeyInTimeZone, shiftDateKey } from '@/lib/utils'
 import { isRoadEnabled } from '@/lib/road/flag'
 import { computeRoad } from '@/lib/road/milestones'
 import { seasonFor } from '@/lib/road/geometry'
+import { windowCounts } from '@/lib/road/recap'
 
 /**
  * GET /api/road?time_zone=Asia/Shanghai —「我的路」的里程碑状态。
@@ -71,17 +72,26 @@ export async function GET(req: NextRequest) {
     const messageDates = messages.map((at) => dateKeyInTimeZone(new Date(at), timeZone))
     const workoutDates = [...sessions, ...workoutLogs]
     const foodDates = [...oldFood, ...newFood]
+    const recordDates = [...workoutDates, ...foodDates, ...weights, ...messageDates]
 
     const state = computeRoad({
       onboarded: Boolean(profile?.onboarding_completed),
       goal: profile?.goal ?? null,
       weeklyTarget: profile?.weekly_workout_target ?? null,
-      recordDates: [...workoutDates, ...foodDates, ...weights, ...messageDates],
+      recordDates,
       workoutDates,
       foodDates,
     })
     const today = dateKeyInTimeZone(new Date(), timeZone)
-    return NextResponse.json({ ...state, today, season: seasonFor(today) })
+    // 开屏三天回顾用：注册那天、注册后头三天、最近三天（含今天）。只有次数，不含体重和热量。
+    const startDate = user.created_at ? dateKeyInTimeZone(new Date(user.created_at), timeZone) : null
+    const counted = { record: recordDates, workout: workoutDates, food: foodDates }
+    const recap = {
+      startDate,
+      firstDays: startDate ? windowCounts(startDate, 3, counted) : null,
+      lastDays: windowCounts(shiftDateKey(today, -2), 3, counted),
+    }
+    return NextResponse.json({ ...state, today, season: seasonFor(today), recap })
   } catch {
     return apiError('DATABASE_ERROR', '读取记录失败，请稍后再试', 500)
   }
