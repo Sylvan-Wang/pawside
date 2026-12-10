@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   distanceToRoad, fractionForPosition, MILESTONE_FRACTIONS, PLANT_SPOTS, pawprints, pointAt,
-  ROAD_H, ROAD_PATH_D, ROAD_W, ROAD_WIDTH, seededRandom, type Season,
+  ROAD_H, ROAD_PATH_D, ROAD_W, ROAD_WIDTH, seededRandom, signLeft, signWidth, type Season,
 } from '@/lib/road/geometry'
 import type { MilestoneStatus } from '@/lib/road/milestones'
 
@@ -157,8 +157,8 @@ function StartArch({ label }: { label: string }) {
 function Marker({ fraction, label, status }: { fraction: number; label: string; status: MilestoneStatus }) {
   const p = pointAt(fraction)
   const left = p.x > ROAD_W / 2
-  const tw = Math.max(48, [...label].length * 11.5 + 18)
-  const lx = left ? p.x - 34 - tw : p.x + 34
+  const tw = signWidth(label)
+  const lx = signLeft(p.x, tw)
   const todo = status === 'todo'
   return (
     <g>

@@ -138,3 +138,20 @@ export function seasonFor(dateKey: string): Season {
   if (month >= 9 && month <= 11) return 'autumn'
   return 'winter'
 }
+
+const CJK = /[　-鿿＀-￯]/
+
+/**
+ * 路牌宽度（12px 字）。中文按原来的每字 11.5 估；纯英文字窄，按每字 7 估，
+ * 否则英文牌子会宽出画面（例如 "2 full weeks in a row" 原来要 260，画面只有 360）。
+ */
+export function signWidth(label: string): number {
+  const perChar = CJK.test(label) ? 11.5 : 7
+  return Math.max(48, [...label].length * perChar + 18)
+}
+
+/** 路牌左边的 x：贴着里程碑放在路的一侧，超出画面时往回收，左右各留 4。 */
+export function signLeft(x: number, width: number): number {
+  const lx = x > ROAD_W / 2 ? x - 34 - width : x + 34
+  return Math.min(Math.max(4, lx), ROAD_W - 4 - width)
+}
