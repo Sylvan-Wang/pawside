@@ -1,0 +1,402 @@
+{
+  "run_date": "2026-12-12",
+  "generated_at": "2026-12-12T05:11:38.658655+00:00",
+  "source_health": [
+    {
+      "source": "reddit",
+      "target": "r/Fitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/beginnerfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/GYM",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/workout",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/xxfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/bodyweightfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/loseit",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/fitmeals",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/EatCheapAndHealthy",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/MealPrepSunday",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/nutrition",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/ChatGPT",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/artificial",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/personaltraining",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/apps",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/homegym",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/college",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/GradSchool",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "Fitbod",
+      "method": "rss",
+      "status": "empty_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "Hevy",
+      "method": "rss",
+      "status": "empty_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "MyFitnessPal",
+      "method": "rss",
+      "status": "empty_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "MacroFactor",
+      "method": "rss",
+      "status": "empty_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "Strong",
+      "method": "rss",
+      "status": "empty_or_failed",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "Product Hunt",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "Google News 健身App",
+      "method": "rss",
+      "status": "ok",
+      "items": 7
+    },
+    {
+      "source": "news",
+      "target": "Google News 健身App 中文",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "TechCrunch",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "The Verge",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "fitness app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "workout app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "AI personal trainer",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "calorie tracking",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "calorie counter",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "habit app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "habit tracker",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "health app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "strength training",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "weight loss app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "nutrition app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    }
+  ],
+  "cleaning": {
+    "raw": 7,
+    "duplicate": 0,
+    "deleted": 0,
+    "bot": 0,
+    "too_short": 0,
+    "low_signal": 0,
+    "kept": 7
+  },
+  "items": [
+    {
+      "id": "news:5ce6a71fc5fb",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "nutrition",
+      "title": "How One Gravel Cyclist Generates 200+ New Subscriptions Per Month for Nutrition App Hexis - www.entrepreneur.com",
+      "body": "How One Gravel Cyclist Generates 200+ New Subscriptions Per Month for Nutrition App Hexis www.entrepreneur.com",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-11T20:39:59+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOLU1MRnp2S2EyaUpZckNZNmlNM1VYb2RhN2YzZVhfRlkwR3hlUEgzMUFGcmYwV3JlcjgzTDljR1B5NWtvam40S21kT2tDbl9ndkRVaUtjOFp3Wkk5cGhhNDI5UHlrbEFWZTdPeTBFNURqeGdOTkQ0V0ZoWDJyVTV2NVBCc3RodU0xUGFaT19WVFV2N0V5ZmpkbWpIRVpDWjR1YUdoRUZLd05OOFNWSTZuR3pwbHlaRmhDVkxGd2lHNWJyWVFQajRDc2xYcw?oc=5"
+    },
+    {
+      "id": "news:e3920bc0c1b7",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "Hewlett High School seniors launch AI-powered fitness app BioLens - Herald Community Newspapers",
+      "body": "Hewlett High School seniors launch AI-powered fitness app BioLens Herald Community Newspapers",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-11T17:12:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT0VMc1lFcTRHdFBZdGhfV1h3eUZwQmRLTXBSekpGdEViS0VIVTNSTHo0SWFQNF9RTDJWdEVOVy1qOXJzS0VpcEFkNUFLcDJOdVRYc0JicGR2QlRyUzRfZGxUMHA4ejZvNHdGV0wtM3o2OHptLWhzMXZzWjN6SHAzT1pYZlR5RnprTjFFbkp3RWI5Y2Jfclk0NldkQ0RocjkzT2ZsTmp3?oc=5"
+    },
+    {
+      "id": "news:865bc6bfa175",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "TNDM Launches Social Fitness App to Connect Compatible Fitness Partners - Fitt Insider",
+      "body": "TNDM Launches Social Fitness App to Connect Compatible Fitness Partners Fitt Insider",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-10T18:12:53+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVWt4X3M5Qm8zRy16TU1vSHZLTGVDU1JEZmtnQlZVR1pkVFA5OTkzY19HUlUtNzZnWnBxQzBmSkFvRjhRY0RkVi1CbC1GY0lERzloT210QzlraXF4Q3ZpNUJOb2cxMHRsRHJfWDVBZWpKRWxnbFo4QUlhSm9rcGhMTnY3aWhmajljdlhQNVFBemxCQjZTeUF1NmNrS0NTbERSM1Z1TFNUaEkzZFEtQW13?oc=5"
+    },
+    {
+      "id": "news:93b199d74d56",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "A Developer Opens the First Test Invites for a GTA 6 Inspired Fitness App - GTA BOOM",
+      "body": "A Developer Opens the First Test Invites for a GTA 6 Inspired Fitness App GTA BOOM",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-11T20:26:57+00:00",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOa09BWEVrUFJENm5aU0FNWndJdmhqSUdYU1JiQm5iVExjTlJrMURyWTlEVHdtUkZlQlNhWEdBbU9kU3d5QjB1aHVicjNESFVfS3YwVnliRlJJalhDekJkbklBYU9TY255dDdvV2c5YTlJX1BkWElDRm1hanBMMGVDT1dFbmoxemtaUzZrSHRNb0FkZm5td3JLbHpXQ3dXUQ?oc=5"
+    },
+    {
+      "id": "news:a63a9598d37e",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "Fitness Apps Make More Than Any Other Category, Up to a Point - Athletech News",
+      "body": "Fitness Apps Make More Than Any Other Category, Up to a Point Athletech News",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-11T17:02:23+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTXUxTEpwNHVtaWFFakdjczhESUl3a0dFeTl0NTduVHJ5dGVZbUUxc1ktYlR1ZjQwdTBtLUpwLWRreU80ZnhlcHFhdUV0MlJCTVB0c3VaNmhuWXhuYjZDN0dWYlhnTDRocmxMQTVHVnA2dE5wYU94UlZOTEppSUk3dE9mSjkxQUExUlkweXd3R2k?oc=5"
+    },
+    {
+      "id": "news:260646373fce",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "calorie",
+      "title": "Fitbit Air December update tackles step and calorie tracking accuracy - Gadgets & Wearables",
+      "body": "Fitbit Air December update tackles step and calorie tracking accuracy Gadgets & Wearables",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-10T21:13:21+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcnBUZjdVVmZiLU52WnVrWmx5NTcwWnoxLWxETndJWWJFZkxkX19GS2dTXy1uZHNkb3pDU1RhanNBLXd0Vk9MTmFuY3FvSlRLT2tQcGVSNG14QXlPY1NIODZMYWFjaDBBNldqWHJad3BtUzBlZGd2WUZoTFVtV2ZELTdnckdncW13ODZuZHl2Tmw3Zw?oc=5"
+    },
+    {
+      "id": "news:b70dd1e1b923",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "App of the week: Strava, this fitness app makes every run, walk and ride a little more social - The Times of India",
+      "body": "App of the week: Strava, this fitness app makes every run, walk and ride a little more social The Times of India",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-10T10:29:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxObGdXa25kaG9fOVVwSFdENmQ4MGx2eXY5a0hRbjRuY1FZTnl6VXhSMnp4ekY3Mm9BZmYyR3ZyS0JWMVF0M0lJMXVQOUxQSzBRMjJTZDBLZFhienBOTUl1dS0wdmhvYUNRRUFtalItVHBHc2NvX1FyM2lXa2pxS09KSEtQekJDcUM5Uk93Yzl5NVR2N1Nob2h1X19MaGNzaWwwVFc3R2VGLUhpLTFWZDNOZW40Z3o5VWs1V0JtZHBoeVRia1dmSVMyMVlVUHNnWm95WVItWlRNYV9uOVhkUW55aHA3SzhTemdPM09BQ0gzNk5RZnBjeFFkU29LRkzSAYICQVVfeXFMUEVpaHk1Q0lRYmVOMG85VTM5MktCVmdEOUJNTFF5RGNoaDdjYXVqaENueGJJMUtGckRGN1U4TnhQcmlRbTAzQVEyaFY4RGM2elZDRmloTThHM3hqRmZvTXN2MDlEeXVneEkwZGNJOGJiWHE5bUZQV2lCMFF5d01GSXBqa1NrQWU2WU0yYXdJNlhVQVRndmxFa2xhVTZ1TWRzUnVmSTJqR2I3aTE1X0ZyUUctUkFobFo5OVdfQjNqZF9YSVJ1ZHhfN01vWnVQeThvSndjY2FlUGN0dFVYbHBBdjF5am5RMTh5MTdXaXFKYVI2ME12Vkp3dWZVS0xOdm5VQnJ3?oc=5"
+    }
+  ]
+}
