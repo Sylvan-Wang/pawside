@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed variant for Android adaptive / maskable icons: the launcher crops it,
+       so the paw sits inside the central safe zone (radius 40%). -->
+  <rect width="512" height="512" fill="#111111"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)" fill="white">
+    <ellipse cx="168" cy="198" rx="48" ry="58"/>
+    <ellipse cx="256" cy="162" rx="48" ry="58"/>
+    <ellipse cx="344" cy="198" rx="48" ry="58"/>
+    <ellipse cx="256" cy="330" rx="96" ry="80"/>
+    <ellipse cx="120" cy="268" rx="36" ry="44"/>
+  </g>
+</svg>

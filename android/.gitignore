@@ -1,0 +1,10 @@
+# Never commit signing keys. The upload key lives outside the repo (see README.md).
+*.keystore
+*.jks
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.idx
