@@ -53,8 +53,16 @@ function minSec(totalSeconds: number) {
 }
 
 /** "6'00\"/公里", "24.0 公里/小时", ... or null when pace does not apply or inputs are missing. */
-export function formatPace(style: PaceStyle, seconds: number | null | undefined, meters: number | null | undefined): string | null {
+export function formatPace(style: PaceStyle, seconds: number | null | undefined, meters: number | null | undefined, locale: 'zh' | 'en' = 'zh'): string | null {
   if (!style || !seconds || !meters || seconds <= 0 || meters <= 0) return null
+  if (locale === 'en') {
+    switch (style) {
+      case 'min_per_km': return `${minSec(seconds / (meters / 1000))}/km`
+      case 'min_per_100m': return `${minSec(seconds / (meters / 100))}/100m`
+      case 'min_per_500m': return `${minSec(seconds / (meters / 500))}/500m`
+      case 'kmh': return `${Math.round((meters / 1000 / (seconds / 3600)) * 10) / 10} km/h`
+    }
+  }
   switch (style) {
     case 'min_per_km': return `${minSec(seconds / (meters / 1000))}/公里`
     case 'min_per_100m': return `${minSec(seconds / (meters / 100))}/百米`

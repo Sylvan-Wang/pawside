@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import BottomNav from '@/components/BottomNav'
 import PageHeader from '@/components/PageHeader'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 
 interface DayEntry {
   date: string
@@ -18,6 +19,8 @@ const PAGE_SIZE = 7
 
 export default function HistoryPage() {
   const router = useRouter()
+  const t = useT()
+  const [locale] = useLocale()
   const supabase = createClient()
   const [entries, setEntries] = useState<DayEntry[]>([])
   const [loading, setLoading] = useState(true)
@@ -56,12 +59,12 @@ export default function HistoryPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-32">
-      <PageHeader title="历史记录" />
+      <PageHeader title={t('historyList.title')} />
 
       <div className="px-4 py-4 space-y-3">
-        {loading && <p className="text-center text-sm text-gray-400 py-8">加载中…</p>}
+        {loading && <p className="text-center text-sm text-gray-400 py-8">{t('historyList.loading')}</p>}
         {!loading && entries.length === 0 && (
-          <CatNote mood="sleep" size={96} title="暂无记录" hint="还没有数据，快去记录吧～" />
+          <CatNote mood="sleep" size={96} title={t('historyList.emptyTitle')} hint={t('historyList.emptyHint')} />
         )}
         {pageEntries.map(entry => (
           <div key={entry.date} className="bg-white rounded-2xl p-4">
@@ -70,19 +73,19 @@ export default function HistoryPage() {
                 <p className="text-sm font-semibold text-gray-900">{entry.date}</p>
                 <div className="mt-2 space-y-1">
                   <p className="text-xs text-gray-500">
-                    训练：{entry.workouts.length > 0
-                      ? <span className="text-black">{entry.workouts.map(w => w.type).join('、')} · {entry.workouts.reduce((s, w) => s + w.duration_minutes, 0)} 分钟</span>
-                      : <span className="text-gray-300">未记录</span>}
+                    {t('historyList.workouts')}{entry.workouts.length > 0
+                      ? <span className="text-black">{entry.workouts.map(w => w.type).join(t('historyList.separator'))} · {t('historyList.minutes', { n: entry.workouts.reduce((s, w) => s + w.duration_minutes, 0) })}</span>
+                      : <span className="text-gray-300">{t('historyList.notRecorded')}</span>}
                   </p>
                   <p className="text-xs text-gray-500">
-                    饮食：{entry.foods.length > 0
-                      ? <span className="text-black">{entry.foods.map(f => mealTypeLabel(f.meal_type)).join('、')}</span>
-                      : <span className="text-gray-300">未记录</span>}
+                    {t('historyList.meals')}{entry.foods.length > 0
+                      ? <span className="text-black">{entry.foods.map(f => mealTypeLabel(f.meal_type, locale)).join(t('historyList.separator'))}</span>
+                      : <span className="text-gray-300">{t('historyList.notRecorded')}</span>}
                   </p>
                   <p className="text-xs text-gray-500">
-                    身体数据：{entry.hasMetrics
-                      ? <span className="text-black">已记录</span>
-                      : <span className="text-gray-300">未记录</span>}
+                    {t('historyList.body')}{entry.hasMetrics
+                      ? <span className="text-black">{t('historyList.recorded')}</span>
+                      : <span className="text-gray-300">{t('historyList.notRecorded')}</span>}
                   </p>
                 </div>
               </div>
@@ -90,7 +93,7 @@ export default function HistoryPage() {
                 onClick={() => router.push(`/history/${entry.date}`)}
                 className="flex-shrink-0 text-xs text-black border border-gray-200 px-3 py-1.5 rounded-lg mt-1"
               >
-                查看详情
+                {t('historyList.viewDetail')}
               </button>
             </div>
           </div>
@@ -105,15 +108,15 @@ export default function HistoryPage() {
             disabled={page === 1}
             className="text-sm text-gray-600 disabled:text-gray-300 px-3 py-1.5 border border-gray-200 rounded-lg disabled:border-gray-100"
           >
-            上一页
+            {t('historyList.prev')}
           </button>
-          <p className="text-xs text-gray-400">第 {page} / {totalPages} 页</p>
+          <p className="text-xs text-gray-400">{t('historyList.pageOf', { page, total: totalPages })}</p>
           <button
             onClick={() => setPage(p => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
             className="text-sm text-gray-600 disabled:text-gray-300 px-3 py-1.5 border border-gray-200 rounded-lg disabled:border-gray-100"
           >
-            下一页
+            {t('historyList.next')}
           </button>
         </div>
       )}

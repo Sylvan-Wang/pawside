@@ -63,6 +63,79 @@ export const EN_GUIDES: EnglishGuide[] = [
     ],
   },
   {
+    slug: 'push-pull-legs-for-beginners',
+    zhSlug: 'push-pull-legs-for-beginners',
+    title: 'Push / pull / legs for beginners: a plan that stays put',
+    seoTitle: 'Push pull legs for beginners: exercises, sets and what to do when you miss a day',
+    description:
+      'Push / pull / legs splits your body into three days you rotate through. Which exercises go on each day, how many sets and reps, and what to do when you miss a session, in plain English.',
+    lede: "Standing in the gym wondering what to do next? Split your body into three parts and only think about one at a time.",
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    minutes: 5,
+    body: [
+      { type: 'p', text: "A lot of beginners train like this: a bit of chest, a few pulldowns, then whatever machine happens to be free. They go home unsure they trained anything. The problem usually isn't effort. It's deciding what to do on the spot, every single time. A push / pull / legs split makes those decisions once, ahead of time, and then leaves them alone." },
+      { type: 'cat', pose: 'confused', caption: 'Jumping on whatever machine is free? Decide today first.' },
+
+      { type: 'h2', text: 'What push / pull / legs means' },
+      { type: 'p', text: 'You split your training into three days and rotate through them in order:' },
+      { type: 'list', items: [
+        'Push: chest, shoulders and the back of your arms (triceps). Anything where you push weight away from you, like the bench press.',
+        'Pull: back and the front of your arms (biceps). Anything where you pull weight toward you, like pulldowns and rows.',
+        'Legs: thighs, glutes and calves.',
+      ] },
+      { type: 'p', text: "The point: after push day your chest and shoulders are tired, and on pull day they get to recover. Each part gets time off before it's its turn again." },
+
+      { type: 'h2', text: 'Push day: exercises, sets and reps' },
+      { type: 'p', text: 'Here is a common push day. The reps are the target for each set. "Stop short of failure" means you could still do one or two more reps when you stop, not that you grind until the bar won\'t move.' },
+      { type: 'table', head: ['Exercise', 'Sets and reps', 'How hard'], rows: [
+        ['Barbell bench press', '1 warm-up set of 15; working sets of 12 / 10 / 8', 'Stop short of failure, about 2 reps left in each set'],
+        ['Incline dumbbell bench press', '4 × 12', 'Stop short of failure'],
+        ['Parallel bar dip', '4 × 12, or as many as you can do well', 'Can get close to failure, as long as the form holds'],
+        ['Lying triceps extension', '4 × 15', 'Stop short of failure'],
+        ['Y-raise', '3 × 10 + 10, with a 5-second pause in between', 'Close to failure (a rest-pause set)'],
+      ] },
+      { type: 'p', text: 'The bench press is the main lift of the day, so it goes first while you are fresh. Pick a weight you can finish every set with in good form. Lighter is fine.' },
+
+      { type: 'h2', text: 'Pull day: exercises, sets and reps' },
+      { type: 'table', head: ['Exercise', 'Sets and reps', 'How hard'], rows: [
+        ['Single-arm cable pulldown', 'First 3 sets × 12; last set 10 + 5', 'First 3 sets stop short of failure; add a little weight for the last set and take it to failure'],
+        ['Neutral-grip lat pulldown', '4 × 8–12', 'Stop short of failure'],
+        ['Single-arm machine row', 'First 3 sets × 10; last set 10 + 5', 'Same idea: only the last set goes all out'],
+        ['Seated cable curl (arms raised in front)', '3 × 12–15', 'Find the right weight first'],
+      ] },
+      { type: 'p', text: 'What does "10 + 5" mean? Do 10 reps until you can\'t do another, rest about 5 seconds, then do 5 more. This is called a rest-pause set.' },
+
+      { type: 'h2', text: 'Leg day: find your weights first' },
+      { type: 'table', head: ['Exercise', 'Sets and reps'], rows: [
+        ['Single-leg deadlift', '3 × 12 per side'],
+        ['Bulgarian split squat', '3 × 10–12 per side'],
+        ['Front squat', '3 × 12–15'],
+        ['Romanian deadlift', '3 × 10–12'],
+        ['Back extension', '3 × 8'],
+      ] },
+      { type: 'p', text: "Many of these are one leg at a time, which takes balance. For the first few sessions the goal isn't heavy weight; it's a weight you can finish every rep with, steadily. If a set wobbles or your form slips, go lighter." },
+      { type: 'cat', pose: 'dumbbell', caption: 'Leg day: steady first. Heavier comes later.' },
+
+      { type: 'h2', text: 'How often to train, and what if you miss a day' },
+      { type: 'p', text: "Push / pull / legs doesn't mean \"three days on, one day off\", and it doesn't tie you to fixed weekdays. A better rule: follow the order, not the calendar." },
+      { type: 'list', items: [
+        'Last session was push, so next session is pull, whether that is one day later or three.',
+        "Missed Wednesday and made it on Friday? Friday is still Wednesday's session. Nothing to make up, nothing to skip.",
+        'Short on time? A few sets fewer still counts. Next time, carry on from where you are.',
+      ] },
+      { type: 'p', text: 'Three sessions a week is exactly one round. Four or five, and you go a bit further. Your schedule sets the pace.' },
+      { type: 'cat', pose: 'notes', caption: 'Follow the order, not the calendar.' },
+
+      { type: 'h2', text: "Why a plan that stays put beats one that keeps changing" },
+      { type: 'p', text: "Some workout apps rebuild your session every day, and reviews are full of people who are tired of it: the app forgets where they are in their split, or an automatic coach keeps changing numbers they set themselves. A fixed rotation avoids that. You know today is pull because last time was push, and the same exercises come back, so you can compare this week's weights and reps with last week's." },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, you pick push / pull / legs once, and every time you open it, the day that's next in the rotation is ready: the exercises, whether each set is a warm-up or a working set, and the target reps, right next to each set. Each exercise has a short demo animation. Tap a set when it's done to record the weight and reps you actually did, in kg or lb. The order only moves forward when you train, and the numbers saved are the ones you entered." },
+      { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
+    ],
+  },
+  {
     slug: 'how-to-tell-if-you-are-progressing',
     zhSlug: 'how-to-tell-if-you-are-progressing',
     title: "A few months in and nothing looks different? How to tell if you're progressing",
@@ -101,6 +174,57 @@ export const EN_GUIDES: EnglishGuide[] = [
 
       { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
       { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, you tap a set when it's done and it records the weight and reps for that set, in kg or lb, so you don't need a separate notebook. Your plan goes through its days in order, so the same exercise comes back and you always have something to compare." },
+      { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
+    ],
+  },
+  {
+    slug: 'how-to-choose-weight',
+    zhSlug: 'how-to-choose-weight',
+    title: 'How much weight should a beginner lift? Start with "2 more reps"',
+    seoTitle: 'How much weight should I lift as a beginner? Picking and adding weight',
+    description:
+      "Not sure how heavy to go on your first sets? Use one question: how many more reps could you do? How to find your starting weight, and when to add more.",
+    lede: "Don't guess, and don't copy the person next to you. Finish the set and ask how many more reps you had left.",
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    minutes: 4,
+    body: [
+      { type: 'p', text: "Standing at a machine, the usual question is how much to put on. Too light feels like a waste, too heavy feels risky, and whatever the person before you used tells you nothing. There's a simple test anyone can use: when you finish the set, ask yourself how many more reps you could have done if you had to." },
+      { type: 'cat', pose: 'confused', caption: "How heavy? Not whatever the last person used." },
+
+      { type: 'h2', text: 'What the right weight feels like' },
+      { type: 'p', text: 'For most working sets, the target is this: when you reach the reps your plan asks for, you could still do 1 or 2 more, and every rep looks the same.' },
+      { type: 'list', items: [
+        'You hit the target reps and could easily do 4 or more extra: too light.',
+        'You hit the target reps and could do 1 or 2 more: about right.',
+        "You can't reach the target reps, or the last few turn into swinging, bouncing or arching your back: too heavy.",
+      ] },
+      { type: 'p', text: "That's why the same exercise uses different weights for 12 reps and for 8. If your bench press working sets are 12, 10 and 8 reps, the sets with fewer reps can be a little heavier." },
+
+      { type: 'h2', text: 'Finding it on your first day' },
+      { type: 'list', items: [
+        "Start with a weight you're sure you can do easily. Do one warm-up set and get a feel for the movement.",
+        'Add a little and do your first working set. When you finish, ask: how many more could I have done?',
+        "Lots more? Add a little for the next set. Couldn't finish? Take a little off.",
+        'Write down the weight that felt right, and start from there next time.',
+      ] },
+      { type: 'p', text: "Those first few sets are how you find your weights, so they aren't wasted. It's better to go a bit light and get the movement right. Once it feels steady, adding weight from there is faster than starting too heavy and losing your form." },
+      { type: 'cat', pose: 'dumbbell', caption: 'The first few sets are for finding your weight.' },
+
+      { type: 'h2', text: 'One-sided and leg exercises: steady first' },
+      { type: 'p', text: "Single-leg deadlifts, Bulgarian split squats and other one-sided exercises are hard on your balance. At first the goal isn't the weight; it's getting every rep done steadily on both sides. If you wobble or a knee caves in, drop the weight. It's normal for one side to be stronger, so choose the weight for the weaker side." },
+
+      { type: 'h2', text: 'When to add weight' },
+      { type: 'p', text: "One good session doesn't mean it's time to go up. A safer rule: when you can do every set's target reps with the same weight two sessions in a row, with 1 or 2 reps left on the last set, add the smallest step next time." },
+      { type: 'list', items: [
+        'On a barbell that usually means 2.5 kg in total (1.25 kg a side), or about 5 lb. On dumbbells and machines, go up the smallest step available.',
+        "After you add weight, it's normal to fall a rep or two short. Stay at that weight for a few sessions until you hit the reps again.",
+        "On a day when you slept badly or feel run down, use last time's weight, or even a little less. That's fine.",
+      ] },
+      { type: 'cat', pose: 'notes', caption: 'Same weight, all reps, twice in a row? Add the smallest step.' },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, each set shows its target reps, and you tap a set when it's done to record the weight and reps, in kg or lb. Next time you can look back at what you used, so you start from the right weight instead of guessing again." },
       { type: 'note', text: 'Training plans are based on publicly available training ideas. This is general information, not medical advice. If you have an injury or feel unwell, check with a doctor or a qualified coach first.' },
     ],
   },

@@ -5,15 +5,25 @@ import { createClient } from '@/lib/supabase/client'
 import PageHeader from '@/components/PageHeader'
 import { useToast } from '@/components/Toast'
 import { today } from '@/lib/utils'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 
 interface CustomMetric { name: string; value: string }
 
 const LB_TO_KG = 0.453592
 
+const GIRTH_KEYS = [
+  'chest_cm', 'waist_cm', 'hip_cm',
+  'left_arm_cm', 'right_arm_cm',
+  'left_thigh_cm', 'right_thigh_cm',
+  'left_calf_cm', 'right_calf_cm',
+] as const
+
 export default function BodyMetricsPage() {
   const router = useRouter()
   const supabase = createClient()
   const { show, ToastEl } = useToast()
+  const t = useT()
+  const [locale] = useLocale()
 
   const [date, setDate] = useState(today())
   const [weight, setWeight] = useState('')
@@ -47,10 +57,10 @@ export default function BodyMetricsPage() {
   async function handleSave() {
     const hasData = weight || bodyFat || muscleMass ||
       Object.values(girth).some(v => v) || customs.some(c => c.value)
-    if (!hasData) return show('请至少填写一个字段', 'error')
+    if (!hasData) return show(t('bodyMetrics.needOneField'), 'error')
 
     const invalidCustom = customs.find(c => c.name && !c.value)
-    if (invalidCustom) return show('自定义指标若有名称则必须填写数值', 'error')
+    if (invalidCustom) return show(t('bodyMetrics.customNeedsValue'), 'error')
 
     setLoading(true)
     try {
@@ -89,7 +99,8 @@ export default function BodyMetricsPage() {
         }),
       })
       const payload = await response.json()
-      if (!response.ok) throw new Error(payload?.error || '保存失败')
+      // 接口的报错是中文，英文模式下换成通用提示
+      if (!response.ok) throw new Error((locale === 'zh' && payload?.error) || t('bodyMetrics.saveFailed'))
       for (const affectedDate of payload.affected_dates ?? [date]) {
         sessionStorage.removeItem(`ai_review_${affectedDate}`)
         sessionStorage.removeItem(`ai_summary_${affectedDate}`)
@@ -97,45 +108,35 @@ export default function BodyMetricsPage() {
         sessionStorage.removeItem(`ai_summary_v3_${affectedDate}`)
       }
       saveRequestId.current = null
-      show('保存成功')
+      show(t('bodyMetrics.saved'))
       setTimeout(() => router.push('/home'), 1200)
     } catch (err: unknown) {
-      show(err instanceof Error ? err.message : '保存失败', 'error')
+      show(err instanceof Error ? err.message : t('bodyMetrics.saveFailed'), 'error')
     } finally {
       setLoading(false)
     }
   }
 
-  const girthFields = [
-    { key: 'chest_cm', label: '胸围（cm）' },
-    { key: 'waist_cm', label: '腰围（cm）' },
-    { key: 'hip_cm', label: '臀围（cm）' },
-    { key: 'left_arm_cm', label: '左臂围（cm）' },
-    { key: 'right_arm_cm', label: '右臂围（cm）' },
-    { key: 'left_thigh_cm', label: '左腿围（cm）' },
-    { key: 'right_thigh_cm', label: '右腿围（cm）' },
-    { key: 'left_calf_cm', label: '左小腿围（cm）' },
-    { key: 'right_calf_cm', label: '右小腿围（cm）' },
-  ]
+  const girthFields = GIRTH_KEYS.map(key => ({ key, label: t(`bodyMetrics.girth.${key}`) }))
 
   return (
     <div className="min-h-screen bg-gray-50 pb-8">
       {ToastEl}
-      <PageHeader title="记录身体数据" back />
+      <PageHeader title={t('bodyMetrics.title')} back />
 
       <div className="px-4 py-4 space-y-4">
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">日期</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('bodyMetrics.date')}</label>
           <input type="date" value={date} onChange={e => setDate(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-gray-400" />
         </div>
 
         {/* Basic */}
         <div className="bg-white rounded-2xl p-4 space-y-3">
-          <p className="text-sm font-medium text-gray-700">基础数据</p>
+          <p className="text-sm font-medium text-gray-700">{t('bodyMetrics.basic')}</p>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs text-gray-500">体重</label>
+              <label className="text-xs text-gray-500">{t('bodyMetrics.weight')}</label>
               <div className="flex rounded-lg overflow-hidden border border-gray-200">
                 {(['kg', 'lb'] as const).map(u => (
                   <button key={u} type="button" onClick={() => setWeightUnit(u)}
@@ -151,12 +152,12 @@ export default function BodyMetricsPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">体脂率（可选）</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('bodyMetrics.bodyFat')}</label>
               <input type="number" step="0.1" value={bodyFat} onChange={e => setBodyFat(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="21.3" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">肌肉量（可选）</label>
+              <label className="block text-xs text-gray-500 mb-1">{t('bodyMetrics.muscleMass')}</label>
               <input type="number" step="0.1" value={muscleMass} onChange={e => setMuscleMass(e.target.value)}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="45.0" />
             </div>
@@ -167,7 +168,7 @@ export default function BodyMetricsPage() {
         <div className="bg-white rounded-2xl p-4">
           <button onClick={() => setShowGirth(!showGirth)}
             className="w-full flex justify-between items-center text-sm font-medium text-gray-700">
-            围度数据（可选）
+            {t('bodyMetrics.girthTitle')}
             <span className="text-gray-400">{showGirth ? '▲' : '▼'}</span>
           </button>
           {showGirth && (
@@ -187,18 +188,18 @@ export default function BodyMetricsPage() {
         {/* Custom metrics */}
         <div className="bg-white rounded-2xl p-4">
           <div className="flex justify-between items-center mb-3">
-            <p className="text-sm font-medium text-gray-700">自定义指标</p>
+            <p className="text-sm font-medium text-gray-700">{t('bodyMetrics.customTitle')}</p>
             <button onClick={() => setCustoms(c => [...c, { name: '', value: '' }])}
-              className="text-sm text-black font-medium">+ 添加自定义指标</button>
+              className="text-sm text-black font-medium">{t('bodyMetrics.addCustom')}</button>
           </div>
-          {customs.length === 0 && <p className="text-sm text-gray-400">暂无自定义指标</p>}
+          {customs.length === 0 && <p className="text-sm text-gray-400">{t('bodyMetrics.noCustom')}</p>}
           <div className="space-y-2">
             {customs.map((c, i) => (
               <div key={i} className="grid grid-cols-5 gap-2 items-center">
-                <input placeholder="指标名称" value={c.name}
+                <input placeholder={t('bodyMetrics.customName')} value={c.name}
                   onChange={e => setCustoms(cs => cs.map((x, j) => j === i ? { ...x, name: e.target.value } : x))}
                   className="col-span-2 border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none" />
-                <input placeholder="数值" type="number" value={c.value}
+                <input placeholder={t('bodyMetrics.customValue')} type="number" value={c.value}
                   onChange={e => setCustoms(cs => cs.map((x, j) => j === i ? { ...x, value: e.target.value } : x))}
                   className="col-span-2 border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none" />
                 <button onClick={() => setCustoms(cs => cs.filter((_, j) => j !== i))}
@@ -210,15 +211,15 @@ export default function BodyMetricsPage() {
 
         {/* Notes */}
         <div className="bg-white rounded-2xl p-4">
-          <label className="block text-sm text-gray-600 mb-1">备注（可选）</label>
+          <label className="block text-sm text-gray-600 mb-1">{t('bodyMetrics.notes')}</label>
           <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2}
             className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none resize-none"
-            placeholder="晚饭后测量…" />
+            placeholder={t('bodyMetrics.notesPlaceholder')} />
         </div>
 
         <button onClick={handleSave} disabled={loading}
           className="w-full bg-black text-white rounded-xl py-3.5 text-sm font-medium disabled:opacity-50">
-          {loading ? '加载中…' : '保存'}
+          {loading ? t('bodyMetrics.loading') : t('bodyMetrics.save')}
         </button>
       </div>
     </div>

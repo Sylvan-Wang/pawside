@@ -61,6 +61,14 @@ export const SITE_FEATURES: SiteFeature[] = [
     heldBackBecause: '线上 Supabase 还没跑迁移、没实测上传，入口在开关 NEXT_PUBLIC_PHOTO_ALBUM 后（默认关）；报告海报还没有生成功能。上线并实测后改成 live 再考虑对外',
   },
   {
+    id: 'road-milestones',
+    name: '我的路',
+    summary: '一条黑色公路，按有记录的天数往前走，路边花草跟着季节换；里程碑按建档时的目标定，走过的地方留下小爪的白脚印，可以生成分享图。',
+    status: 'planned',
+    public: false,
+    heldBackBecause: '入口在设置页「我的路」，挂在开关 NEXT_PUBLIC_ROAD_MILESTONES 后（默认关）；内测确认画面和里程碑口径、打开开关后改成 beta，全员上线后再考虑对外',
+  },
+  {
     id: 'data-control',
     name: '导出全部数据、删除账号',
     summary: '在设置里导出自己的全部数据，或者删除账号。',
