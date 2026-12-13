@@ -14,6 +14,7 @@ import {
 } from '@/lib/contracts/onboarding'
 import { clearTrainingNavigationCache } from '@/lib/training-navigation-cache'
 import { isPhotoAlbumEnabled } from '@/lib/photos/flag'
+import { isRoadEnabled } from '@/lib/road/flag'
 import type { MessageKey } from '@/lib/i18n'
 import { useT } from '@/lib/i18n/use-locale'
 
@@ -305,6 +306,13 @@ export default function SettingsPage() {
 
         {/* Actions */}
         <div className="bg-white rounded-2xl overflow-hidden">
+          {isRoadEnabled() && (
+            <Link href="/settings/road"
+              className="flex w-full items-center justify-between px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">
+              <span>{t('road.title')}</span>
+              <span className="text-xs text-gray-400">{t('road.entryHint')}</span>
+            </Link>
+          )}
           {isPhotoAlbumEnabled() && (
             <Link href="/settings/album"
               className="flex w-full items-center justify-between px-4 py-4 text-left text-sm text-gray-700 border-b border-gray-50">

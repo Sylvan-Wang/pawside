@@ -8,6 +8,9 @@ import { getAuthErrorMessage } from '@/lib/auth-errors'
 import { useLocale, useT } from '@/lib/i18n/use-locale'
 import LanguageSwitch from '@/components/LanguageSwitch'
 
+/** Only the address, never the password: the login form opens with it filled in. */
+const LAST_EMAIL_KEY = 'pawside.lastEmail'
+
 export default function AuthPage() {
   const router = useRouter()
   const supabase = createClient()
@@ -27,6 +30,25 @@ export default function AuthPage() {
 
   useEffect(() => {
     clearTrainingNavigationCache()
+    // Landed here while still signed in (e.g. the server could not reach Supabase for a moment):
+    // go straight back in instead of asking for the password again. Otherwise open the form with
+    // the last address filled in.
+    let cancelled = false
+    supabase.auth.getSession()
+      .catch(() => ({ data: { session: null } }))
+      .then(({ data: { session } }) => {
+        if (cancelled) return
+        if (session) {
+          window.location.replace('/home')
+          return
+        }
+        try {
+          const remembered = window.localStorage.getItem(LAST_EMAIL_KEY)
+          if (remembered) setEmail(current => current || remembered)
+        } catch {}
+      })
+    return () => { cancelled = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function handleSubmit(e: React.FormEvent) {
@@ -50,6 +72,10 @@ export default function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
         setAuthPersistence(rememberMe)
+        try {
+          if (rememberMe) window.localStorage.setItem(LAST_EMAIL_KEY, email)
+          else window.localStorage.removeItem(LAST_EMAIL_KEY)
+        } catch {}
         window.location.replace('/home')
         return
       }
@@ -159,6 +185,11 @@ export default function AuthPage() {
           <label className="block text-sm text-gray-600 mb-1">{t('auth.email')}</label>
           <input
             type="email"
+            name="email"
+            autoComplete={mode === 'login' ? 'username' : 'email'}
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
             value={email}
             onChange={e => setEmail(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-gray-400"
@@ -170,6 +201,8 @@ export default function AuthPage() {
           <label className="block text-sm text-gray-600 mb-1">{t('auth.password')}</label>
           <input
             type="password"
+            name="password"
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
             value={password}
             onChange={e => setPassword(e.target.value)}
             className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-gray-400"
@@ -183,6 +216,8 @@ export default function AuthPage() {
             <label className="block text-sm text-gray-600 mb-1">{t('auth.confirmPassword')}</label>
             <input
               type="password"
+              name="confirm-password"
+              autoComplete="new-password"
               value={confirm}
               onChange={e => setConfirm(e.target.value)}
               className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-gray-400"

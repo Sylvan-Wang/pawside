@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import BottomNav from '@/components/BottomNav'
 import AppTour from '@/components/AppTour'
+import RecapSplash from '@/components/road/RecapSplash'
 import { CatNote } from '@/components/CatMascot'
 import CoachCard, { type CoachCardState } from '@/components/CoachCard'
 import { getWeekStartKey, today } from '@/lib/utils'
@@ -717,6 +718,7 @@ export default function HomePage() {
       </div>
 
       <AppTour ready={!profileLoading && profile?.onboarding_completed === true} />
+      <RecapSplash ready={!profileLoading && profile?.onboarding_completed === true} />
       <BottomNav />
     </div>
   )
