@@ -72,6 +72,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     '@type': 'Article',
     headline: guide.title,
     description: guide.description,
+    ...(guide.answer ? { abstract: guide.answer } : {}),
     datePublished: guide.published,
     dateModified: guide.updated,
     inLanguage: 'zh-CN',
@@ -106,6 +107,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
         <section className="sec">
           <div className="wrap guide">
+            {guide.answer && (
+              <aside className="guide__answer" aria-label="简短回答">
+                <p className="guide__answer-label">简短回答</p>
+                <p>{guide.answer}</p>
+              </aside>
+            )}
             {guide.body.map((block, index) => <Block key={index} block={block} />)}
             <p style={{ marginTop: 32 }}><Link href="/auth" className="btn btn--ink">开始使用</Link></p>
           </div>
