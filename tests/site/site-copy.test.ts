@@ -18,6 +18,7 @@ const SITE_FILES = [
   join(ROOT, 'lib/site/content.ts'),
   join(ROOT, 'lib/site/guides.ts'),
   join(ROOT, 'lib/site/guides-en.ts'),
+  join(ROOT, 'lib/site/llms.ts'),
   join(ROOT, 'app/privacy/page.tsx'),
   join(ROOT, 'app/terms/page.tsx'),
 ].filter((path) => /\.(tsx?|css)$/.test(path))

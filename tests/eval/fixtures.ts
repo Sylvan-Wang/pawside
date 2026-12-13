@@ -4,6 +4,7 @@ import { CASES_80 } from './fixtures-80'
 import { CASES_LIVE } from './fixtures-live'
 import { CASES_RECIPES } from './fixtures-recipes'
 import { CASES_PERSONAL } from './fixtures-personal'
+import { CASES_COMPOSITE } from './fixtures-composite'
 import type { UserContext } from '../../lib/coach-chat/user-context'
 
 /**
@@ -525,4 +526,5 @@ export const CASES: EvalCase[] = [
   ...CASES_LIVE,
   ...CASES_RECIPES,
   ...CASES_PERSONAL,
+  ...CASES_COMPOSITE,
 ]

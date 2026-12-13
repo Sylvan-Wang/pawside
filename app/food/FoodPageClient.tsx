@@ -10,6 +10,7 @@ import { buildTodayGuidance } from '@/lib/nutrition/guidance'
 import type { ResolutionSource } from '@/lib/nutrition/food-resolution'
 import { useT } from '@/lib/i18n/use-locale'
 import { remainingParams } from '@/lib/i18n/food'
+import { basisOf, rescaleHistoryRow, type NutritionBasis } from '@/lib/food-edit'
 
 /**
  * Canonical `user_food_logs.meal_type` values, in button order. Labels come
@@ -61,6 +62,13 @@ interface FoodItem {
    * state keeps the precise number.
    */
   typedFields: MacroField[]
+  /**
+   * Weight + macros of a row restored from history (#40). Changing the weight
+   * rescales the macros by the same ratio, like the edit page does, so a
+   * confirm never saves the old portion's numbers under a new weight.
+   * Cleared as soon as the numbers stop being that history entry's.
+   */
+  historyBasis?: NutritionBasis | null
 }
 
 type MacroField = 'calories' | 'protein' | 'carbs' | 'fat'
@@ -226,7 +234,7 @@ function FoodRow({
       if (!food.typedFields.includes(field)) cleared[field] = ''
     }
     onUpdate({
-      name: val, per100g: null, autoFilled: false, historyFilled: false,
+      name: val, per100g: null, autoFilled: false, historyFilled: false, historyBasis: null,
       foodId: null, resolutionSource: 'unresolved', sourceRefId: null,
       userConfirmed: false, provisional: false, estimateCaveat: null,
       ...cleared,
@@ -242,6 +250,7 @@ function FoodRow({
       per100g,
       autoFilled: false,
       historyFilled: false,
+      historyBasis: null,
       resolutionSource: r.source,
       sourceRefId: r.source_ref_id,
       userConfirmed: r.user_confirmed,
@@ -268,7 +277,15 @@ function FoodRow({
     // History quick-add restores what was recorded before, but the reference
     // basis is unknown here, so per100g stays null and the item is marked as
     // restored-from-history rather than recomputed (AI Patch §31).
+    const restored = {
+      weight: String(item.weight_g),
+      calories: item.calories == null ? '' : String(item.calories),
+      protein: item.protein_g == null ? '' : String(item.protein_g),
+      carbs: item.carbs_g == null ? '' : String(item.carbs_g),
+      fat: item.fat_g == null ? '' : String(item.fat_g),
+    }
     onUpdate({
+      historyBasis: basisOf(restored),
       name: item.name,
       weight: String(item.weight_g),
       calories: item.calories == null ? '' : String(item.calories),
@@ -299,7 +316,13 @@ function FoodRow({
       patch.fat = calc.fat
       patch.autoFilled = !!(calc.calories || calc.protein || calc.carbs || calc.fat)
       patch.typedFields = []
-    } else if (food.userConfirmed) {
+    } else {
+      // A history row has no per-100g basis, but it has its own weight and
+      // macros: scale them by the same ratio (#40). Still needs a confirm.
+      const rescaled = rescaleHistoryRow(food.historyBasis, val)
+      if (rescaled) Object.assign(patch, rescaled, { typedFields: [] })
+    }
+    if (!(food.per100g && val) && food.userConfirmed) {
       // A same-serving history value has no per-100g basis. Changing its weight
       // invalidates that confirmation instead of silently keeping old macros.
       patch.userConfirmed = false
@@ -313,6 +336,7 @@ function FoodRow({
     onUpdate({
       [field]: value,
       typedFields: food.typedFields.includes(field) ? food.typedFields : [...food.typedFields, field],
+      historyBasis: null,
       foodId: null,
       per100g: null,
       autoFilled: false,
@@ -349,6 +373,7 @@ function FoodRow({
       onUpdate({
         ...calculated,
         typedFields: [],
+        historyBasis: null,
         foodId: null,
         per100g,
         resolutionSource: 'ai_estimate',

@@ -28,6 +28,7 @@ describe('authentication proxy matcher', () => {
       '/apple-touch-icon.png',
       '/robots.txt',
       '/sitemap.xml',
+      '/llms.txt', // facts page for AI assistants (lib/site/llms.ts)
       '/coach-cat/dumbbell-large.png',
       '/icons/icon-512.png',
       '/icons/icon-maskable.svg',

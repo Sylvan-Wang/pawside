@@ -16,7 +16,8 @@ describe('training entry semantics and exercise media contrast', () => {
     expect(zh.home.method.enable).toBe('启用训练方法')
     expect(JSON.stringify(zh.home)).not.toContain('开始自由训练')
     expect(home).toContain('<Link key={href} href={href} prefetch')
-    expect(workout).toContain('title="记录自由训练"')
+    expect(workout).toContain("title={t('workoutLog.titleNew')}")
+    expect(zh.workoutLog.titleNew).toBe('记录自由训练')
   })
 
   it('uses a shared deep-gray media surface for white exercise artwork', async () => {

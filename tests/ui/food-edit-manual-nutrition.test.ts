@@ -49,7 +49,9 @@ describe('饮食编辑页：手改营养数字不再被丢掉（#40）', () => {
   it('编辑页用的是这套规则，并在页面上提示', () => {
     const page = readFileSync('app/food/[id]/edit/page.tsx', 'utf8')
     expect(page).toContain('applyFoodEdit(item, key, val)')
-    expect(page).toContain('会按你填写的数字保存')
+    // 文案移进了字典（英文界面），页面引用 key，中文原文不变
+    expect(page).toContain("t('foodEdit.manualNote')")
+    expect(readFileSync('lib/i18n/messages/zh.ts', 'utf8')).toContain("manualNote: '会按你填写的数字保存'")
   })
 })
 
