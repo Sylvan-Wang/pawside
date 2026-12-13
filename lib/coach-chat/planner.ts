@@ -24,37 +24,54 @@ const PLANNER_MAX_OUTPUT_TOKENS = 1200
 /** Retry once only when a second try can plausibly help and still fits the request's time budget. */
 const RETRY_IF_FIRST_UNDER_MS = 6_000
 const NOT_RETRYABLE_STATUS = new Set([400, 401, 403, 404])
+/**
+ * A timed-out first call gets one more try, but the whole turn must stay under
+ * this budget: the retry only gets the time that is left, and is skipped when
+ * less than RETRY_MIN_MS remains (too short to plausibly finish).
+ */
+export const PLANNER_TOTAL_BUDGET_MS = 24_000
+const RETRY_MIN_MS = 6_000
+
+export type PlannerCall = (timeoutMs: number) => ReturnType<typeof callStructuredOutput<RawPlan>>
 
 export function createPlanner(): Planner {
-  return async (system, input) => {
-    const startedAt = Date.now()
-    const call = () => callStructuredOutput<RawPlan>(
-      system,
-      input,
-      PLAN_SCHEMA_NAME,
-      PLAN_JSON_SCHEMA,
-      isRawPlan,
-      PLANNER_MAX_OUTPUT_TOKENS,
-      { model: getChatModel(), timeoutMs: PLANNER_TIMEOUT_MS },
-    )
-    let result = await call()
-    let attempts = 1
+  return (system, input) => runPlanner((timeoutMs) => callStructuredOutput<RawPlan>(
+    system,
+    input,
+    PLAN_SCHEMA_NAME,
+    PLAN_JSON_SCHEMA,
+    isRawPlan,
+    PLANNER_MAX_OUTPUT_TOKENS,
+    { model: getChatModel(), timeoutMs },
+  ))
+}
+
+/** Exported for tests: the retry policy around one planner call. `now` is injectable for the same reason. */
+export async function runPlanner(call: PlannerCall, now: () => number = Date.now): Promise<PlannerResult> {
+  const startedAt = now()
+  let result = await call(PLANNER_TIMEOUT_MS)
+  let attempts = 1
+  if (!result.ok) {
+    const elapsed = now() - startedAt
+    const remaining = PLANNER_TOTAL_BUDGET_MS - elapsed
     if (
-      !result.ok
-      && (result.reason === 'upstream_error' || result.reason === 'invalid_response')
+      (result.reason === 'upstream_error' || result.reason === 'invalid_response')
       && !(result.httpStatus !== undefined && NOT_RETRYABLE_STATUS.has(result.httpStatus))
-      && Date.now() - startedAt < RETRY_IF_FIRST_UNDER_MS
+      && elapsed < RETRY_IF_FIRST_UNDER_MS
     ) {
-      result = await call()
+      result = await call(PLANNER_TIMEOUT_MS)
+      attempts = 2
+    } else if (result.reason === 'timeout' && remaining >= RETRY_MIN_MS) {
+      result = await call(Math.min(PLANNER_TIMEOUT_MS, remaining))
       attempts = 2
     }
-    const latencyMs = Date.now() - startedAt
-    if (!result.ok) {
-      const detail = [result.detail ?? (result.httpStatus ? `http_${result.httpStatus}` : null), `attempts_${attempts}`].filter(Boolean).join(' ')
-      return { ok: false, reason: result.reason, model: result.model, latencyMs, detail }
-    }
-    return { ok: true, plan: result.data, model: result.model, latencyMs, usage: result.usage }
   }
+  const latencyMs = now() - startedAt
+  if (!result.ok) {
+    const detail = [result.detail ?? (result.httpStatus ? `http_${result.httpStatus}` : null), `attempts_${attempts}`].filter(Boolean).join(' ')
+    return { ok: false, reason: result.reason, model: result.model, latencyMs, detail }
+  }
+  return { ok: true, plan: result.data, model: result.model, latencyMs, usage: result.usage }
 }
 
 export function createEstimator(): FoodEstimator {
