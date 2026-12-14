@@ -9,6 +9,8 @@ import { isPhotoAlbumEnabled } from '@/lib/photos/flag'
 import { CATEGORY_LABEL, MAX_PHOTOS_PER_PICK, PICKABLE_CATEGORIES, type PhotoCategory, type PhotoView } from '@/lib/photos/constants'
 import { mergeTimeline } from '@/lib/photos/timeline'
 import { dayCacheKeys, formatLocalDateKey } from '@/lib/utils'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
+import type { MessageKey } from '@/lib/i18n'
 import ChatCard from './ChatCard'
 
 type UiMessage = ChatMessageView & {
@@ -18,7 +20,6 @@ type UiMessage = ChatMessageView & {
 }
 
 const albumEnabled = isPhotoAlbumEnabled()
-const INTRO = `嗨，我是小爪。说一句就能记饮食、运动和体重，也可以问我吃什么。${albumEnabled ? '照片可以存进你的相册。' : ''}`
 
 /** A photo sent in this chat. Local ones are still uploading (or failed, kept for a retry with the same id). */
 type ChatPhoto = PhotoView & { local?: 'uploading' | 'failed'; file?: Blob; clientRequestId?: string }
@@ -27,24 +28,30 @@ const photoNote = (category: PhotoCategory, canRecognize: boolean) =>
   `已存进「设置 → 我的相册 · ${CATEGORY_LABEL[category]}」。${category === 'meal'
     ? canRecognize ? '想记这一餐，可以点照片下面的「让小爪识别这一餐」，或者直接告诉我吃了什么。' : '想记这一餐的话，用一句话告诉我吃了什么就好。'
     : ''}`
-const QUICK_ACTIONS: Array<{ label: string; fill?: string; send?: string }> = [
-  { label: '记一餐', fill: '我吃了' },
-  { label: '记运动', fill: '我做了' },
-  { label: '记体重', fill: '体重' },
-  { label: '今天情况', send: '今天吃了什么，练了什么？' },
-  { label: '吃什么', send: '今天吃什么好？' },
+/**
+ * Only the button labels follow the interface language. What a button types or sends stays the
+ * Chinese sentence the planner is evaluated on and the server recognises (e.g. asksForMealIdeas):
+ * an English sentence here would be an untested input in the English mode.
+ */
+const QUICK_ACTIONS: Array<{ label: MessageKey; fill?: string; send?: string }> = [
+  { label: 'coach.quick.meal', fill: '我吃了' },
+  { label: 'coach.quick.workout', fill: '我做了' },
+  { label: 'coach.quick.weight', fill: '体重' },
+  { label: 'coach.quick.today', send: '今天吃了什么，练了什么？' },
+  { label: 'coach.quick.whatToEat', send: '今天吃什么好？' },
 ]
 
 const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || ''
 
-async function api<T>(path: string, init?: RequestInit): Promise<{ ok: true; data: T } | { ok: false; status: number; message: string }> {
+/** `message` is the server's own text; null means the server gave none, so the panel words it in the interface language. */
+async function api<T>(path: string, init?: RequestInit): Promise<{ ok: true; data: T } | { ok: false; status: number; message: string | null }> {
   try {
     const response = await fetch(path, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
     const payload = await response.json().catch(() => null) as { data?: T; error?: { message?: string } } | null
     if (response.ok && payload?.data !== undefined) return { ok: true, data: payload.data }
-    return { ok: false, status: response.status, message: payload?.error?.message ?? '出了点问题，请稍后再试' }
+    return { ok: false, status: response.status, message: payload?.error?.message ?? null }
   } catch {
-    return { ok: false, status: 0, message: '网络好像断了' }
+    return { ok: false, status: 0, message: null }
   }
 }
 
@@ -88,6 +95,13 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const viewport = useVisualViewport(true)
   const today = formatLocalDateKey(new Date())
+  const [locale] = useLocale()
+  const t = useT()
+  // load() runs from an effect that must not re-run when the language settles, so it reads t via a ref.
+  const tRef = useRef(t)
+  useEffect(() => { tRef.current = t }, [t])
+  const failText = useCallback((result: { status: number; message: string | null }) =>
+    result.message ?? tRef.current(result.status === 0 ? 'coach.error.offline' : 'coach.error.generic'), [])
 
   // Lock the page behind the panel while it is open.
   useEffect(() => {
@@ -112,11 +126,11 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
   const load = useCallback(async () => {
     setState('loading')
     const conversation = await api<{ conversation_id: string }>('/api/coach/conversations', { method: 'POST' })
-    if (!conversation.ok) { setNotice(conversation.message); setState('error'); return }
+    if (!conversation.ok) { setNotice(failText(conversation)); setState('error'); return }
     const history = await api<{ messages: ChatMessageView[]; has_more: boolean }>(
       `/api/coach/conversations/${conversation.data.conversation_id}/messages?time_zone=${encodeURIComponent(timeZone())}`,
     )
-    if (!history.ok) { setNotice(history.message); setState('error'); return }
+    if (!history.ok) { setNotice(failText(history)); setState('error'); return }
     // Photos sent in this chat live in the album; a failure here only hides them from the chat.
     const oldest = history.data.messages[0]?.created_at
     const album = albumEnabled
@@ -132,7 +146,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
     setHasMore(history.data.has_more)
     setNotice(null)
     setState('ready')
-  }, [])
+  }, [failText])
 
   useEffect(() => {
     // Loading on open is the point of this effect; the state it sets is the result of that fetch.
@@ -155,7 +169,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
     const older = await api<{ messages: ChatMessageView[]; has_more: boolean }>(
       `/api/coach/conversations/${conversationId}/messages?before=${encodeURIComponent(first.created_at)}&time_zone=${encodeURIComponent(timeZone())}`,
     )
-    if (!older.ok) { setNotice(older.message); return }
+    if (!older.ok) { setNotice(failText(older)); return }
     const newOldest = older.data.messages[0]?.created_at
     const olderPhotos = albumEnabled
       ? await api<{ photos: PhotoView[] }>(
@@ -199,7 +213,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
     }
     // The message stays in the list with a retry that re-sends the SAME id, so a retry never doubles it.
     setMessages((current) => current.map((m) => (m.id === localId ? { ...m, local: 'failed' } : m)))
-    setNotice(result.status === 0 ? '网络好像断了，点消息旁的「重试」再发一次。' : result.message)
+    setNotice(result.status === 0 ? t('coach.error.offlineResend') : failText(result))
   }
 
   function send(body: string, answer?: { draftId: string; optionIndex: number }) {
@@ -241,7 +255,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
       return next
     })
     if (!result.ok) {
-      setNotice(result.status === 0 ? '网络好像断了，没保存上。请再点一次。' : result.message)
+      setNotice(result.status === 0 ? t('coach.error.offlineSave') : failText(result))
       return
     }
     if (result.data.status === 'saved') {
@@ -342,7 +356,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
       return
     }
     setMessages((current) => current.filter((m) => m.id !== localId))
-    setNotice(result.status === 0 ? '网络好像断了，再点一次「识别这一餐」试试。' : result.message)
+    setNotice(result.status === 0 ? '网络好像断了，再点一次「识别这一餐」试试。' : failText(result))
   }
 
   async function retryPhoto(photo: ChatPhoto) {
@@ -355,9 +369,9 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
 
   async function clearConversation() {
     if (!conversationId) return
-    if (!window.confirm('清空这段对话？已经保存的饮食、运动和体重记录，以及相册里的照片，都不会被删除。')) return
+    if (!window.confirm(t('coach.clearConfirm'))) return
     const result = await api<{ deleted: boolean }>(`/api/coach/conversations/${conversationId}`, { method: 'DELETE' })
-    if (!result.ok) { setNotice(result.message); return }
+    if (!result.ok) { setNotice(failText(result)); return }
     await load()
   }
 
@@ -394,38 +408,38 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
       style={panelStyle}
       role="dialog"
       aria-modal="true"
-      aria-label="小爪"
+      aria-label={t('coach.name')}
     >
       <header className="flex items-center gap-2 border-b border-gray-100 bg-white px-3 py-2">
         <CatMascot mood="peek" size={32} />
-        <p className="flex-1 text-sm font-semibold text-gray-900">小爪</p>
-        <button type="button" onClick={clearConversation} className="px-2 py-1 text-xs text-gray-400" aria-label="清空对话">清空</button>
-        <button type="button" onClick={close} className="px-2 py-1 text-xl leading-none text-gray-500" aria-label="关闭">×</button>
+        <p className="flex-1 text-sm font-semibold text-gray-900">{t('coach.name')}</p>
+        <button type="button" onClick={clearConversation} className="px-2 py-1 text-xs text-gray-400" aria-label={t('coach.clearLabel')}>{t('coach.clear')}</button>
+        <button type="button" onClick={close} className="px-2 py-1 text-xl leading-none text-gray-500" aria-label={t('coach.close')}>×</button>
       </header>
 
       <div ref={listRef} className="flex-1 overflow-y-auto overscroll-contain px-3 py-3" aria-live="polite">
-        {state === 'loading' && <p className="flex items-center justify-center gap-1.5 py-8 text-sm text-gray-400"><CatMascot mood="thinking" size={28} />加载中…</p>}
+        {state === 'loading' && <p className="flex items-center justify-center gap-1.5 py-8 text-sm text-gray-400"><CatMascot mood="thinking" size={28} />{t('coach.loading')}</p>}
         {state === 'error' && (
           <div className="py-8 text-center">
             <CatMascot mood="cry" size={64} />
-            <p className="mt-1 text-sm text-gray-500">{notice ?? '暂时打不开对话'}</p>
-            <button type="button" onClick={() => void load()} className="mt-3 rounded-full border border-gray-200 px-4 py-1.5 text-sm text-gray-700">重试</button>
+            <p className="mt-1 text-sm text-gray-500">{notice ?? t('coach.loadFailed')}</p>
+            <button type="button" onClick={() => void load()} className="mt-3 rounded-full border border-gray-200 px-4 py-1.5 text-sm text-gray-700">{t('coach.retry')}</button>
           </div>
         )}
         {state === 'ready' && (
           <>
             {hasMore && (
-              <button type="button" onClick={() => void loadOlder()} className="mx-auto mb-3 block text-xs text-gray-400">看更早的消息</button>
+              <button type="button" onClick={() => void loadOlder()} className="mx-auto mb-3 block text-xs text-gray-400">{t('coach.older')}</button>
             )}
             {rows.length === 0 && (
               <div className="py-6 text-center">
                 <div className="mx-auto w-fit"><CatMascot mood="wave" size={72} /></div>
-                <p className="mx-auto mt-2 max-w-[18rem] text-sm text-gray-600">{INTRO}</p>
+                <p className="mx-auto mt-2 max-w-[18rem] text-sm text-gray-600">{t('coach.intro')}{albumEnabled ? t('coach.introAlbum') : ''}</p>
               </div>
             )}
             {rows.map((row) => {
               if (row.type === 'date') {
-                return <p key={`d-${row.date}`} className="my-3 text-center text-[11px] text-gray-400">{dateHeading(row.date, today)}</p>
+                return <p key={`d-${row.date}`} className="my-3 text-center text-[11px] text-gray-400">{dateHeading(row.date, today, locale)}</p>
               }
               if (row.type === 'photos') {
                 return (
@@ -450,7 +464,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
                         : <span key={index}>{part.text}</span>)}
                     </div>
                     {message.local === 'failed' && (
-                      <button type="button" onClick={() => retry(message)} className="mt-1 text-xs text-red-500">没发出去 · 重试</button>
+                      <button type="button" onClick={() => retry(message)} className="mt-1 text-xs text-red-500">{t('coach.sendFailed')}</button>
                     )}
                     {message.cards.map((card) => (
                       <ChatCard
@@ -463,7 +477,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
                       />
                     ))}
                     {followUps?.messageId === message.id && !sending && (
-                      <div className="mt-2 flex flex-wrap gap-1.5" aria-label="接着问">
+                      <div className="mt-2 flex flex-wrap gap-1.5" aria-label={t('coach.followUps')}>
                         {followUps.items.map((item) => (
                           <button
                             key={item}
@@ -481,7 +495,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
               )
             })}
             {sending && (
-              <p className="mb-3 flex items-center gap-1.5 text-xs text-gray-400"><CatMascot mood="thinking" size={28} />小爪在看…</p>
+              <p className="mb-3 flex items-center gap-1.5 text-xs text-gray-400"><CatMascot mood="thinking" size={28} />{t('coach.thinking')}</p>
             )}
           </>
         )}
@@ -507,7 +521,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
             </p>
           </div>
         )}
-        <div className="mb-2 flex gap-2 overflow-x-auto" aria-label="快捷操作">
+        <div className="mb-2 flex gap-2 overflow-x-auto" aria-label={t('coach.quickActions')}>
           {QUICK_ACTIONS.map((action) => (
             <button
               key={action.label}
@@ -516,7 +530,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
               onClick={() => quick(action)}
               className="shrink-0 rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-600 active:bg-gray-50 disabled:opacity-40"
             >
-              {action.label}
+              {t(action.label)}
             </button>
           ))}
         </div>
@@ -542,8 +556,8 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
             maxLength={2000}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="说说吃了什么、练了什么…"
-            aria-label="消息"
+            placeholder={t('coach.placeholder')}
+            aria-label={t('coach.inputLabel')}
             className="max-h-28 min-h-[2.5rem] flex-1 resize-none rounded-2xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
           <button
@@ -552,7 +566,7 @@ export default function CoachPanel({ onClose }: { onClose: () => void }) {
             disabled={state !== 'ready' || sending || !text.trim()}
             className="h-10 shrink-0 rounded-2xl bg-black px-4 text-sm font-medium text-white disabled:opacity-40"
           >
-            发送
+            {t('coach.send')}
           </button>
         </div>
       </footer>

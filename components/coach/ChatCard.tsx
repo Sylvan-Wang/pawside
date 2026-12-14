@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import CatMascot, { type CatPose } from '@/components/CatMascot'
 import type { CardView } from '@/lib/coach-chat/types'
+import { useT } from '@/lib/i18n/use-locale'
 
 const BADGE_STYLE: Record<string, string> = {
   估算: 'bg-amber-50 text-amber-700',
@@ -32,11 +33,12 @@ interface Props {
  * values itself (corrections are said to the assistant, which makes a new card).
  */
 export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: Props) {
+  const t = useT()
   const finished = card.status === 'saved' || card.status === 'cancelled' || card.status === 'superseded'
 
   if (card.question) {
     return (
-      <div className="mt-2 rounded-2xl border border-gray-100 bg-white p-3" role="group" aria-label="小爪的问题">
+      <div className="mt-2 rounded-2xl border border-gray-100 bg-white p-3" role="group" aria-label={t('coach.card.question')}>
         <div className="mb-2"><CatMascot mood="confused" size={28} /></div>
         <div className="flex flex-wrap gap-2">
           {card.question.options.map((option, index) => (
@@ -52,7 +54,7 @@ export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: 
           ))}
         </div>
         <button type="button" disabled={busy} onClick={() => onCancel(card)} className="mt-2 text-xs text-gray-400 disabled:opacity-50">
-          不记了
+          {t('coach.card.skip')}
         </button>
       </div>
     )
@@ -65,7 +67,7 @@ export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: 
           <CatMascot mood={cardPose(card)} size={28} className="shrink-0" />
           <p className="min-w-0 break-words text-sm font-semibold text-gray-900">{card.title}</p>
         </div>
-        {card.status === 'saved' && <span className="text-xs text-green-600">已保存</span>}
+        {card.status === 'saved' && <span className="text-xs text-green-600">{t('coach.card.saved')}</span>}
       </div>
       {card.subtitle && <p className="mt-0.5 text-xs text-gray-400">{card.subtitle}</p>}
 
@@ -93,8 +95,8 @@ export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: 
 
       {card.edit_href && (
         <div className="mt-2 flex justify-end">
-          <Link href={card.edit_href} className="text-xs text-gray-500 underline decoration-gray-300 underline-offset-2" aria-label="在饮食页修改这餐，比如餐别">
-            编辑 ›
+          <Link href={card.edit_href} className="text-xs text-gray-500 underline decoration-gray-300 underline-offset-2" aria-label={t('coach.card.editLabel')}>
+            {t('coach.card.edit')}
           </Link>
         </div>
       )}
@@ -110,7 +112,7 @@ export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: 
               onClick={() => onConfirm(card)}
               className="flex-1 rounded-xl bg-black py-2 text-sm font-medium text-white active:opacity-80 disabled:opacity-50"
             >
-              {busy ? '保存中…' : card.status === 'outcome_unknown' ? '再试一次' : '确认保存'}
+              {busy ? t('coach.card.saving') : card.status === 'outcome_unknown' ? t('coach.card.tryAgain') : t('coach.card.confirm')}
             </button>
           )}
           {card.can_cancel && (
@@ -120,7 +122,7 @@ export default function ChatCard({ card, busy, onConfirm, onCancel, onAnswer }: 
               onClick={() => onCancel(card)}
               className="rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-600 active:bg-gray-50 disabled:opacity-50"
             >
-              取消
+              {t('coach.card.cancel')}
             </button>
           )}
         </div>

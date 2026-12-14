@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import CatMascot from '@/components/CatMascot'
 import { shouldShowCoach } from '@/lib/coach-chat/client'
+import { useT } from '@/lib/i18n/use-locale'
 
 // The panel is only fetched when someone opens it.
 const CoachPanel = dynamic(() => import('./CoachPanel'), { ssr: false })
@@ -33,6 +34,7 @@ export default function CoachHost() {
   const [enabled, setEnabled] = useState<boolean | null>(null)
   const [open, setOpen] = useState(false)
   const launcher = useRef<HTMLButtonElement>(null)
+  const t = useT()
 
   useEffect(() => {
     if (!visible || enabled !== null) return
@@ -72,7 +74,7 @@ export default function CoachHost() {
           ref={launcher}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="打开小爪"
+          aria-label={t('coach.open')}
           className="pointer-events-auto absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 flex h-12 w-12 items-center justify-center rounded-full border border-gray-100 bg-white shadow-lg active:scale-95"
         >
           <CatMascot mood="peek" size={36} />
