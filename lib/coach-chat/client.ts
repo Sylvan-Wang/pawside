@@ -55,11 +55,14 @@ export function withDateHeadings(messages: ChatMessageView[]): Array<
   return rows
 }
 
-export function dateHeading(date: string, today: string): string {
-  if (date === today) return '今天'
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export function dateHeading(date: string, today: string, locale: 'zh' | 'en' = 'zh'): string {
+  if (date === today) return locale === 'en' ? 'Today' : '今天'
   const [y, m, d] = date.split('-').map(Number)
   const [ty, tm, td] = today.split('-').map(Number)
   const diff = Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(y, m - 1, d)) / 86_400_000)
-  if (diff === 1) return '昨天'
+  if (diff === 1) return locale === 'en' ? 'Yesterday' : '昨天'
+  if (locale === 'en') return `${EN_MONTHS[m - 1]} ${d}`
   return `${m}月${d}日`
 }
