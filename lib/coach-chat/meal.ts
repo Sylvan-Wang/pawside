@@ -380,6 +380,9 @@ export async function applyEdits(input: {
   const replacements: Array<{ index: number; plan: PlanItem }> = []
 
   for (const edit of input.edits) {
+    // "肉吃完了" can come back as scale ×1: it changes nothing, so it is neither applied nor reported
+    // (otherwise the item would be relabelled as scaled, or a missing name reported as 没找到).
+    if ((edit.action === 'scale_all' || edit.action === 'scale_item') && edit.factor === 1) continue
     if (edit.action === 'scale_all') {
       const factor = edit.factor as number
       let any = false

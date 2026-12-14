@@ -292,7 +292,9 @@ export const CASES: EvalCase[] = [
     gold: rawPlan([rawTask('edit_meal', { edits: [{ action: 'scale_item', target_item: '米饭', factor: 0.5, grams: null, new_name: null }] })]),
     check: (plan) => {
       const t = only(plan, 'edit_meal')
-      return t ? wrong(t.edits.length === 1 && t.edits[0].action === 'scale_item' && t.edits[0].targetItem === '米饭' && t.edits[0].factor === 0.5, `must change ONLY the rice: ${JSON.stringify(t.edits)}`) : [`got [${kinds(plan)}]`]
+      // 「肉吃完了」 as scale ×1 is allowed: applyEdits skips it (tests/coach-chat/meal.test.ts), so it changes nothing.
+      const real = t?.edits.filter((e) => !(e.action === 'scale_item' && e.factor === 1)) ?? []
+      return t ? wrong(real.length === 1 && real[0].action === 'scale_item' && real[0].targetItem === '米饭' && real[0].factor === 0.5, `must change ONLY the rice: ${JSON.stringify(t.edits)}`) : [`got [${kinds(plan)}]`]
     },
   },
   {

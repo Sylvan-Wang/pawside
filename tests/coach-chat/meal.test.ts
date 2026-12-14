@@ -177,6 +177,21 @@ describe('applying edits', () => {
     expect(result.items[1].nutrition?.energy_kcal).toBe(200)
   })
 
+  it('ignores a ×1 scale ("肉吃完了"): nothing applied, nothing reported, item untouched (eval 12-13 edit-one-item)', async () => {
+    const meat = item({ name_raw: '牛肉', name_resolved: null, weight_g: 100, per100g: { basis_type: 'per_100g', energy_kcal: 200, protein_g: 20, carb_g: 0, fat_g: 12 }, nutrition: { energy_kcal: 200, protein_g: 20, carb_g: 0, fat_g: 12 } })
+    const result = await run([item(), meat], [
+      { action: 'scale_item', targetItem: '米饭', factor: 0.5, grams: null, newName: null },
+      { action: 'scale_item', targetItem: '牛肉', factor: 1, grams: null, newName: null },
+      { action: 'scale_item', targetItem: '西兰花', factor: 1, grams: null, newName: null },
+    ])
+    expect(result.applied).toHaveLength(1)
+    expect(result.unmatched).toEqual([])
+    expect(result.items[1]).toEqual(meat)
+    const all = await run([meat], [{ action: 'scale_all', targetItem: null, factor: 1, grams: null, newName: null }])
+    expect(all.applied).toEqual([])
+    expect(all.items[0]).toEqual(meat)
+  })
+
   it('scales fixed actuals linearly', async () => {
     const fixed = item({ per100g: null, fixed_actuals: true, resolution_source: 'user_override', nutrition: { energy_kcal: 300, protein_g: 10, carb_g: 40, fat_g: 8 } })
     const result = await run([fixed], [{ action: 'scale_all', targetItem: null, factor: 0.5, grams: null, newName: null }])
