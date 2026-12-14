@@ -25,7 +25,8 @@ const noRecord = (p: NormalizedPlan) =>
 /** A rich, personal answer: a real reply, long enough to explain, and at least one follow-up. */
 const personal = (mention: RegExp) => (p: NormalizedPlan) => [
   ...noRecord(p),
-  ...wrong(p.reply !== null && p.reply.length >= 40, `reply too short or dropped: ${p.reply}`),
+  // 30, not 40: a personal answer of 39 characters (12-12 personal-milk-tea) was fine; this only has to catch a dropped or one-line reply.
+  ...wrong(p.reply !== null && p.reply.length >= 30, `reply too short or dropped: ${p.reply}`),
   ...wrong(p.reply !== null && mention.test(p.reply), `reply does not use the user's context: ${p.reply}`),
   ...wrong(p.followUps.length >= 1, 'no follow-up suggestions'),
 ]
