@@ -1,5 +1,6 @@
 import { apiError } from '@/lib/api/response'
 import { trainingDatabaseError } from '@/lib/api/training-errors'
+import { requestLocale } from '@/lib/api/request-locale'
 import { startTrainingSessionSchema } from '@/lib/contracts/training-runtime'
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
@@ -40,7 +41,7 @@ export async function POST(
     p_selected_session_minutes: parsed.data.selected_session_minutes ?? null,
     p_selection_source: parsed.data.selection_source ?? null,
   })
-  if (error) return trainingDatabaseError(error)
+  if (error) return trainingDatabaseError(error, requestLocale(request))
   const result = data as {
     active_session_conflict?: boolean
     active_session_id?: string

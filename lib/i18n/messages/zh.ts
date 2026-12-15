@@ -259,6 +259,19 @@ export const zh = {
     },
   },
   // app/food/FoodPageClient.tsx（记录饮食）。source / remaining 必须和 lib/nutrition 里的中文逐字一致（测试会对）
+  trainingErrors: {
+    unauthorized: '请先登录',
+    notFound: '训练记录不存在',
+    thresholdNotReached: '本次训练还没有达到可以结束的动作数量；已保存的记录都会保留，可以继续做也可以稍后回来',
+    needOneActualSet: '至少完成并保存一组真实训练记录后才能结束本次训练',
+    durationOnlyShorten: '训练中只能缩短本次时长，不能增加时长',
+    durationNotSupported: '这条历史或补充训练不支持修改时长，已保存记录不会受到影响',
+    exercisesUnfinished: '还有动作未完成；已保存记录会保留，可稍后回来继续训练',
+    needOneSet: '至少完成并保存一组后才能结束训练',
+    invalid: '训练记录参数无效',
+    conflict: '当前训练状态不允许此操作',
+    saveFailed: '暂时无法保存训练，请稍后重试',
+  },
   food: {
     title: '记录饮食',
     date: '日期',

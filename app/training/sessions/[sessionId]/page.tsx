@@ -37,6 +37,7 @@ import { useEffect, useRef, useState } from 'react'
 import { formatLastTime, type ProgressPoint } from '@/lib/workout/exercise-progress'
 import Link from 'next/link'
 import { useLocale } from '@/lib/i18n/use-locale'
+import { localeHeaders } from '@/lib/api/request-locale'
 import { translate, type Locale, type MessageKey } from '@/lib/i18n'
 import { exerciseDisplayName } from '@/lib/i18n/exercise-names'
 import { localizeSetGuidance } from '@/lib/i18n/set-guidance-en'
@@ -600,7 +601,7 @@ export default function TrainingSessionPage() {
   async function sendSetActual(payload: SaveSetActualInput) {
     return fetch(`/api/training/sessions/${sessionId}/sets`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
       body: JSON.stringify(payload),
     })
   }
@@ -681,7 +682,7 @@ export default function TrainingSessionPage() {
     try {
       const response = await fetch(`/api/training/sessions/${sessionId}/exercises/${executionId}/status`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
         body: JSON.stringify({ action }),
       })
       const result = await response.json()
@@ -712,7 +713,7 @@ export default function TrainingSessionPage() {
       if (data && listPendingSetActuals(data.viewer_id, sessionId).length > 0) {
         throw new Error(t('session.errors.pendingSyncEnd'))
       }
-      const response = await fetch(`/api/training/sessions/${sessionId}/end`, { method: 'POST' })
+      const response = await fetch(`/api/training/sessions/${sessionId}/end`, { method: 'POST', headers: localeHeaders(locale) })
       const payload = await response.json()
       if (!response.ok) throw new Error(payload?.error?.message || t('session.errors.endFailed'))
       if (data) clearSessionDrafts(data.viewer_id, sessionId)
@@ -738,7 +739,7 @@ export default function TrainingSessionPage() {
       completionRequestId.current ??= window.crypto.randomUUID()
       const response = await fetch(`/api/training/sessions/${sessionId}/complete`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
         body: JSON.stringify({ completion_request_id: completionRequestId.current }),
       })
       const payload = await response.json()
@@ -862,7 +863,7 @@ export default function TrainingSessionPage() {
     try {
       const response = await fetch(`/api/training/sessions/${sessionId}/duration`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
         body: JSON.stringify({
           selected_session_minutes: minutes,
           selection_source: 'mid_session_change',

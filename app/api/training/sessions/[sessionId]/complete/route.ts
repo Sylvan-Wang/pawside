@@ -1,5 +1,6 @@
 import { apiError } from '@/lib/api/response'
 import { trainingDatabaseError } from '@/lib/api/training-errors'
+import { requestLocale } from '@/lib/api/request-locale'
 import { completeTrainingSessionSchema } from '@/lib/contracts/training-runtime'
 import { createClient } from '@/lib/supabase/server'
 import { invalidateDayDerivedCache } from '@/lib/utils'
@@ -43,7 +44,7 @@ export async function POST(
     p_duration_minutes: parsed.data.duration_minutes ?? null,
     p_notes: parsed.data.notes ?? null,
   })
-  if (error) return trainingDatabaseError(error)
+  if (error) return trainingDatabaseError(error, requestLocale(request))
 
   const result = data as Record<string, unknown> & { log_date?: string } | null
   const { data: workoutLog, error: workoutLogError } = await supabase
@@ -52,7 +53,7 @@ export async function POST(
     .eq('user_id', user.id)
     .eq('method_workout_session_id', sessionId)
     .maybeSingle()
-  if (workoutLogError) return trainingDatabaseError(workoutLogError)
+  if (workoutLogError) return trainingDatabaseError(workoutLogError, requestLocale(request))
 
   const invalidation = result?.log_date
     ? await invalidateDayDerivedCache(supabase, user.id, result.log_date)

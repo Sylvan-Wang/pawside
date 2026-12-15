@@ -1,5 +1,6 @@
 import { apiError } from '@/lib/api/response'
 import { trainingDatabaseError } from '@/lib/api/training-errors'
+import { requestLocale } from '@/lib/api/request-locale'
 import { updateTrainingDurationSchema } from '@/lib/contracts/training-runtime'
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
@@ -43,7 +44,7 @@ export async function PATCH(
     p_selected_session_minutes: parsed.data.selected_session_minutes,
     p_selection_source: parsed.data.selection_source,
   })
-  if (error) return trainingDatabaseError(error)
+  if (error) return trainingDatabaseError(error, requestLocale(request))
 
   return NextResponse.json({ data })
 }
