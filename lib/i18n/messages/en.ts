@@ -405,6 +405,7 @@ export const en: Messages = {
       weekCountOfTarget: '{done} / {target} workouts',
       setWeeklyTarget: 'Set a weekly workout target',
       weekTargetNote: 'The target is just a guide. Take rest days when you need them.',
+      firstWeekNudge: 'Your first week: {n} more this week reaches the goal you set. Rest days are still rest days.',
     },
     nutrition: {
       title: 'Today’s nutrition',

@@ -69,6 +69,14 @@ export const SITE_FEATURES: SiteFeature[] = [
     heldBackBecause: '入口在设置页「我的路」，挂在开关 NEXT_PUBLIC_ROAD_MILESTONES 后（默认关）；内测确认画面和里程碑口径、打开开关后改成 beta，全员上线后再考虑对外',
   },
   {
+    id: 'first-week-nudge',
+    name: '新手第一周回访提示',
+    summary: '注册后第 2–7 天打开首页，本周进度卡里提一句「这周再练 x 次就到你定的目标了」。不弹窗、不发通知，每天最多一次。',
+    status: 'planned',
+    public: false,
+    heldBackBecause: '挂在开关 NEXT_PUBLIC_FIRST_WEEK_NUDGE 后（默认关）；打开开关、有新用户实际看到后再改状态，对外不单独宣传',
+  },
+  {
     id: 'data-control',
     name: '导出全部数据、删除账号',
     summary: '在设置里导出自己的全部数据，或者删除账号。',

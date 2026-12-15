@@ -9,7 +9,8 @@ import AppTour from '@/components/AppTour'
 import RecapSplash from '@/components/road/RecapSplash'
 import { CatNote } from '@/components/CatMascot'
 import CoachCard, { type CoachCardState } from '@/components/CoachCard'
-import { getWeekStartKey, today } from '@/lib/utils'
+import { formatLocalDateKey, getWeekStartKey, today } from '@/lib/utils'
+import { FIRST_WEEK_NUDGE_STORAGE_KEY, firstWeekNudge, isFirstWeekNudgeEnabled } from '@/lib/retention/first-week'
 import { writeTodayTrainingCache } from '@/lib/training-navigation-cache'
 import { LineChart, Line, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
 import { translate, type MessageKey } from '@/lib/i18n'
@@ -99,6 +100,8 @@ export default function HomePage() {
   const [recoveryPostWorkout, setRecoveryPostWorkout] = useState<number | null>(null)
   const [recoverySaving, setRecoverySaving] = useState(false)
   const [hasEverTrained, setHasEverTrained] = useState(false)
+  // 新手第一周回访提示（开关后）：算出来就留到本次打开结束，不因重新加载而消失。
+  const [firstWeekRemaining, setFirstWeekRemaining] = useState<number | null>(null)
 
   const load = useCallback(async () => {
     // getSession reads from localStorage — no network call
@@ -120,6 +123,23 @@ export default function HomePage() {
     setProfile(p)
     setTodayWorkouts(workoutRes.data || [])
     setWeeklyDone((weekWorkoutRes.data || []).length)
+    if (isFirstWeekNudgeEnabled()) {
+      try {
+        const nudge = firstWeekNudge({
+          signupDateKey: user.created_at ? formatLocalDateKey(new Date(user.created_at)) : null,
+          todayKey: todayStr,
+          weeklyTarget: p?.weekly_workout_target ?? null,
+          weeklyDone: (weekWorkoutRes.data || []).length,
+          lastShownDateKey: window.localStorage.getItem(FIRST_WEEK_NUDGE_STORAGE_KEY),
+        })
+        if (nudge) {
+          setFirstWeekRemaining(nudge.remaining)
+          window.localStorage.setItem(FIRST_WEEK_NUDGE_STORAGE_KEY, todayStr)
+        }
+      } catch {
+        // 读不了本地存储就不提示
+      }
+    }
     // Product §7: with no prior training, the recovery question is optional, so
     // Home needs to know whether to ask it at all.
     setHasEverTrained((anyWorkoutRes.data || []).length > 0)
@@ -517,6 +537,11 @@ export default function HomePage() {
               </button>
               : <p className="text-xs text-gray-400 mt-1">{t('home.cards.weekTargetNote')}</p>
             }
+            {firstWeekRemaining !== null && (
+              <p className="text-xs text-gray-600 mt-2" data-testid="first-week-nudge">
+                {t('home.cards.firstWeekNudge', { n: firstWeekRemaining })}
+              </p>
+            )}
           </div>
         </div>
 
