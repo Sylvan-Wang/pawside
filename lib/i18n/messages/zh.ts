@@ -912,6 +912,14 @@ export const zh = {
       paceInput: '配速（每公里，如 6:00；填了距离和配速可以不填时间）',
       pace: '配速',
       kinds: { running: '跑步', walking: '快走', cycling: '骑行', swimming: '游泳', rowing: '划船机', elliptical: '椭圆机', stairs: '爬楼梯', jump_rope: '跳绳', other: '其他' },
+      errors: {
+        distance: '距离需要是不小于 0 的数字',
+        minutesPositive: '时间需要大于 0',
+        paceFormat: '配速请按 6:00 的格式填写（每公里几分几秒）',
+        timeRequired: '请填写{kind}的时间',
+        tooLong: '时间不能超过 24 小时',
+        atLeastOne: '请至少记录一项有氧',
+      },
     },
   },
   bodyMetrics: {

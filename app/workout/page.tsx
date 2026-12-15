@@ -8,7 +8,7 @@ import { today, invalidateDayDerivedCache } from '@/lib/utils'
 import CardioEntries from '@/components/CardioEntries'
 import { draftsToStored, emptyCardioDraft, type CardioDraft } from '@/lib/cardio'
 import { FREE_WORKOUT_TYPES, CARDIO_TYPE_VALUE } from '@/lib/workout/free-workout-types'
-import { useT } from '@/lib/i18n/use-locale'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 
 interface Exercise {
   name: string
@@ -22,6 +22,7 @@ export default function WorkoutPage() {
   const supabase = createClient()
   const { show, ToastEl } = useToast()
   const t = useT()
+  const [locale] = useLocale()
 
   const [date, setDate] = useState(today())
   const [type, setType] = useState('')
@@ -56,7 +57,7 @@ export default function WorkoutPage() {
 
   async function handleSave() {
     if (!type) return show(t('workoutLog.pickType'), 'error')
-    const cardioResult = isCardio ? draftsToStored(cardio) : null
+    const cardioResult = isCardio ? draftsToStored(cardio, locale) : null
     if (cardioResult && 'error' in cardioResult) return show(cardioResult.error, 'error')
     if (!isCardio && (!duration || Number(duration) <= 0)) return show(t('workoutLog.durationPositive'), 'error')
     setLoading(true)
