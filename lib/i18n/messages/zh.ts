@@ -413,6 +413,7 @@ export const zh = {
       weekCountOfTarget: '{done} / {target} 次',
       setWeeklyTarget: '设置每周训练目标',
       weekTargetNote: '目标仅供参考，休息日可以按需安排',
+      firstWeekNudge: '新手第一周：这周再练 {n} 次就到你定的目标了，休息日照常休息。',
     },
     nutrition: {
       title: '今日营养',
