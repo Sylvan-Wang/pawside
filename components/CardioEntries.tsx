@@ -7,7 +7,7 @@ import {
   resolveCardioDraft,
   type CardioDraft,
 } from '@/lib/cardio'
-import { useT } from '@/lib/i18n/use-locale'
+import { useLocale, useT } from '@/lib/i18n/use-locale'
 import type { MessageKey } from '@/lib/i18n'
 
 interface CardioEntriesProps {
@@ -20,6 +20,7 @@ const INPUT = 'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outlin
 /** Cardio rows of a free workout: pick a kind, then only the fields that kind needs. */
 export default function CardioEntries({ entries, onChange }: CardioEntriesProps) {
   const t = useT()
+  const [locale] = useLocale()
   function update(index: number, patch: Partial<CardioDraft>) {
     onChange(entries.map((entry, i) => (i === index ? { ...entry, ...patch } : entry)))
   }
@@ -34,8 +35,8 @@ export default function CardioEntries({ entries, onChange }: CardioEntriesProps)
       <div className="space-y-4">
         {entries.map((entry, index) => {
           const kind = kindById(entry.kind)
-          const resolved = resolveCardioDraft(entry)
-          const pace = 'error' in resolved ? null : formatPace(kind.pace, resolved.seconds, resolved.meters)
+          const resolved = resolveCardioDraft(entry, locale)
+          const pace = 'error' in resolved ? null : formatPace(kind.pace, resolved.seconds, resolved.meters, locale)
           const distanceLabel = kind.distanceUnit === 'km' ? t('workoutLog.cardio.distanceKm') : t('workoutLog.cardio.distanceM')
           return (
             <div key={index} className="rounded-xl border border-gray-100 p-3 space-y-3">

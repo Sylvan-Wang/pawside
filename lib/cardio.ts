@@ -3,6 +3,9 @@
 // Stored in workout_logs.exercises as { name: <kind label>, sets: [{ set: 1, duration_seconds,
 // distance_m }] } — the same shape a Method session writes — so history, weekly and the AI
 // readers need no second format. Pace is never stored; it is derived from time and distance.
+import { translate, type Locale, type MessageKey } from '@/lib/i18n'
+
+type CardioErrorKey = 'distance' | 'minutesPositive' | 'paceFormat' | 'timeRequired' | 'tooLong'
 
 export type CardioMode = 'time_distance' | 'time'
 export type PaceStyle = 'min_per_km' | 'kmh' | 'min_per_100m' | 'min_per_500m' | null
@@ -112,23 +115,24 @@ function distanceToMeters(kind: CardioKind, text: string): number | null {
 }
 
 /** Turns what the user typed into stored values; pace + distance can stand in for time. */
-export function resolveCardioDraft(draft: CardioDraft): ResolvedCardio | { error: string } {
+export function resolveCardioDraft(draft: CardioDraft, locale: Locale = 'zh'): ResolvedCardio | { error: string } {
   const kind = kindById(draft.kind)
+  const t = (key: CardioErrorKey, params?: Record<string, string>) => translate(locale, `workoutLog.cardio.errors.${key}`, params)
   const meters = kind.mode === 'time_distance' ? distanceToMeters(kind, draft.distance) : null
-  if (Number.isNaN(meters)) return { error: '距离需要是不小于 0 的数字' }
+  if (Number.isNaN(meters)) return { error: t('distance') }
 
   let seconds: number | null = null
   if (draft.minutes.trim() !== '') {
     const minutes = Number(draft.minutes)
-    if (!Number.isFinite(minutes) || minutes <= 0) return { error: '时间需要大于 0' }
+    if (!Number.isFinite(minutes) || minutes <= 0) return { error: t('minutesPositive') }
     seconds = Math.round(minutes * 60)
   } else if (kind.mode === 'time_distance' && kind.pace === 'min_per_km' && draft.pace.trim() !== '' && meters) {
     const perKm = parsePace(draft.pace)
-    if (perKm == null) return { error: '配速请按 6:00 的格式填写（每公里几分几秒）' }
+    if (perKm == null) return { error: t('paceFormat') }
     seconds = Math.round(perKm * (meters / 1000))
   }
-  if (seconds == null || seconds < 1) return { error: `请填写${kind.label}的时间` }
-  if (seconds > 86400) return { error: '时间不能超过 24 小时' }
+  if (seconds == null || seconds < 1) return { error: t('timeRequired', { kind: locale === 'en' ? translate('en', `workoutLog.cardio.kinds.${kind.id}` as MessageKey).toLowerCase() : kind.label }) }
+  if (seconds > 86400) return { error: t('tooLong') }
   return { name: kind.label, seconds, meters: meters && meters > 0 ? meters : null }
 }
 
@@ -137,11 +141,11 @@ export interface StoredCardioExercise {
   sets: { set: number; duration_seconds: number; distance_m: number | null }[]
 }
 
-export function draftsToStored(drafts: CardioDraft[]): { exercises: StoredCardioExercise[]; durationMinutes: number } | { error: string } {
+export function draftsToStored(drafts: CardioDraft[], locale: Locale = 'zh'): { exercises: StoredCardioExercise[]; durationMinutes: number } | { error: string } {
   const exercises: StoredCardioExercise[] = []
   let totalSeconds = 0
   for (const draft of drafts) {
-    const resolved = resolveCardioDraft(draft)
+    const resolved = resolveCardioDraft(draft, locale)
     if ('error' in resolved) return { error: resolved.error }
     totalSeconds += resolved.seconds
     exercises.push({
@@ -149,7 +153,7 @@ export function draftsToStored(drafts: CardioDraft[]): { exercises: StoredCardio
       sets: [{ set: 1, duration_seconds: resolved.seconds, distance_m: resolved.meters }],
     })
   }
-  if (exercises.length === 0) return { error: '请至少记录一项有氧' }
+  if (exercises.length === 0) return { error: translate(locale, 'workoutLog.cardio.errors.atLeastOne') }
   return { exercises, durationMinutes: Math.max(1, Math.ceil(totalSeconds / 60)) }
 }
 

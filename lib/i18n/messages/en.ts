@@ -901,6 +901,14 @@ export const en: Messages = {
       paceInput: 'Pace per km, e.g. 6:00 (with distance and pace, time is optional)',
       pace: 'Pace',
       kinds: { running: 'Running', walking: 'Brisk walk', cycling: 'Cycling', swimming: 'Swimming', rowing: 'Rowing machine', elliptical: 'Elliptical', stairs: 'Stair climbing', jump_rope: 'Jump rope', other: 'Other' },
+      errors: {
+        distance: 'Distance must be a number of 0 or more',
+        minutesPositive: 'Time must be more than 0',
+        paceFormat: 'Enter pace like 6:00 (minutes and seconds per km)',
+        timeRequired: 'Enter a time for {kind}',
+        tooLong: "Time can't be more than 24 hours",
+        atLeastOne: 'Log at least one cardio entry',
+      },
     },
   },
   bodyMetrics: {
