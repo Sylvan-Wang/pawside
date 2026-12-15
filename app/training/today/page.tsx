@@ -17,6 +17,7 @@ import { describeTimedTarget } from '@/lib/workout-log-summary'
 import { friendlyTargetSummary } from '@/lib/training-copy'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '@/lib/i18n/use-locale'
+import { localeHeaders } from '@/lib/api/request-locale'
 import { translate, type Locale, type MessageKey } from '@/lib/i18n'
 import { exerciseDisplayName } from '@/lib/i18n/exercise-names'
 
@@ -235,7 +236,7 @@ export default function TodayTrainingPage() {
       const minutes = selectedMinutes ?? ((preferredMinutes ?? 60) as SessionMinutes)
       const response = await fetch(`/api/training/${training.id}/start`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
         body: JSON.stringify({
           // PRD §1: the Program Day is the plan position; the calendar date is the
           // date the user is actually training. Actual attribution comes from

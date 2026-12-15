@@ -1,5 +1,6 @@
 import { apiError } from '@/lib/api/response'
 import { trainingDatabaseError } from '@/lib/api/training-errors'
+import { requestLocale } from '@/lib/api/request-locale'
 import { saveSetActualSchema } from '@/lib/contracts/training-runtime'
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
@@ -43,7 +44,7 @@ export async function PUT(
     p_actual_duration_seconds: input.actual_duration_seconds ?? null,
     p_actual_distance_m: input.actual_distance_m ?? null,
   })
-  if (error) return trainingDatabaseError(error)
+  if (error) return trainingDatabaseError(error, requestLocale(request))
 
   return NextResponse.json({ data })
 }

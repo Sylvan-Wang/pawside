@@ -1,5 +1,6 @@
 import { apiError } from '@/lib/api/response'
 import { trainingDatabaseError } from '@/lib/api/training-errors'
+import { requestLocale } from '@/lib/api/request-locale'
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -12,7 +13,7 @@ const idSchema = z.string().uuid()
  * does not move. All work happens in end_method_session_early_v1.
  */
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ sessionId: string }> },
 ) {
   const { sessionId } = await params
@@ -28,7 +29,7 @@ export async function POST(
     p_session_id: sessionId,
     p_notes: null,
   })
-  if (error) return trainingDatabaseError(error)
+  if (error) return trainingDatabaseError(error, requestLocale(request))
 
   return NextResponse.json({ data })
 }
