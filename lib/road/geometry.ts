@@ -147,7 +147,28 @@ const CJK = /[　-鿿＀-￯]/
  */
 export function signWidth(label: string): number {
   const perChar = CJK.test(label) ? 11.5 : 7
-  return Math.max(48, [...label].length * perChar + 18)
+  return Math.min(SIGN_MAX_W, Math.max(48, [...label].length * perChar + 18))
+}
+
+/** 路牌最宽占满画面（左右各留 4），再长的名字靠压字距收进去，不出画面。 */
+export const SIGN_MAX_W = ROAD_W - 8
+
+/**
+ * 估一行字的宽度（不依赖浏览器测量，服务端和导出 PNG 时结果一致）。
+ * 中文和全角按每字约 0.96 个字号，其余按 0.58（和 signWidth 在 12px 下的 11.5 / 7 一致）。
+ */
+export function estimateTextWidth(text: string, fontSize: number): number {
+  let w = 0
+  for (const ch of text) w += CJK.test(ch) ? fontSize * 0.96 : fontSize * 0.58
+  return w
+}
+
+/**
+ * 估出来超过 maxWidth 就返回 maxWidth，给 <text textLength> 用（配合 lengthAdjust="spacingAndGlyphs" 压进去）；
+ * 放得下返回 undefined，原样画，不改任何现有画面。
+ */
+export function fitTextLength(text: string, fontSize: number, maxWidth: number): number | undefined {
+  return estimateTextWidth(text, fontSize) > maxWidth ? maxWidth : undefined
 }
 
 /** 路牌左边的 x：贴着里程碑放在路的一侧，超出画面时往回收，左右各留 4。 */

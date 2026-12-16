@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 import {
   distanceToRoad, fractionForPosition, MILESTONE_FRACTIONS, PLANT_SPOTS, pawprints, pointAt,
-  ROAD_H, ROAD_PATH_D, ROAD_W, ROAD_WIDTH, seededRandom, signLeft, signWidth, type Season,
+  ROAD_H, ROAD_PATH_D, ROAD_W, ROAD_WIDTH, fitTextLength, seededRandom, signLeft, signWidth, type Season,
 } from '@/lib/road/geometry'
 import type { MilestoneStatus } from '@/lib/road/milestones'
 
@@ -154,6 +154,22 @@ function StartArch({ label }: { label: string }) {
   )
 }
 
+/** 分享图上方文字左右各留 18。 */
+const SHARE_TEXT_MAX = ROAD_W - 36
+
+/**
+ * 单行 SVG 文字：估出来放不下 max 时压字距收进去（英文和很长的名字），放得下就是普通 <text>。
+ * 不换行、不截断，保证分享图上名字完整。
+ */
+function FitText({ max, children, fontSize, ...rest }: SVGProps<SVGTextElement> & { max: number; children: string; fontSize: number }) {
+  const length = fitTextLength(children, fontSize, max)
+  return (
+    <text {...rest} fontSize={fontSize} {...(length === undefined ? {} : { textLength: length, lengthAdjust: 'spacingAndGlyphs' })}>
+      {children}
+    </text>
+  )
+}
+
 function Marker({ fraction, label, status }: { fraction: number; label: string; status: MilestoneStatus }) {
   const p = pointAt(fraction)
   const left = p.x > ROAD_W / 2
@@ -170,7 +186,7 @@ function Marker({ fraction, label, status }: { fraction: number; label: string; 
       {todo && <circle cx={p.x} cy={p.y} r={6} fill="#6d6d6d" />}
       <path d={`M${left ? p.x - 24 : p.x + 24} ${p.y} L${left ? lx + tw : lx} ${p.y}`} stroke={todo ? '#a7aba3' : '#1a1a1a'} strokeWidth={1.5} />
       <rect x={lx} y={p.y - 12} width={tw} height={24} rx={6} fill={todo ? '#e4e6e1' : '#ffffff'} stroke={todo ? '#c9ccc5' : '#1a1a1a'} strokeWidth={1.5} />
-      <text x={lx + tw / 2} y={p.y + 4.5} textAnchor="middle" fontSize={12} fontFamily={FONT} fontWeight={todo ? 400 : 700} fill={todo ? '#8a8e86' : '#1a1a1a'}>{label}</text>
+      <FitText max={tw - 12} x={lx + tw / 2} y={p.y + 4.5} textAnchor="middle" fontSize={12} fontFamily={FONT} fontWeight={todo ? 400 : 700} fill={todo ? '#8a8e86' : '#1a1a1a'}>{label}</FitText>
     </g>
   )
 }
@@ -233,9 +249,9 @@ export default function RoadScene({
           </linearGradient>
         </defs>
         <rect x={0} y={y0} width={ROAD_W} height={140} fill={`url(#${fadeId})`} />
-        <text x={18} y={y0 + 30} fontSize={12} fontFamily={FONT} fill="#555555">{share.eyebrow}</text>
-        <text x={18} y={y0 + 62} fontSize={26} fontWeight={700} fontFamily={FONT} fill="#1f1f1f">{share.headline}</text>
-        <text x={18} y={y0 + 86} fontSize={12} fontFamily={FONT} fill="#555555">{share.sub}</text>
+        <FitText max={SHARE_TEXT_MAX} x={18} y={y0 + 30} fontSize={12} fontFamily={FONT} fill="#555555">{share.eyebrow}</FitText>
+        <FitText max={SHARE_TEXT_MAX} x={18} y={y0 + 62} fontSize={26} fontWeight={700} fontFamily={FONT} fill="#1f1f1f">{share.headline}</FitText>
+        <FitText max={SHARE_TEXT_MAX} x={18} y={y0 + 86} fontSize={12} fontFamily={FONT} fill="#555555">{share.sub}</FitText>
         <rect x={0} y={y0 + 440} width={ROAD_W} height={40} fill="#1a1a1a" />
         <text x={18} y={y0 + 465} fontSize={15} fontWeight={700} fontFamily={FONT} fill="#ffffff">{share.brand}</text>
         <text x={ROAD_W - 18} y={y0 + 465} fontSize={12} textAnchor="end" fontFamily={FONT} fill="#ffffff">{share.url}</text>
