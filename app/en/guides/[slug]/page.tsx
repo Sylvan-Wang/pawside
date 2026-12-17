@@ -6,7 +6,8 @@ import { guidePath, guideBySlug, type GuideBlock } from '@/lib/site/guides'
 import { EN_GUIDES, enGuideBySlug, enGuidePath } from '@/lib/site/guides-en'
 import { SITE_URL } from '@/lib/site/content'
 
-export const dynamicParams = false
+// 不认识的 slug 走本段的 not-found.tsx（留在官网），而不是 App 的 404。
+export const dynamicParams = true
 
 export function generateStaticParams() {
   return EN_GUIDES.map((guide) => ({ slug: guide.slug }))
