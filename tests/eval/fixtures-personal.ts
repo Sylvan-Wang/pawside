@@ -53,7 +53,8 @@ export const CASES_PERSONAL: EvalCase[] = [
       reply: '可以喝。牛乳茶的负担主要在糖和奶精，你在减脂期，选小杯、无糖或少糖，就当下午的加餐，晚饭主食少一点就好。',
       follow_ups: ['哪种奶茶负担小一点？', '今天还能吃多少？'],
     }),
-    check: personal(/减脂|加餐|晚饭|今天/),
+    // 12-20: 「你午饭已经吃了牛肉面…晚上主食…别叠加」是在用上下文，却被判错；提到午饭、晚上也算。
+    check: personal(/减脂|加餐|晚饭|晚上|今天|牛肉面|午饭|午餐|中午/),
   },
   {
     id: 'personal-no-context', group: 'personal', say: '练完要不要马上吃东西', hour: 20, userContext: null,
