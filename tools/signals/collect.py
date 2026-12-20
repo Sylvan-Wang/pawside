@@ -453,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
         assert hn_story_item(offtopic, "fitness app") is None
         assert hn_title_matches("Fitness apps are broken", "fitness app")
         assert not hn_title_matches("Apple Fitness+ review", "fitness app")
+        assert hn_title_matches("Show HN: I left MyFitnessPal and built my own tracker", "MyFitnessPal")
+        assert not hn_title_matches("Strong opinions on databases", "Strong app")
         print("[signals] sample self-test passed")
     return 0
 
