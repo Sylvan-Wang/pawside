@@ -51,7 +51,9 @@ news_feeds:
   - {name: The Verge, url: "https://news.google.com/rss/search?q=site:theverge.com+fitness+OR+workout+OR+%22health+app%22+OR+%22fitness+tracker%22&hl=en-US&gl=US&ceid=US:en"}
 # Hacker News 搜索词（AI 健身产品、出海独立开发者的讨论）
 # 只抓主帖，且每个词都要出现在标题里；主帖少，所以多回看几天、多放几个词
-hn_queries: ["fitness app", "workout app", "AI personal trainer", "calorie tracking", "calorie counter", "habit app", "habit tracker", "health app", "strength training", "weight loss app", "nutrition app"]
+# 2026-12-20 换成竞品名（#191 第 1 节 2d，未回复按推荐执行）：原来 11 个泛词三周几乎 0 条。
+# 「Strong」单独太泛，用「Strong app」；保留 3 个偶尔有命中的泛词。
+hn_queries: ["Fitbod", "Hevy", "MyFitnessPal", "MacroFactor", "Strong app", "fitness app", "workout app", "calorie tracking"]
 hn_lookback_hours: 72
 
 news_keywords: [fitness, 健身, 减脂, 增肌, "AI 教练", workout app, workout, "personal trainer", nutrition, "calorie", 卡路里, 健身软件, "fitness tracker", strava, whoop, peloton, fitbod, myfitnesspal, hevy, macrofactor, "health app"]
