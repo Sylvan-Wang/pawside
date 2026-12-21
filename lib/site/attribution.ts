@@ -3,7 +3,8 @@
  *
  * Captured once, on the first public-site page a browser opens (components/site/FirstTouch.tsx),
  * kept in that browser's localStorage, and attached to the account at sign-up as
- * `user_metadata.signup_source` (app/auth/page.tsx). Nothing here identifies a person:
+ * `user_metadata.signup_source` (app/auth/page.tsx). Sign-ups that skipped the public site
+ * are recorded as "android" (the Android app) or "direct". Nothing here identifies a person:
  * it is a channel name, the referring site's host name and the landing path.
  * Disclosed in app/privacy/page.tsx. Query: scripts/site/signup-sources.sql.
  */
@@ -94,8 +95,35 @@ export function captureFirstTouch(): void {
   }
 }
 
-/** Extra sign-up metadata; empty when the visitor never passed through the public site. */
+/** Package name of the Android app (android/twa-manifest.json). */
+export const ANDROID_PACKAGE = 'com.pawside.app'
+
+/**
+ * The record for a sign-up that never passed through the public site: someone who opened
+ * /auth directly, or the Android app (a Trusted Web Activity, which opens /home and is sent
+ * on to /auth; Chrome gives such pages the referrer `android-app://<package>/`).
+ * Source is "android" or "direct"; nothing about the person is kept.
+ */
+export function deriveDirectTouch(pageUrl: URL, referrer: string, now: Date): FirstTouch {
+  const fromApp = referrer.toLowerCase().startsWith(`android-app://${ANDROID_PACKAGE}`)
+  return {
+    source: fromApp ? 'android' : 'direct',
+    landing: pageUrl.pathname.slice(0, 128),
+    at: now.toISOString(),
+  }
+}
+
+/**
+ * Extra sign-up metadata: the first touch on the public site when there is one, otherwise
+ * "android" or "direct" for the page the sign-up happened on.
+ */
 export function signupSourceMetadata(): { signup_source?: FirstTouch } {
-  const touch = typeof window === 'undefined' ? null : readFirstTouch()
-  return touch ? { signup_source: touch } : {}
+  if (typeof window === 'undefined') return {}
+  const touch = readFirstTouch()
+  if (touch) return { signup_source: touch }
+  try {
+    return { signup_source: deriveDirectTouch(new URL(window.location.href), document.referrer, new Date()) }
+  } catch {
+    return {}
+  }
 }

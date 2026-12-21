@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { deriveFirstTouch } from '@/lib/site/attribution'
+import { deriveDirectTouch, deriveFirstTouch } from '@/lib/site/attribution'
 
 const NOW = new Date('2026-11-09T00:00:00Z')
 const page = (path: string) => new URL(`https://paw-side.com${path}`)
@@ -24,6 +24,23 @@ describe('first-touch attribution', () => {
     expect(deriveFirstTouch(page('/welcome/method'), 'https://paw-side.com/', NOW)).toBeNull()
   })
 
+  it('labels sign-ups that skipped the public site as android or direct', () => {
+    expect(deriveDirectTouch(page('/auth'), 'android-app://com.pawside.app/', NOW)).toEqual({
+      source: 'android', landing: '/auth', at: NOW.toISOString(),
+    })
+    expect(deriveDirectTouch(page('/auth?next=/home'), '', NOW)).toEqual({
+      source: 'direct', landing: '/auth', at: NOW.toISOString(),
+    })
+    // Another Android app sending people to /auth is not our app.
+    expect(deriveDirectTouch(page('/auth'), 'android-app://com.example.other/', NOW).source).toBe('direct')
+    expect(deriveDirectTouch(page('/auth'), 'https://www.google.com/', NOW).source).toBe('direct')
+  })
+
+  it('the Android package name matches the app build', () => {
+    const twa = JSON.parse(readFileSync('android/twa-manifest.json', 'utf8'))
+    expect(twa.packageId).toBe('com.pawside.app')
+  })
+
   it('analytics and attribution run on the public site only, and are disclosed', () => {
     const site = readFileSync('app/welcome/layout.tsx', 'utf8')
     expect(site).toContain('<SiteAnalytics />')
@@ -32,5 +49,6 @@ describe('first-touch attribution', () => {
     const privacy = readFileSync('app/privacy/page.tsx', 'utf8')
     expect(privacy).toContain('Cloudflare Web Analytics')
     expect(privacy).toContain('注册来源')
+    expect(privacy).toContain('安卓 App')
   })
 })
