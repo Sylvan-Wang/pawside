@@ -273,6 +273,60 @@ export const EN_GUIDES: EnglishGuide[] = [
       { type: 'note', text: "This is general information, not medical advice, and it can't tell you whether you're injured. For pain that doesn't go away, joint pain, swelling, or anything you're unsure about, check with a doctor or a qualified professional first." },
     ],
   },
+  {
+    slug: 'machine-taken-or-missing',
+    zhSlug: 'first-time-on-a-machine',
+    title: "Machine taken, or your gym doesn't have it? How to swap an exercise",
+    seoTitle: 'Gym machine taken or not available? How beginners can swap an exercise',
+    description:
+      "Your plan says lat pulldown, but the machine is busy or your gym doesn't have one. How to pick a swap that trains the same muscles, set it up, and keep your log honest.",
+    lede: "Every gym has different machines, and the one you need is often busy. A good swap keeps the muscle, not the exact machine.",
+    published: '2026-12-22',
+    updated: '2026-12-22',
+    minutes: 4,
+    body: [
+      { type: 'p', text: "Your plan says lat pulldown. You walk over and someone is halfway through their sets. Or you're in a different gym this week and there is no pulldown at all. Neither is a reason to skip the day. The point of an exercise is the muscle it trains, and almost every machine has a stand-in." },
+      { type: 'cat', pose: 'confused', caption: 'The one machine I need is taken. Now what?' },
+
+      { type: 'h2', text: "If it's taken: ask, then reorder" },
+      { type: 'list', items: [
+        'Ask how many sets they have left. Most people are happy to say, and two sets is a short wait.',
+        "Do the next exercise on your list first and come back. The order matters most for your first, hardest exercise; after that, swapping two is fine.",
+        "Still busy when you come back? Then it's time for a swap.",
+      ] },
+
+      { type: 'h2', text: 'Pick a swap that trains the same thing' },
+      { type: 'p', text: 'Look for something that moves the same way, not something that just looks similar. A few common swaps:' },
+      { type: 'table', head: ['Planned', 'Same idea, different equipment'], rows: [
+        ['Lat pulldown', 'Assisted pull-up machine, or a cable pulldown with a single handle'],
+        ['Seated chest press machine', 'Dumbbell bench press, or push-ups'],
+        ['Seated cable row', 'One-arm dumbbell row, or a chest-supported row machine'],
+        ['Leg press', 'Goblet squat holding one dumbbell'],
+        ['Leg extension or leg curl', 'Skip it today and add a set to your main leg exercise'],
+      ] },
+      { type: 'p', text: "Stay with what you can do with good form. If the only free option is a free-weight exercise you've never tried, go lighter than you think." },
+
+      { type: 'h2', text: 'Setting up an unfamiliar machine' },
+      { type: 'list', items: [
+        "Adjust the seat first, so the handles or pads line up with the part you're training. On a chest press, the handles sit about level with your chest.",
+        'Use the pads and back rest to hold you in place, so you are not lifted or pushed back as you pull or press.',
+        'Do a few reps with a very light setting. Can you move through the whole range without getting stuck? Then add weight.',
+        'Most machines have a small diagram on the side. Still unsure? Ask the gym staff. That is part of their job.',
+      ] },
+      { type: 'cat', pose: 'dumbbell', caption: 'Light first. Add weight once it feels smooth.' },
+
+      { type: 'h2', text: 'How heavy on the swap?' },
+      { type: 'p', text: "Weights don't carry over between machines. A stack on one brand can feel much heavier or lighter than another, and dumbbells feel different from a cable. Treat the swap like a new exercise: pick a weight where you could do 1 or 2 more reps at the end of each set, and write it down." },
+
+      { type: 'h2', text: 'Write down what you actually did' },
+      { type: 'p', text: "Log the exercise you really did, not the one on the plan. Next time you'll know where to start, and you won't compare a dumbbell row with a cable row and think you got weaker." },
+      { type: 'p', text: 'If you train in two places, say a gym and home, a short note with each session ("hotel gym, no pulldown") makes old logs much easier to read later.' },
+
+      { type: 'h2', text: 'How Pawside helps (Chinese only for now)' },
+      { type: 'p', text: "Pawside's app is in Chinese today; an English version is in progress. In the app, every exercise comes with a short motion demo, so you can check how a movement goes before you start. Each set you tap records its weight and reps, and you can look back at them later." },
+      { type: 'note', text: "This is general information, not medical advice, and it doesn't replace hands-on coaching. If you have an injury, pain during an exercise, or anything you're unsure about, check with a doctor or a qualified coach first." },
+    ],
+  },
 ]
 
 export const enGuideBySlug = (slug: string) => EN_GUIDES.find((guide) => guide.slug === slug)
