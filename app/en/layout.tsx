@@ -49,7 +49,9 @@ export default function EnglishLayout({ children }: { children: React.ReactNode 
             Exercise demos: original artwork by Everkinetic, expanded by Bryl Lim, some of it modified.{' '}
             <a href={WORKOUT_GUIDE_LICENSE_URL} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
           </p>
-          <p className="disclaimer" style={{ marginTop: 8 }}>© {UPDATED_YEAR} Pawside</p>
+          <p className="disclaimer" style={{ marginTop: 8 }}>
+            © {UPDATED_YEAR} Pawside · <Link href="/en/privacy">Privacy Policy</Link> · <Link href="/en/terms">Terms of Service</Link>
+          </p>
         </div>
       </footer>
       <FirstTouch />
