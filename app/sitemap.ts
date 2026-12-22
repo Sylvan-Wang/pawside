@@ -14,6 +14,8 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
   ...EN_GUIDES.map((guide) => ({ path: enGuidePath(guide), lastModified: guide.updated, priority: 0.6 })),
   { path: '/privacy', lastModified: '2026-11-09', priority: 0.3 },
   { path: '/terms', lastModified: '2026-10-07', priority: 0.3 },
+  { path: '/en/privacy', lastModified: '2026-12-22', priority: 0.3 },
+  { path: '/en/terms', lastModified: '2026-12-22', priority: 0.3 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
