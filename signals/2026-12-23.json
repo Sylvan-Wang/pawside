@@ -1,0 +1,2482 @@
+{
+  "run_date": "2026-12-23",
+  "generated_at": "2026-12-22T18:52:32.497265+00:00",
+  "source_health": [
+    {
+      "source": "reddit",
+      "target": "r/Fitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/beginnerfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/GYM",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/workout",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/xxfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/bodyweightfitness",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/loseit",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/fitmeals",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/EatCheapAndHealthy",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/MealPrepSunday",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/nutrition",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/ChatGPT",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/artificial",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/personaltraining",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/apps",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/homegym",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/college",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "reddit",
+      "target": "r/GradSchool",
+      "method": "json+rss",
+      "status": "blocked_or_failed",
+      "items": 0
+    },
+    {
+      "source": "app_store",
+      "target": "Fitbod",
+      "method": "rss",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "source": "app_store",
+      "target": "Hevy",
+      "method": "rss",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "source": "app_store",
+      "target": "MyFitnessPal",
+      "method": "rss",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "source": "app_store",
+      "target": "MacroFactor",
+      "method": "rss",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "source": "app_store",
+      "target": "Strong",
+      "method": "rss",
+      "status": "ok",
+      "items": 50
+    },
+    {
+      "source": "news",
+      "target": "Product Hunt",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "Google News 健身App",
+      "method": "rss",
+      "status": "ok",
+      "items": 3
+    },
+    {
+      "source": "news",
+      "target": "Google News 健身App 中文",
+      "method": "rss",
+      "status": "ok",
+      "items": 1
+    },
+    {
+      "source": "news",
+      "target": "TechCrunch",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "news",
+      "target": "The Verge",
+      "method": "rss",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "fitness app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "workout app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "AI personal trainer",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "calorie tracking",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "calorie counter",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "habit app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "habit tracker",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "health app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "strength training",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "weight loss app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    },
+    {
+      "source": "hacker_news",
+      "target": "nutrition app",
+      "method": "algolia",
+      "status": "ok",
+      "items": 0
+    }
+  ],
+  "cleaning": {
+    "raw": 154,
+    "duplicate": 0,
+    "deleted": 0,
+    "bot": 0,
+    "too_short": 16,
+    "low_signal": 1,
+    "kept": 137
+  },
+  "items": [
+    {
+      "id": "appstore:Fitbod:14941402607",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "I miss the custom bar",
+      "body": "UPDATE: what the HECK happened to the PPLUL split setting… not a fan of not having that option.\n\nI love this app, its helped me with being consistent and safe when lifting. I dont typically write reviews, but this change upset me enough to write one. You guys took the ability to write your own custom bar, for example i use a hip thrust machine, which is a 0# “bar.” You don’t have this as a separate exercise, so i must use the hip thrust option which only lets me select a 15#, 35#, or 45# bar. This is frustrating as the old plate calculator was superior for its flexibility and convenience. The new plate calculator is currently taking me from my RDL to write this review. I also now get to take time doing the manual calculations for my hip thrust. 🫠",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-21T08:13:04-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14939601390",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Workouts",
+      "body": "Monthly fee should be cheaper like $7.99 and this app will be perfect",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T21:43:38-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14939003315",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "NOT FREE TO USE.",
+      "body": "Used to be free to use with an optional subscription. Now I tried to use it again and it ran me through the process of entering my info and then only let me use the app with a subscription.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-20T17:42:02-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14938569569",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Great workout app",
+      "body": "Best app by far. I don’t have to think about sets, reps or what to work on. Tracks muscle atrophy to generate workouts. \nAlso allows you to pick multiple gyms/ available equipment. \nI’d say give the free trial a go and see how you like it.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T14:58:27-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14938260227",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Run by a robot",
+      "body": "I liked this app ok until I tore my plantar fascia. Not the apps fault, but I was ordered to be out of the gym 9 months to heal it. I was only 4 months into my paid one-year subscription. When I contacted the company to see if I could put it on hold, I received a generated email saying no, just come back when healed. Then I received about 10+ auto-emails saying Fitbod was happy to have solved my problem and did I need anything else. Every response put me into the same cycle over and over with how happy they are that my issue was resolved. Every email ended with “if there’s anything specific you need, feel free to reply here.” my issue indeed was never resolved. And no response seemed to be reasonable or from a human. The creators are very happy to take your money without being reasonable about injuries - so good luck……I would no recommend and will never renew again.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-20T13:08:00-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14937358260",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Watch sync",
+      "body": "The sync with Apple Watch is really clunky. The watch and phone apps do not reliably communicate sets or weights of attempting to log sets between the devices.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-12-20T08:33:43-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14934714350",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Lost 60 lbs",
+      "body": "I love this app. Been here since the BETA days and it only gets better. It’s worth every penny! Down 60 pounds and now time for recomp!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T17:02:21-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14927551719",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Best app I’ve used",
+      "body": "Been using it for about 7 months now. One of the best investments. It tracks workouts/progress and gives suggestions. And allows you to keep getting stronger every week. You can see your strength for every muscle in your body and see which ones you need to work on more. Have definitely seen improvement in my strength in the gym since I’ve been using it. I can lift heavier and do things I wasn’t able to do before.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-18T01:06:12-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14925854589",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Personal Trainer Whenever You Want to Workout",
+      "body": "Fitbod is the best! My gym schedule is unpredictable, but the app is always ready to guide me. It records my workouts, adjusts the weights, and keeps me motivated to build strength and stamina. Highly recommend!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-17T13:37:12-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14922934836",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Deceptive practices",
+      "body": "I sign up for a trial through the app, but decided to cancelled. I cancelled through the App Store, and they still charged me. I had to go through the website to cancel. Nowhere does it mention that. Filed a complaint with the FTC. I’d encourage others to do the same.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-16T20:54:36-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14921511722",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Great app",
+      "body": "I have used this app for 616 workouts over a period of 378 hours.\nEasy to use and very accurate when paired with a smart watch.\nVery happy with the updates. Also lets you add an exercise that is not on the list but is rare because Fitbod is constantly updating their library",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-16T12:00:53-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14920841544",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Love",
+      "body": "I’m loving this app , it’s literally my personal trainer . Come in do what it says and go home next time repeat .",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-16T08:35:57-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14920216252",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "The best ‼️",
+      "body": "Used to go to the gym and have no direction or idea of what to do. But this app helped me find my way and build my body to what I want it to be.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-16T05:44:47-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14917851093",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Ineffective old app - waste of money",
+      "body": "Fake reviews.  Dated app with no AI and limit to one type of exercise.  Have to manually log exercises and can switch between and home.  Kimi can build you a better one.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-15T15:12:24-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14916485711",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "They charge you after canceling",
+      "body": "I canceled my subscription through Apple subscription way before the due date and they still charged me for the next one. Had Apple to dispute it and still ended up paying. You have to cancel through the app even if you cancel through Apple subscriptions. What’s the point of having that option if it doesn’t work. Now I’m paying for a year that I don’t want for this app.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-15T07:51:34-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14916475006",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Life Changing!",
+      "body": "I love Fitbod. Tracking my progress keeps me motivated to keep working out. I use it at the gym six days a week and I don’t know where I’d be without it.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-15T07:48:35-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14914367886",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "No where to cancel",
+      "body": "I find companies that don’t make it easy to cancel before trial is up not trustworthy. to send me an email telling me that the charges are going to start and not allow me to choose not to go ahead is not good practices. I hope you don’t charge my account.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-14T18:59:55-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14911703635",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Great app but has issues",
+      "body": "It assigns the same workouts 2-3 times for the same session dumbbell barbell and cable bench or 2-3 curls that work the same muscle group with different machine but it’s easy to change them with a better workout..",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-14T04:25:13-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14911417756",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Great App",
+      "body": "I have used for years now to track workouts. Does what it’s supposed to do. Only drawback is they don’t always have the same machines, so I have to modify sometimes.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-14T02:46:24-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14908089583",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Excellent",
+      "body": "Fitbod helped me be consistent, improved my technique and really made me want to lift. The FAQs and common mistakes section is a big plus up.\nNo notes.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-13T06:53:24-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14905836461",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Super good workout app",
+      "body": "Love the ease and clarity of this workout app, best one I have ever used!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-12T17:11:13-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14904645946",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "My personal intelligence trainer",
+      "body": "Before using Fitbod I used to be in the gym doing random exercises with little progress. Now with Fitbod I am seeing massive results. For the price I feel guilty 😎",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-12T10:13:34-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14901048649",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Exceptional Performance",
+      "body": "Out of any and all “fitness” apps this one takes DA CAKE. If utilizing this app for real results and truthful recording, this is for you. The algorithms for your workouts are 90% useful towards what you’re building for. Be honest with it and the AI will be honest with you. \n\nSincerely, \nA Fitbod Community Member",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-11T13:30:10-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14900878308",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Awesome app.",
+      "body": "It feels good to get back in the group working out with this. I breathe hard even when I am lifting weight. I had spotters and even they said that I lift heavyweight",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-11T12:29:31-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14897507607",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": ".",
+      "body": "All im trying to do is find a app I don’t have to pay for and this one you do even if I look it up no plan apps this one keeps popping up and I’m not paying for this",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-10T16:36:03-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14896885794",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Downhill Fast",
+      "body": "Paid for this app and regret it. Functionality gets worse with every update introducing new bugs and more useless AI slop",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-10T12:50:24-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Fitbod:14895530371",
+      "source": "app_store",
+      "where": "Fitbod",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Fitbod",
+      "title": "Too Much Variety, Not Enough Strength Training",
+      "body": "I’m disappointed with the workouts Fitbod creates. I want to focus on strength training using machines, benches, and free weights, but the app keeps mixing in resistance bands and stretches. I wish there were better options to customize workouts and stick to the equipment I actually want to use. I’m looking for a straightforward weight-training experience, not a mix of everything.",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-10T05:56:41-07:00",
+      "url": "https://apps.apple.com/us/app/id1041517543"
+    },
+    {
+      "id": "appstore:Hevy:14941404192",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Excellent app",
+      "body": "I love this app. It makes working out easy. I love the video it made for me after using it 10 months! It keeps track of everything and even gives you an award for a personal best. \nMy only criticism would be to make it easier to change your exercise weights permanently when I move up.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-21T08:13:31-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14940987411",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great App!",
+      "body": "Hevy is an incredible app that has helped me accomplish my fitness goals! Keeps me organized and structured with each of my workouts!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-21T06:18:54-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14940605885",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Love the app",
+      "body": "I’ve been looking at different apps to track workouts and settled on Heavy after a few others. Settled is the wrong word, I love the app. It is simple but incredibly flexible. I am able to have all of my set/rep/ lift workouts, I can change and modify any and everything including set/rep timers before AND during workouts for accurate tracking. Best of all is the seamless AppleWatch integration. The watch app is fantastic, it keeps track, has the timers, can adjust weights, reps, everything you can do on the phone. It’s the best app I’ve tried.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-21T04:27:25-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14939793817",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Rory",
+      "body": "Works good for me, doesn’t have everything but I figured out how to make it work fine for workouts.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T23:10:50-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14939152640",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Easily the best workout app w/ watch",
+      "body": "So good! Easy to organize, always up to date, and by far the best sync management with my Apple Watch. Plus, you can edit your routines from their web login, which makes designing longer routines so easy.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T18:38:05-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14938517714",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Absolutely Amazing",
+      "body": "This app changed the way I work out. I couldn’t go without it now. I would highly recommend to anyone just getting into the gym to more advanced lifters. 5 stars.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T14:39:04-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14938419743",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Awesome app.",
+      "body": "Just wish it would automatically track progression and increment like Stronglifts.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-20T14:03:27-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14938205446",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Love this app",
+      "body": "This app has been awesome. No gimmicks, just useful tracking. Huge exercise library and the ChatGPT plugin is awesome. So happy with this app. Would buy again and again",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T12:49:30-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14938128302",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great App, Great for Consistency and Starting Out",
+      "body": "Hevy has been a fantastic tool for remaining consistent and starting to work out. Having a clean and versatile space to store workout info and track strength gains has been outstanding. The How To sections of workouts have also been a great help to assure I am activating the right muscles and that my form is proper. I couldn’t recommend this app more to anybody interested in starting to lift weights or someone looking for a useful app to track their workouts. I usually don’t review apps but was glad to for Hevy.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T12:23:51-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937922254",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Awesome app",
+      "body": "In 100 workouts I’ve lost 13 lbs of fat and put on 17 lbs of lean mass! Thanks HEVY trainer!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T11:18:40-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937877326",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great Tracker",
+      "body": "It’s great, only problem I have is that the free version only lets you save 4 workouts and it’s missing a couple of exercises",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-20T11:04:54-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937633143",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Love it",
+      "body": "The app has been fantastic and a good deal. It has really helped me maintain my goals and workouts after I stopped using a personal trainer due to him moving.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T09:52:16-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937603680",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "The best!",
+      "body": "Using this app has helped me so much with tracking my workouts and hitting PRs! It also motivates me to workout more",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T09:43:42-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937581847",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great tracker",
+      "body": "Helps me with progressive overload and learning how to do the work outs correctly!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T09:37:18-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14937060578",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Best Gym App",
+      "body": "I’ve had Hevy for years and used it from time to time. I was led back to this app by ChatGPT which has become my overall fitness tracker. ChatGPT made me aware it has a plugin to Hevy. Every workout that I program with ChatGPT is sent directly to Hevy. When I’m done with the workout ChatGPT collects the stats. Amazing integration.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T07:10:56-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14936068745",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Love it",
+      "body": "I switched from Fitbod to Hevy and it immediately made my training easier to track. I can see exactly what I lifted last time, log sets fast at the gym and at home, and check if I am really getting stronger instead of guessing. Routines are simple, history is clean, Apple Watch works great, and Pro is cheap for what you get. This is the first workout app that stuck for me.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-20T01:55:07-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14935322890",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "love it",
+      "body": "i mainly use this as a journal to log my workouts and keep track of my progress, and i love that aspect of the app so much. it’s also really cool that there’s a “how to” section for most workouts to show you how to probably perform the exercises. i also like the social media aspect of being able to keep up with friends workouts and see routines from different influencers to try.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T20:49:32-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934655093",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "W app",
+      "body": "Solid workout tracker has most workouts and super cheap would recommend to anybody that is looking to get into working out or is a vet",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T16:40:34-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934591339",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Best free app to track workouts",
+      "body": "Makes tracking workouts and gym progress easy and straightforward",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T16:17:23-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934422510",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Just hit 500 workouts!",
+      "body": "Here since 2023! My best friend in the gym",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T15:14:20-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934137704",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great App!",
+      "body": "I’ve tried several paid and free apps. Hevy is my favorite and the one I’ve stuck with. My favorite part is knowing I’ve lifted the equivalent of a truck or a helicopter! 😄",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T13:30:18-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934116711",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Best lifting app!",
+      "body": "Been using Hevy for about 8 months. I tried several apps before Hevy and this is definitely my favorite! Simple but incredibly helpful.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T13:22:56-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14934084880",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Great app for organizing your workouts",
+      "body": "This app is amazing, allows you to follow closely your workouts and achievements, and to modify them when  needed.\nGame changer",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T13:11:54-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14933981101",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "great app",
+      "body": "I love this app for tracking strength training. My only qualm is I want more animals instead of vehicles in my after workout stats 😂",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T12:36:15-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14933619830",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Excellent Strength App",
+      "body": "Couldn’t ask for anything better on an app for tracking strength goals in the gym. I won’t ever lift without it.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T10:41:08-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14933561897",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "genuinely great app",
+      "body": "Very helpful easy too use and but they should definitely add more workouts",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T10:23:54-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:Hevy:14933417570",
+      "source": "app_store",
+      "where": "Hevy",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Hevy",
+      "title": "Awesome Fitness Tracker",
+      "body": "Paired with ChatGPT and Google Health. I’ve tried multi hype fitness trackers and this one really is a perfect cut and dry version without all the BS from other trackers!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T09:41:41-07:00",
+      "url": "https://apps.apple.com/us/app/id1458862350"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14941371376",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Recipes are a Joke",
+      "body": "I like the app in general. However, I’ve looked at several recipes and they have inappropriate amounts for some ingredients. Example, the Black Bean Stuffed Sweet Potato calls for a “dollop” of yogurt as a topping. The amount of the so-called dollop in the ingredients list is ONE CUP! This is absurd. Another breakfast recipe calls for seeded bread with just one tablespoon of feta topped with TWO CUPS of spinach leaves. I defy anyone to balance two cups of spinach on top of one slice of bread! Unreal. Get a serious person in to write recipes, PLEASE. These “recipes” (AI? generated) are NOT a value add. Shame on MyFitnessPal for such shoddy work.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-21T08:04:26-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14940476480",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Best Fitness Tracker Out There",
+      "body": "I have been using MyFitnessPal for over 15 years. From the Under Amour purchase of the app to the spinoff it has been great tracking my calories, weight and exercise.  I recently connected it to ChatGPT and it now send a PDF summary of my foods and exercise to my personal trainer which is super useful.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-21T03:45:08-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14938981888",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Awesome",
+      "body": "I have been using this app for 5 months and it has helped me lose weight… logging my meals and exercise daily and knowing where I am makes me make better decisions on food to eat once I know how many calories I have left… I love it!!!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T17:34:03-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14938844225",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Excellent Program",
+      "body": "I truly enjoy this program.  I’ve used it everyday for eight months.  When you upgrade, the information you can track is so helpful.  I highly recommend this program.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T16:42:21-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14938675706",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Sad",
+      "body": "The last month I could not sync my data. I tried everything stated. No luck. Otherwise I used r\nTo really like MyFitnessPal and have rated it 5 stars in the past.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-20T15:39:01-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14938583262",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Pretty good",
+      "body": "This app is pretty good honestly pretty good if you need nutrition it’s pretty good pretty good",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-20T15:03:34-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14936117439",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Just downloaded and not easy",
+      "body": "This app claims to be free and easy, it is not!!!",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-20T02:13:30-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14935008620",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Not Free",
+      "body": "In App Store it is advertised as FREE.  Then after you fill out all your information then it brings up payment plan screen, first week is free but after that you have to pay.  LIARS. You really should tell ppl BEFORE they fill out all their information they have to pay.  UNINSTALLING !!!!",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-19T18:49:43-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14934399008",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Pay to scan barcodes",
+      "body": "Insane you have to pay to scan barcodes. This is a basic feature in almost any other food tracker. When I created my first account several years ago it was a free feature, now that I’m coming back, it’s absurd I have to pay to do something others do for free",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-19T15:05:31-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14933829924",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Wide calorie range for same food options",
+      "body": "I’ve used this app for years. But what is frustrating is the wide range of calories on the same food and amount of that food. For example one choice in the list is 9 shrimp for 90 calories and another lists 1 shrimp for 92 calories.  I wish the information was more reliable for closer accuracy. There are too many options for one item so it takes a long time to enter your food somewhat accurately.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-12-19T11:46:39-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14933684991",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Best Aid Ever!",
+      "body": "I really depend on this app. It helped me lose the weight and I hope it will help me maintain the weight loss",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T11:01:03-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14930959009",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Love this app",
+      "body": "I have been using my fitness pal for several years and it is very helpful!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-18T19:59:02-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14930579370",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Great App",
+      "body": "Been using this the better part of a year and it’s helped me lose close to 50 lbs. Wondering about an update that will allow me to track GLP-1 dose in pill form. I take the pill. Not that it’s a major thing, but if there is criticism to provide…",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-18T17:39:40-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14929980854",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Ads make it difficult to use",
+      "body": "I have used the iPad app off and on for years with no issues until recently. Entering foods is easy, but if I want to look at what I entered or edit it, the ads are so large they distort the page and make it impossible to see the entries completely. I see either the food listed on the left or the calories on the right. It’s like they want to frustrate us so we buy the membership. Don’t offer a free app and then make it unusable unless you pay.  I hope they fix this soon or I will switch to Cronometer.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-12-18T14:01:40-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14929581054",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Perfect for me",
+      "body": "I’m not good at counting calories, carbs, fats or proteins this is a perfect and easy way to help me with my type 2 diabetes health plan. Lov it!❤️",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-18T11:42:18-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14929435067",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Great tracking app",
+      "body": "Very easy to use. The pro is worth it if you’re serious about tracking your macros and achieving your goals.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-18T10:54:32-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14929255346",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "It used to be a great app",
+      "body": "It was a great app before they added so many adds and pop ups you can't even do anything. All of the pop ups and adds ruin the app big time",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-18T09:58:18-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14929006528",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Good but the prompting is excessive",
+      "body": "Overall, the app does a decent job at helping me track what I eat. The photo scan is useful but not foolproof. Products from some major stores are in the barcode data base. The prompts to records meals assume ALL meals are consumed at virtually the SAME TIME every day. Sometimes, it fails to synch with Withings daily weight measurements. The prompts put the blame on not measuring weight every day.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-18T08:44:06-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14928640475",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Pop Ups",
+      "body": "There are too many pop ups so I can’t actually do what I intend to do in the app which is log my calories. Please make an option to remove all pop ups so I can do what the app is intended for, I don’t need distractions. Also, I can no longer transfer my breakfast from previous days which was a large time saver.",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-18T07:01:27-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14927142296",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Not as happy",
+      "body": "App doesn’t work as well as it used to. Trouble changing screens. Doesn’t respond when I tap on the screen",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-12-17T22:04:47-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14926760511",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Finally losing weight",
+      "body": "Literally the best. Haven’t been able to shred until using this daily! Down 30lbs",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-17T19:19:28-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14926464914",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Ads",
+      "body": "The ads are going to cause me to get another app. Why do you need to post ads? You didn’t use to",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-17T17:26:06-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14924008749",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Like the app",
+      "body": "They updated it and changed from sliding sideways the meals liked how it was other than that really great and simple I did find to move meal to left and there is a plus sign hit it and log yesterday meal so ok like that feature just as well works well 👍🏻😊",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-17T04:11:39-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14923880447",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Money money",
+      "body": "I used this app years ago for free. Now you can only do a quick add of calories. Not worth it",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-17T03:29:51-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14922788156",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Serving size for recipes",
+      "body": "Love the app, but in the recipes section it doesn’t tell you how much to serve. There needs to be a serving size.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-16T19:52:18-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14922425853",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Good, but complicated",
+      "body": "There are a ton of features, but they mostly get in my way and I’m tired of the ui changes and getting logged out after updates.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-12-16T17:33:10-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MyFitnessPal:14922105143",
+      "source": "app_store",
+      "where": "MyFitnessPal",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MyFitnessPal",
+      "title": "Premium is not worth it",
+      "body": "Paying $20 per month so this “scan” can’t even find Barilla angel hair bar code. The most common item. And I have to manually find almost everything. Why waste money if I can manually look it up for free.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-16T15:33:13-07:00",
+      "url": "https://apps.apple.com/us/app/id341232718"
+    },
+    {
+      "id": "appstore:MacroFactor:14933861058",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Best UI of any tracker I’ve ever tried",
+      "body": "I find this tracker to easily have the best user interface of any tracker I’ve ever tried. They make it easy—beyond the basics like scanning barcodes or nutrition labels, you can use an AI feature to take a picture of your food and get an estimation, or describe your meal in writing and get a very reasonable estimate back. That makes it so easy to actually track everything. In my opinion it’s well worth the subscription.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-19T11:56:41-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14927509584",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Used tons",
+      "body": "Use a lot of different apps for my diet. This was the only one that seemed to work. Take some minutes to get used to, but once you do, you never go back",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-18T00:48:09-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14927007228",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Good, Needs a Desktop App",
+      "body": "This is a fantastic way to get into tracking nutrients, calorie counting, etc. The AI and barcode scanner features are life changing. Still though, a Mac App or at the minimum a WebApp are heavily needed here. I’d love to be able to deep dive into the statistics on my Desktop and look further into things. Here’s to hoping reviews are actually read by the dev.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-17T21:03:41-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14925036549",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Great app",
+      "body": "Ive been using this app since it came out and it’s one the best meal trackers since I’ve started my lift journey seriously back in 2020. Fast, simple and reliable for tracking and app based coaching. If you’re feeling lost on where to start Macro Factor is a great place to start.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-17T09:08:13-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14919075739",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Best food tracking app, ever!",
+      "body": "This is the best food tracking app out there. Easy to use, and the coaching is spot on, so long as you actually weigh in and track your meals. Weather your trying to cut, bulk, or just maintain, it is customizable to your current stage.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-15T23:07:36-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14918983064",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Great App",
+      "body": "Super user friendly and so fun to do! I have looked forward to tracking my macros and weight. The app helps me figure out where I’m at for the day and show what I have done to get where I need to be. Look forward to the progress and the results from using this app!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-15T22:28:12-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14904493408",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Like no other",
+      "body": "Helps you actually achieve your goals. A smart scale makes the whole thing really magic and work well.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-12T09:28:44-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14888483033",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Lost a bunch of weight using MF",
+      "body": "It’s a great tool. I lost ~30 lbs in 6 months and just about made it to my goal weight with the help of the tracking/daily macronutrient recommendations. It’s easy to use. Just make sure you track accurately and consistently.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-08T11:44:55-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14886985600",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Wasn’t a great app",
+      "body": "I’ve never wrote a review on anything especially an app, but this app is just so confusing and didn’t do what I wanted it to, I’m 17 so I’m pretty tech savvy but I can not seem to figure out this app",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-08T04:14:24-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14881036394",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "AI Coaching Program is very bad",
+      "body": "I’ve been using this app for quite some time now. When I first started my goal was to lose five pounds and maintain that weight. Since then I’ve gone five pounds under my goal weight and yet for some reason every check-in with the AI coach drops my calorie threshold. I am already below the weight I wanted to maintain so it makes zero sense why my daily calorie intake is dropping every week I check in. Fix your coaching program or it is not worth it at all. I will not be renewing the subscription again.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-06T15:15:19-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14880708035",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Barcode scanning accuracy needs work",
+      "body": "I do really like this app. My biggest issue is the inaccuracy when it comes to scanning barcodes on items. Look I get if you’re using the AI feature solely, because mistakes are bound to be made with that feature. But scanning a barcode should hands down accurate information every time and unfortunately, I’ve found myself multiple times having to modify the product I just scanned because the information logged is completely different from what is on the product nutrition label. This defeats the whole purpose of using the app if this basic feature isn’t addressed",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-06T13:19:07-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14879342176",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Solid!",
+      "body": "I had been hesitant to using a tracker for my food, but after starting to focus on my weight with a GLP1, MacroFactor is working perfectly, it’s been really easy to use and has great set of analytics",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-06T06:38:44-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14871501195",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Broken app.",
+      "body": "When I open the app all I see is an infinite black screen.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-04T09:31:43-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14866822042",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Extraordinarily good",
+      "body": "I love this app. I’ve tried alternatives. This one is the best. Clean, fast, accurate, makes everything super easy. Worth the money by far.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-03T07:20:19-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14865993947",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Well executed app!",
+      "body": "Tracking my calories is the only thing that works for me when it comes to dropping a few stubborn pounds. MacroFactor makes it relatively easy and helps set goals depending on your individualized needs. The database is robust and seems to be accurate. I really like how easy it is to build a recipe or create favorites for commonly eaten foods.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-03T03:40:49-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14865789095",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "105lbs  down!",
+      "body": "Use it consistently and you will reach your goal. Fast easy great price!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-03T02:31:32-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14859979377",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "There are better, cheaper apps",
+      "body": "The app itself seems decently well made. However I’m eating much more than what the app is recommending each week and I’m seeing no change in weight over two months (I’m trying to gain weight). There is also a ton of food that isn’t in the database. There are cheaper apps out there that have a larger database and work the exact same way; save your money.",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-01T16:17:22-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14858406821",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "This app is very different",
+      "body": "I’ve used MF for two years. Before that, MFP for three years and then LoseIt for two years. I have a smart watch and I track all my workouts, with my daily expenditure calories vary quite a lot from day today but averaging consistently over a few weeks time. This app doesn’t even need me to input my expenditure. It simply wants to know my food and my weight and then it calculates my expenditure. A big adjustment for me and a huge breakthrough! After trying it out I have joined for a long-term annual membership. I recommend this app over all the others I’ve tried.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-01T07:49:07-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14854373633",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Great app for hitting your goals",
+      "body": "It takes a little while to get the app set up for you (recipes, calorie expenditure, etc.) but once it’s set up and if you truly follow your program it will work. I lost 15 pounds when I was on top of tracking everything, now I’m back at square one since I stopped being religious about it. Just give yourself a few months to get dialed in.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-30T08:58:36-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14854301414",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Absolutely amazing",
+      "body": "best app i’ve ever used for tracking macros. the ai is super accurate and i’ve made so much progress bulking and cutting with macrofactor",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-30T08:37:53-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14854139711",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "It’s decent",
+      "body": "I wanted to like this app but honestly it’s just okay. Im about 3 months in and it still doesn’t have my expenditure down. I have it set to gain 0.25 a week but I gained that in two months. And the ai food logging just sucks and is inaccurate so I don’t recommend that for regular logging. However it’s pretty easy to use and I think it’s getting closer to finally figuring out how much I should be eating so I still have hope.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-11-30T07:52:30-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14851143096",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "AI completely ignores what you said",
+      "body": "Overall, it seems like a good app to track calories. I like that it also has a function to track weight. My main problem with it is that every time I put a picture on AI and I specifically tell the calorie of a piece of bread, for example, it completely disregards what I said and comes up with its own values. It gets pretty annoying, especially because I’ve been making more recipes with whey protein and every time I try to put the grams of each ingredient by itself, it completely ignores me. The functionality to make new recipes also suck because it’s very time-consuming. Quite frankly, the UI of this app also bugs me. Sometimes I try to add food, or I wanna see my progress. and the chart can be very confusing, or the path to it is very unintuitive. I was considering scoring the app lower but it has some perks. First of all, it helps you keep track of your goals, and it does have some prebuilt ingredients. Again, to make recipes work is a nightmare, and the AI does not work properly. I confidently say this. because I have been calculating the calories on the side with the actual ingredients.",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-11-29T13:53:02-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14846499066",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Best app purchase in a decade",
+      "body": "I am generally skeptical of apps that promise life-changing results, but after losing 36 pounds in 8 months, I’m sold — I’m at my pre-COVID fighting weight! I’m now in the “maintenance mode” on the app. The app is pretty easy to use and eases people into counting calories. I started noticing results after a week, and it just got better. Easily the best money I’ve spent on an app. The one thing that needs improvement is the AI estimator: Sometimes it’s spot on, and sometimes you get the sense MF forgot to pay their Claude bill. But you can you’re things out when the AI is off through other means.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-28T11:40:44-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:MacroFactor:14841735544",
+      "source": "app_store",
+      "where": "MacroFactor",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "MacroFactor",
+      "title": "Good but scummy?",
+      "body": "I’m enjoying this and it’s helping me track my calories, but when I subscribed to the one year plan, I was told I got a free 7 days. But they charged me $12.99 anyways. Also the total cost for the year is $71.99 so I’m not really sure why they charged me $12.99. I’m hoping I get charged $59.00 once the 7 days is up. It never once told me it was gonna charge me so it’s pretty scummy. I’ll update after the first 7 days",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-27T09:34:15-07:00",
+      "url": "https://apps.apple.com/us/app/id1553503471"
+    },
+    {
+      "id": "appstore:Strong:14929335368",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "No Duo Support",
+      "body": "Unacceptable that an app I’m paying $5/month for still is not updated for the Duo. I’ve cancelled my subscription.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-18T10:22:57-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14925950448",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "No Duo Support",
+      "body": "The only thing this is missing is support for the new iPhones. Everything else has been great",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-17T14:12:38-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14899499952",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Great tracking app",
+      "body": "This app is simple to use and wonderful for tracking weights. I’ve been using it for over a year and recommend it to all my friends.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-11T05:30:01-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14893309952",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Automatic timing stopped working",
+      "body": "After the latest update, you can no longer stop the timer that indicates how long your workout is. If you don’t click finish at the end of the workout, it keeps running until you manually finish it. Before you could disable the timer. Please fix this feature",
+      "score": 2,
+      "num_comments": null,
+      "created_utc": "2026-12-09T15:55:42-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14891937333",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Login",
+      "body": "Tried numerous times to reset my password, but it never worked. I'll be deleting the app.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-09T08:25:49-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14888336805",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Notes for Workouts, not just exercises",
+      "body": "I’m a longtime user, I’ve been using this App since you initially released it\nCan you please add notes for workouts in addition to exercise Notes? \nI want to track notes for various HIIT routines, AMRAPs, times etc \n\nSeems like an easy add\n\n-Alex",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-08T10:56:49-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14887429310",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Fantastic",
+      "body": "I am proud to say that I am an early adopter of Strong App, as I bought in during their Beta and haven’t looked back (thank you again for the team for your continued support to those of us who got you started!) I reviewed Strong the first time years ago when I was just getting started lifting. Through ups and downs in my training and now in the era of AI, I still have yet to find a better app to use during lifts. It’s intuitive, fluid, and functional. I even took a little break from Strong to try an app that I really wanted to work (made by a friend), but a vibe-coded app even with a great team still can’t meet the capabilities of Strong. If you really want the best, this is it.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-08T06:26:46-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14881180002",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Intuitive workout tracking & progress",
+      "body": "I've been happily using Strong for over a year, and it's become an essential part of my gym routine. It makes it easy to organize workouts, track performance, benchmark results and see improvement over time.\n\nI also appreciate the exercise library and the suggestions for similar exercises, which add variety to my training.\n\nThe app is intuitive and keeps me consistent and accountable. If you're serious about fitness and believe in measuring progress rather than guessing, I highly recommend Strong to all gym-junkies out there.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-06T16:08:16-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14870457928",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "New version bug",
+      "body": "I can’t get the rest timer to close even after completing and closing my workout. I have to restart the phone. Other than that it’s still a great app. Please fix.  Started after new version update",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-04T04:43:03-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14862952711",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Good app but no integration to AI",
+      "body": "Like this app but I have to take screenshots of my workouts to import into ChatGPT. Needs an api or ChatGPT interface and it would be the perfect app!",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-02T09:35:20-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14862776623",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Great app",
+      "body": "I’m very happy with this app.  It works well and is very easy to customize.   I really would like the app to have a pause function. There are times when I have to take a break from my workout but I can’t pause it so my records about how long I’ve needed to complete the days workout is wrong.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-12-02T08:44:22-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14859475349",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "best no bs app",
+      "body": "I literally love this app there are no ads and even though there is premium version there’s no need to have it and they don’t constantly push it on you. The app is extremely easy to use (along with the Apple Watch app as well). \n\nThis app is perfect for people who don’t need a million features that are constantly being pushed on you. I just want a place to log my workouts and this is exactly what this app is. \n\nI love it so much in the year of 2026 where things are constantly pushed down my throat it’s nice to have an app that doesn’t try to push extra features that are of no use to me. I love this app and recommend to friends & family. I hope whoever created this app is having a great day. I hope when they lie their head down and night they can rest easy knowing they’ve created something that truly benefits people without trying to extract every last dollar out of them. Thank you I love you *kiss*",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-01T13:17:51-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14858422754",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Excellent app",
+      "body": "Great app for lifting. The UX, especially on the Apple Watch, is better than Hevy. Leaving that platform for this one. I don’t need my workout log to become Instagram; I need a clean and easy log. One huge plus is that I can actually see the whole workout on my watch. On Hevy, I can only see the individual set I’m working on.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-12-01T07:53:34-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14858057346",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "2+ months and no Duo view",
+      "body": "2+ months and I’m stuck looking at a blown up screen on my Duo bc you guys can’t be bothered to do something I could vibe code in a few hours. Come on!",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-12-01T06:13:45-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14855322758",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Broken text edit",
+      "body": "tapping text in a note causes screen to jump down so far that text flows off the screen, text can't be selected for a copy, link, delete operation. This is on iPad 6 using current iPadOS version 27.2 and latest Strong",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-30T13:57:37-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14849687261",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Favorite gym app with a caveat",
+      "body": "I love this app. Keeps me in check, progress overload, notes, large workout variety, custom workouts, and a ton of features that I haven’t even unlocked yet. My one gripe, no unilateral tracking. Reps are only for both arms/legs. A unilateral rep tracking system would be a dream come true. That would make this app essentially perfect for me",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-11-29T06:43:05-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14843611486",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Only thing missing…",
+      "body": "…is a way to schedule workouts. It would be great to set targets for the next workout at the end of the one you’re in - while your memory is still fresh.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-11-27T19:47:40-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14842769471",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Simple but Apple Watch sync needs work",
+      "body": "I love this app cause it’s super simple and easy to use. My one suggestion would be to have the sync start so I can start a workout on the app and it auto syncs to my watch. The way it is now is I HAVE to start a workout from my watch in order for it to sync and if I track reps or anything from my phone and look back at my watch it glitches for a second and syncs in about 3 seconds. So not ideal. And if I start a workout on my phone it’ll ask to just use iPhone only. \n\nOther then that this is still a 5 star app.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-27T14:56:26-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14829995144",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Needs updating",
+      "body": "Devs need to update the app for the iPad and Duo",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-11-24T12:23:04-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14825166886",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Just Completed my 400th Workout",
+      "body": "I’ve been using this app for the last year or two and it has been the best app for an intermediate workout dude like me. I pay for it, because I love supporting companies like these that make things simple. Every other app is too complicated and actually kept me from going to work out. This app… the creators know what they’re doing.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-23T08:34:39-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14810875047",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "no watch os 27 support",
+      "body": "the whole point of the app now doesn't work",
+      "score": 3,
+      "num_comments": null,
+      "created_utc": "2026-11-19T18:17:48-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14805959151",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "NEW UPDATE BROKE NOTES",
+      "body": "LATEST UPDATE FROZE MY WORKOUT NOTES THEY WILL NOT UPDATE",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-18T11:28:49-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14803708230",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Bait and switch",
+      "body": "With updates, features started going away. For example, you can’t see your recent exercise history on the watch anymore. Times have changed, if you don’t like the app, you can make your own. And that’s what I intend to do. The developer of this app needs to wisen up and treat people fairly again.",
+      "score": 1,
+      "num_comments": null,
+      "created_utc": "2026-11-17T22:12:35-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14802568930",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "My personal gym tracker",
+      "body": "I tried a few other apps. This on is free and easy to set up my workouts. It tracks my progress and as I add more I thanks me and keeps me on track. Try is and see if it fits you.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-17T14:21:42-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14800224010",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "New watch app is great!",
+      "body": "I’ve been using this app for close to 10 years. Best app for weight lifting. Has every feature I could ever want.",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-16T20:43:39-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14795859833",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Just what I need",
+      "body": "Have been using it for 2 years with some breaks. Great app\nJust what a lifter needs. You can also export you entire workout data! What an app!",
+      "score": 5,
+      "num_comments": null,
+      "created_utc": "2026-11-15T17:25:56-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14792430248",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "Great app, doesn’t connect to strava",
+      "body": "Long time user of strong. Love the app and it works great on Apple Watch. Just wish you could upload workouts to strava",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-11-14T22:03:57-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "appstore:Strong:14773678787",
+      "source": "app_store",
+      "where": "Strong",
+      "via": "rss",
+      "tracks": [
+        "apps_and_pricing"
+      ],
+      "matched": "Strong",
+      "title": "So far so good",
+      "body": "Apple Watch app is great, but BOY… is that “update template” button close to the finish workout button and there’s no going back. It’s a pretty destructive action that can be frustrating when tapped. Lease fix that…\n\npinned comments are pinned to the exercise, not the workout… ame with set/rep info. Which can be annoying. \n\n—————\n\nBasics are down... the kicker is how easy it is to track RPE. \n\nI’d love to see an easy way to run a timer in app for rest and for timed sets (and RPE for those too). \n\nAlso, minor annoyance... but I can’t re-order my workout folders. \n\nWould be nice to be able to add an entire program (including the date order) to a folder too.\n\nEdit: this app has been great so far... there are quite a few quirks to creating new exercises but there’s a pretty basic feature missing... the capability to group exercises into super sets.",
+      "score": 4,
+      "num_comments": null,
+      "created_utc": "2026-11-10T06:29:00-07:00",
+      "url": "https://apps.apple.com/us/app/id464254577"
+    },
+    {
+      "id": "news:a3190e2c1f57",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "fitness",
+      "title": "How Boostcamp Turned Reddit Fitness Communities Into a Million-User Startup - Fortune",
+      "body": "How Boostcamp Turned Reddit Fitness Communities Into a Million-User Startup Fortune",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-21T17:15:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA4WTdPdzJVUmVlcWdEck11SXdqWHhJeEZoNFdtUHNhbGRYTHM4dG1NdnI4SldJdnhHRlM1MzBUQTNQR1RYSUJwc0ZTMi16Zkw2SkdtMUJ3enpYMU1RZlpHZ3czSHJadHVpb2lkVGNPZEMyQQ?oc=5"
+    },
+    {
+      "id": "news:50749e9f43b5",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "nutrition",
+      "title": "Yazio Nutrition App Grapples With Breach Fallout - BankInfoSecurity",
+      "body": "Yazio Nutrition App Grapples With Breach Fallout BankInfoSecurity",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-22T17:58:14+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRmE0bldtZkpwamNwUEFMOFBMNXhhQURBYU9VMXhwLXJ4MW00blpPZkVXamdnZHBXTXdzUnFKamI3ZUl3cXZXdFdDOUdTZVE1cUt1QWR6eHZ5NV9VMHMzdzc4Zl9qRGJ2Ti1KVDhmTmVRRWM5eHhIQjNlVzVXT05FcmFDYW05azBSX2k4eg?oc=5"
+    },
+    {
+      "id": "news:b774d9fa36b0",
+      "source": "news",
+      "where": "Google News 健身App",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "calorie",
+      "title": "News - Yazio data breach affects 26.5 million users of calorie-tracking app - teiss",
+      "body": "News - Yazio data breach affects 26.5 million users of calorie-tracking app teiss",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-22T10:42:22+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMU0xOXdzMkxKYTRmUXpJZGhuTWhTeWJEUTZIOGFDbHhHUTZUSGZxU3JzSm9mQ1BfSFJ5MVpNVHNxSTBiNVN6Ymd0UUZoekI5Qm5PWEhQMWgwQnQzVDBveXZxTndaQWJoaUMtVDQtb05rSTl1VnBYOUszZGo5WkU3ZkpfQWVXb1dSMWZiX0ZxblhTY2tYQVpGUG91V0p4Vm1HckpNZg?oc=5"
+    },
+    {
+      "id": "news:698f8f0e852a",
+      "source": "news",
+      "where": "Google News 健身App 中文",
+      "via": "rss",
+      "tracks": [
+        "industry_news"
+      ],
+      "matched": "卡路里",
+      "title": "宜春市“农行杯”“燃烧卡路里・骑聚明月山”自行车个人公路赛圆满完赛 - 凤凰网",
+      "body": "宜春市“农行杯”“燃烧卡路里・骑聚明月山”自行车个人公路赛圆满完赛 凤凰网",
+      "score": null,
+      "num_comments": null,
+      "created_utc": "2026-12-22T03:34:56+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9GbmRnZXJkTXVCZU9KZzlGY2x3Vk5XNDEydUQwRjhCWjBPRmpzanJsNC12cGNFRzJzLWVOYXVXeGl0WURvQ3I1TWM2VFc?oc=5"
+    }
+  ]
+}
