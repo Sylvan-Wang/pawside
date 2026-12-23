@@ -21,7 +21,7 @@ describe('新手第一周回访提示', () => {
   it('只在注册后第 2–7 天出现', () => {
     expect(firstWeekNudge({ ...base, todayKey: '2026-12-14' })).toBeNull() // 第 1 天
     expect(firstWeekNudge({ ...base, todayKey: '2026-12-15' })).toEqual({ remaining: 2 }) // 第 2 天
-    expect(firstWeekNudge({ ...base, todayKey: '2026-12-20' })).toEqual({ remaining: 2 }) // 第 7 天
+    expect(firstWeekNudge({ ...base, todayKey: '2026-12-20', weeklyDone: 2 })).toEqual({ remaining: 1 }) // 第 7 天（周日，只剩 1 天，差 1 次才提）
     expect(firstWeekNudge({ ...base, todayKey: '2026-12-21' })).toBeNull() // 第 8 天
     expect(firstWeekNudge({ ...base, signupDateKey: '2026-12-29', todayKey: '2027-01-02' })).toEqual({ remaining: 2 }) // 跨年
   })
