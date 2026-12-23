@@ -127,6 +127,12 @@ export const en: Messages = {
     repsTbd: 'Reps TBD',
     repsRange: '{min}–{max} reps',
     reps: '{n} reps',
+    awayButton: 'Not at the gym today',
+    awayButtonHint: 'Log a free workout instead. This training day stays put for your next gym visit.',
+    awayTitle: 'Logging at home today',
+    awayBody: "This training day isn't skipped or missed. You'll pick it up next time.",
+    awayLogNow: 'Log a free workout',
+    awayShowPlan: 'I made it to the gym after all',
   },
   // app/training/sessions/[sessionId]/page.tsx (set-by-set logging)
   session: {
@@ -865,6 +871,7 @@ export const en: Messages = {
   },
   workoutLog: {
     titleNew: 'Log a free workout',
+    awayNote: "Logging at home today: record whatever you did. Your plan's training day is unchanged.",
     titleEdit: 'Edit workout',
     date: 'Date',
     type: 'Workout type',
