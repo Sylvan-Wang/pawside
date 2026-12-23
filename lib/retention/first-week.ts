@@ -20,6 +20,12 @@ function daysBetween(fromKey: string, toKey: string): number {
   return Math.round((to - from) / 86_400_000)
 }
 
+/** 本周还剩几天（含今天）：周一 7，周日 1。 */
+export function daysLeftInWeek(dateKey: string): number {
+  const weekday = new Date(Date.UTC(Number(dateKey.slice(0, 4)), Number(dateKey.slice(5, 7)) - 1, Number(dateKey.slice(8, 10)))).getUTCDay()
+  return weekday === 0 ? 1 : 8 - weekday
+}
+
 export interface FirstWeekNudgeInput {
   /** 注册日（用户本地日期，YYYY-MM-DD）。 */
   signupDateKey: string | null
@@ -42,6 +48,9 @@ export function firstWeekNudge(input: FirstWeekNudgeInput): { remaining: number 
   if (weeklyTarget == null || weeklyTarget <= 0) return null
   const remaining = weeklyTarget - weeklyDone
   if (remaining <= 0) return null
+  // 本周剩下的天数（含今天，周一开头，和首页「本周训练」同一口径）不够练完就不提：
+  // 周日说「这周再练 5 次」只会让人觉得已经失败了。（开关前检查发现，见 tests/retention/pre-launch.test.ts）
+  if (remaining > daysLeftInWeek(todayKey)) return null
   if (lastShownDateKey === todayKey) return null
   return { remaining }
 }
