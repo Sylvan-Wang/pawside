@@ -40,6 +40,8 @@ export default function WorkoutPage() {
     if (!isAwayFromGymEnabled()) return
     const params = new URLSearchParams(window.location.search)
     if (params.get('from') !== 'away') return
+    // URL 参数在水合之后读一次（不用 useSearchParams，免得整页要包 Suspense）。
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFromAway(true)
     const preset = freeTypeValueFromParam(params.get('type'))
     if (preset) setType(current => current || preset)

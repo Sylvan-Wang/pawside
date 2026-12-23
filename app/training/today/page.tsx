@@ -150,6 +150,8 @@ export default function TodayTrainingPage() {
 
   useEffect(() => {
     if (!awayEnabled) return
+    // localStorage 只在浏览器里有，水合之后读一次。
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAway(isAwayOn(window.localStorage, localDateString()))
   }, [awayEnabled])
 
