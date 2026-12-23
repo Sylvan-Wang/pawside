@@ -19,6 +19,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '@/lib/i18n/use-locale'
 import { translate, type Locale, type MessageKey } from '@/lib/i18n'
 import { exerciseDisplayName } from '@/lib/i18n/exercise-names'
+import {
+  awayWorkoutHref,
+  clearAway,
+  isAwayFromGymEnabled,
+  isAwayOn,
+  markAway,
+} from '@/lib/workout/away-from-gym'
 
 interface SetPrescription {
   id: string
@@ -137,6 +144,25 @@ export default function TodayTrainingPage() {
   // recommended Program Day".
   const [selectedSplit, setSelectedSplit] = useState<string | null>(null)
   const startRequestId = useRef<string | null>(null)
+  // 「今天不在健身房」：开关关着永远 false，页面和原来一模一样。
+  const awayEnabled = isAwayFromGymEnabled()
+  const [away, setAway] = useState(false)
+
+  useEffect(() => {
+    if (!awayEnabled) return
+    setAway(isAwayOn(window.localStorage, localDateString()))
+  }, [awayEnabled])
+
+  function goAway() {
+    markAway(window.localStorage, localDateString())
+    setAway(true)
+    router.push(awayWorkoutHref(programDay?.split_key ?? training?.split_key))
+  }
+
+  function backToGym() {
+    clearAway(window.localStorage)
+    setAway(false)
+  }
 
   useEffect(() => {
     let active = true
@@ -313,7 +339,28 @@ export default function TodayTrainingPage() {
           </section>
         )}
 
-        {training && (
+        {training && awayEnabled && away && !recovery && !workoutActual && (
+          <section className="rounded-2xl bg-white p-5">
+            <h2 className="text-base font-semibold text-gray-900">{t('today.awayTitle')}</h2>
+            <p className="mt-2 text-sm leading-6 text-gray-500">{t('today.awayBody')}</p>
+            <button
+              type="button"
+              onClick={() => router.push(awayWorkoutHref(programDay?.split_key ?? training.split_key))}
+              className="mt-4 w-full rounded-xl bg-black py-3 text-sm font-semibold text-white"
+            >
+              {t('today.awayLogNow')}
+            </button>
+            <button
+              type="button"
+              onClick={backToGym}
+              className="mt-2 w-full rounded-xl py-2.5 text-sm text-gray-500"
+            >
+              {t('today.awayShowPlan')}
+            </button>
+          </section>
+        )}
+
+        {training && !(awayEnabled && away && !recovery && !workoutActual) && (
           <>
             {recovery && !workoutActual && (
               <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -365,6 +412,18 @@ export default function TodayTrainingPage() {
                     ? t('today.continueSplit', { split: splitLabel(recovery.split_key, null, locale) })
                     : t('today.start')}
               </button>
+              {awayEnabled && !recovery && !workoutActual && (
+                <div className="mt-3">
+                  <button
+                    type="button"
+                    onClick={goAway}
+                    className="w-full rounded-xl border border-white/30 py-2.5 text-sm text-white"
+                  >
+                    {t('today.awayButton')}
+                  </button>
+                  <p className="mt-2 text-xs text-white/50">{t('today.awayButtonHint')}</p>
+                </div>
+              )}
             </header>
 
             {training.exercises.map((item) => {

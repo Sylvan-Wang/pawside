@@ -133,6 +133,13 @@ export const zh = {
     repsTbd: '次数待定',
     repsRange: '{min}–{max} 次',
     reps: '{n} 次',
+    // 「今天不在健身房」，开关 NEXT_PUBLIC_AWAY_FROM_GYM 后
+    awayButton: '今天不在健身房',
+    awayButtonHint: '改记一次自由训练，这个训练日留着，下次去健身房接着练。',
+    awayTitle: '今天按在家记录',
+    awayBody: '这个训练日没有跳过，也不算缺勤，下次照常从这里开始。',
+    awayLogNow: '去记自由训练',
+    awayShowPlan: '还是去健身房了',
   },
   // app/home/page.tsx
   // app/training/sessions/[sessionId]/page.tsx（逐组记录）
@@ -876,6 +883,7 @@ export const zh = {
   },
   workoutLog: {
     titleNew: '记录自由训练',
+    awayNote: '今天按在家记录：练了什么就记什么，训练计划里的训练日不受影响。',
     titleEdit: '编辑训练',
     date: '日期',
     type: '训练类型',

@@ -69,6 +69,14 @@ export const SITE_FEATURES: SiteFeature[] = [
     heldBackBecause: '入口在设置页「我的路」，挂在开关 NEXT_PUBLIC_ROAD_MILESTONES 后（默认关）；内测确认画面和里程碑口径、打开开关后改成 beta，全员上线后再考虑对外',
   },
   {
+    id: 'away-from-gym',
+    name: '今天不在健身房',
+    summary: '今日训练页一键改记一次自由训练，预选当天部位；这个训练日不跳过、不算缺勤，下次照常从这里开始。',
+    status: 'planned',
+    public: false,
+    heldBackBecause: '挂在开关 NEXT_PUBLIC_AWAY_FROM_GYM 后（默认关）；只记在本机当天、不写库、不给在家动作建议。打开开关、内测看过有人用后改成 beta，再考虑对外',
+  },
+  {
     id: 'data-control',
     name: '导出全部数据、删除账号',
     summary: '在设置里导出自己的全部数据，或者删除账号。',

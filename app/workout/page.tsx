@@ -9,6 +9,7 @@ import CardioEntries from '@/components/CardioEntries'
 import { draftsToStored, emptyCardioDraft, type CardioDraft } from '@/lib/cardio'
 import { FREE_WORKOUT_TYPES, CARDIO_TYPE_VALUE } from '@/lib/workout/free-workout-types'
 import { useT } from '@/lib/i18n/use-locale'
+import { freeTypeValueFromParam, isAwayFromGymEnabled } from '@/lib/workout/away-from-gym'
 
 interface Exercise {
   name: string
@@ -32,6 +33,17 @@ export default function WorkoutPage() {
   const [weightUnit, setWeightUnit] = useState<'kg' | 'lb'>('kg')
   const [cardio, setCardio] = useState<CardioDraft[]>([emptyCardioDraft()])
   const isCardio = type === CARDIO_TYPE_VALUE
+  // 从「今天不在健身房」过来：预选当天部位。开关关着不读参数，页面和原来一样。
+  const [fromAway, setFromAway] = useState(false)
+
+  useEffect(() => {
+    if (!isAwayFromGymEnabled()) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('from') !== 'away') return
+    setFromAway(true)
+    const preset = freeTypeValueFromParam(params.get('type'))
+    if (preset) setType(current => current || preset)
+  }, [])
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -96,6 +108,10 @@ export default function WorkoutPage() {
       <PageHeader title={t('workoutLog.titleNew')} back />
 
       <div className="px-4 py-4 space-y-4">
+        {fromAway && (
+          <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{t('workoutLog.awayNote')}</p>
+        )}
+
         {/* Date */}
         <div className="bg-white rounded-2xl p-4">
           <label className="block text-sm text-gray-600 mb-1">{t('workoutLog.date')}</label>
