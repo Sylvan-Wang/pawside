@@ -43,6 +43,7 @@ export type OpenAIResult<T> =
       /**
        * Short machine-readable cause, safe to store in ai_generations.fail_detail
        * (never contains model output or user content), e.g. `http_500`,
+       * `http_429:insufficient_quota`,
        * `incomplete:max_output_tokens`, `no_output_text`, `bad_json`, `failed_validation`.
        */
       detail?: string
@@ -203,6 +204,21 @@ export function incompleteReason(payload: unknown): string | null {
   return typeof reason === 'string' && /^[a-z_]{1,40}$/.test(reason) ? reason : 'unknown'
 }
 
+/**
+ * The `error.code` (or `error.type`) of an OpenAI error body, e.g. `insufficient_quota`
+ * vs `rate_limit_exceeded` on a 429: the first needs billing, the second just waiting.
+ * Only a short snake_case token is passed through, never the error message.
+ */
+export function openAIErrorCode(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null
+  const error = (payload as { error?: unknown }).error
+  if (!error || typeof error !== 'object') return null
+  const { code, type } = error as { code?: unknown; type?: unknown }
+  const raw = typeof code === 'string' && code ? code : typeof type === 'string' && type ? type : null
+  if (raw === null) return null
+  return /^[a-z_]{1,40}$/.test(raw) ? raw : 'unknown'
+}
+
 export async function callStructuredOutput<T>(
   instructions: string,
   input: string,
@@ -254,8 +270,9 @@ export async function callStructuredOutput<T>(
 
     if (!response.ok) {
       const requestId = response.headers.get('x-request-id') || 'unavailable'
+      const errorCode = openAIErrorCode(await response.json().catch(() => null))
       console.error(
-        `[ai-client] OpenAI request failed status=${response.status} request_id=${requestId}`,
+        `[ai-client] OpenAI request failed status=${response.status} code=${errorCode ?? 'none'} request_id=${requestId}`,
       )
       return {
         ok: false,
@@ -263,7 +280,7 @@ export async function callStructuredOutput<T>(
         provider: 'openai',
         model,
         httpStatus: response.status,
-        detail: `http_${response.status}`,
+        detail: errorCode ? `http_${response.status}:${errorCode}` : `http_${response.status}`,
       }
     }
 

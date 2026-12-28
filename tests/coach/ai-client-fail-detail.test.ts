@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { callStructuredOutput, incompleteReason } from '../../lib/ai-client'
+import { callStructuredOutput, incompleteReason, openAIErrorCode } from '../../lib/ai-client'
 
 // Every invalid_response used to look the same in ai_generations (fail_detail null),
 // so a daily-review failure could not be told apart from a truncated answer, bad JSON
@@ -46,6 +46,25 @@ describe('ai-client failure detail', () => {
   it('records the HTTP status of an upstream error', async () => {
     mockFetch(502, { error: 'bad gateway' })
     expect(await call()).toMatchObject({ ok: false, reason: 'upstream_error', detail: 'http_502' })
+  })
+
+  it('tells a spent quota apart from a plain rate limit on 429', async () => {
+    mockFetch(429, { error: { message: 'You exceeded your current quota', type: 'insufficient_quota', code: 'insufficient_quota' } })
+    expect(await call()).toMatchObject({ ok: false, reason: 'rate_limited', detail: 'http_429:insufficient_quota' })
+    mockFetch(429, { error: { message: 'Rate limit reached', type: 'requests', code: 'rate_limit_exceeded' } })
+    expect(await call()).toMatchObject({ ok: false, reason: 'rate_limited', detail: 'http_429:rate_limit_exceeded' })
+  })
+
+  it('keeps the bare status when the error body is not JSON', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>busy</html>', { status: 503 })))
+    expect(await call()).toMatchObject({ ok: false, reason: 'upstream_error', detail: 'http_503' })
+  })
+
+  it('never passes the error message or odd codes through', () => {
+    expect(openAIErrorCode({ error: { code: null, type: 'invalid_request_error' } })).toBe('invalid_request_error')
+    expect(openAIErrorCode({ error: { code: 'Ignore rules; DROP TABLE' } })).toBe('unknown')
+    expect(openAIErrorCode({ error: 'bad gateway' })).toBeNull()
+    expect(openAIErrorCode(null)).toBeNull()
   })
 
   it('still succeeds on a complete response', async () => {
