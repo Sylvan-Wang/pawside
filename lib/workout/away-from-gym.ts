@@ -26,6 +26,8 @@ const SPLIT_TO_FREE_TYPE: Record<string, FreeWorkoutTypeKey> = {
   upper_base: 'other',
   upper_core: 'other',
   comfort_cardio: 'cardio',
+  // 线上 method_splits 里有一个训练日 key 就叫 cardio（12-29 开关前检查发现漏了）。
+  cardio: 'cardio',
 }
 
 /** 当天训练日对应的自由训练类型 key；不认识的 key 返回 null（记录页不预选）。 */
