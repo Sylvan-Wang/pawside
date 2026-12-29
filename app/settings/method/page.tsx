@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader'
 import { useToast } from '@/components/Toast'
 import { clearTrainingNavigationCache } from '@/lib/training-navigation-cache'
 import { useLocale, useT } from '@/lib/i18n/use-locale'
+import { localeHeaders } from '@/lib/api/request-locale'
 import { methodDayName, methodEquipmentLabelEn, methodLibraryDescription, methodLibraryName } from '@/lib/i18n/method-library'
 
 interface MethodDay {
@@ -82,7 +83,7 @@ export default function MethodSettingsPage() {
     try {
       const response = await fetch('/api/method/switch', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...localeHeaders(locale) },
         body: JSON.stringify({ method_release_id: pending.release_id, start_split_key: startDay }),
       })
       const payload = await response.json()
