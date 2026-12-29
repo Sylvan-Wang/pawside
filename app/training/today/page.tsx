@@ -171,7 +171,7 @@ export default function TodayTrainingPage() {
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
         const query = new URLSearchParams({ time_zone: timeZone })
         if (selectedSplit) query.set('split', selectedSplit)
-        const response = await fetch(`/api/training/today?${query}`, { cache: 'no-store' })
+        const response = await fetch(`/api/training/today?${query}`, { cache: 'no-store', headers: localeHeaders(locale) })
         const payload = await response.json()
         if (!response.ok) throw new Error(payload?.error?.message || translate(locale, 'today.loadFailed'))
         if (active) {

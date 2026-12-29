@@ -1,4 +1,6 @@
 import { apiError } from '@/lib/api/response'
+import { requestLocale } from '@/lib/api/request-locale'
+import { translate, type MessageKey } from '@/lib/i18n'
 import { buildWorkoutGuideMedia, type ExerciseMediaMapping } from '@/lib/exercise-media'
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
@@ -93,22 +95,24 @@ function dateInTimeZone(timeZone: string) {
  * - Viewing never starts or completes anything.
  */
 export async function GET(request: Request) {
+  const locale = requestLocale(request)
+  const t = (key: MessageKey) => translate(locale, key)
   const supabase = await createClient()
   const { data: { user }, error: authError } = await supabase.auth.getUser()
-  if (authError || !user) return apiError('UNAUTHORIZED', '请先登录', 401)
+  if (authError || !user) return apiError('UNAUTHORIZED', t('apiErrors.unauthorized'), 401)
 
   const url = new URL(request.url)
   const requestedTimeZone = url.searchParams.get('time_zone') || 'UTC'
-  if (!isTimeZone(requestedTimeZone)) return apiError('VALIDATION_ERROR', '用户时区无效', 400)
+  if (!isTimeZone(requestedTimeZone)) return apiError('VALIDATION_ERROR', t('apiErrors.today.invalidTimeZone'), 400)
   const currentLogDate = dateInTimeZone(requestedTimeZone)
 
   const requestedSplitParam = url.searchParams.get('split')
   if (requestedSplitParam != null && !SPLIT_KEY_PATTERN.test(requestedSplitParam)) {
-    return apiError('VALIDATION_ERROR', '训练日无效', 400)
+    return apiError('VALIDATION_ERROR', t('apiErrors.today.invalidSplit'), 400)
   }
 
   const requestedDate = url.searchParams.get('date') || currentLogDate
-  if (!DATE_PATTERN.test(requestedDate)) return apiError('VALIDATION_ERROR', '训练日期无效', 400)
+  if (!DATE_PATTERN.test(requestedDate)) return apiError('VALIDATION_ERROR', t('apiErrors.today.invalidDate'), 400)
 
   const { data: enrollment, error: enrollmentError } = await supabase
     .from('method_enrollments')
@@ -118,7 +122,7 @@ export async function GET(request: Request) {
     .order('started_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  if (enrollmentError) return apiError('DATABASE_ERROR', '暂时无法读取训练进度', 500)
+  if (enrollmentError) return apiError('DATABASE_ERROR', t('apiErrors.today.loadProgressFailed'), 500)
 
   // Program Day identity for a started session comes from the session itself.
   const { data: activeSession, error: activeSessionError } = await supabase
@@ -129,14 +133,14 @@ export async function GET(request: Request) {
     .order('started_at', { ascending: false })
     .limit(1)
     .maybeSingle()
-  if (activeSessionError) return apiError('DATABASE_ERROR', '暂时无法恢复当前训练', 500)
+  if (activeSessionError) return apiError('DATABASE_ERROR', t('apiErrors.today.resumeFailed'), 500)
 
   if (!enrollment) {
     return NextResponse.json({
       data: null,
       state: {
         kind: 'not_enrolled',
-        message: '尚未启用训练方法',
+        message: t('apiErrors.today.notEnrolled'),
       },
     })
   }
@@ -149,22 +153,22 @@ export async function GET(request: Request) {
     .order('cycle_number', { ascending: false })
     .limit(1)
     .maybeSingle()
-  if (cycleError) return apiError('DATABASE_ERROR', '暂时无法读取当前训练周期', 500)
-  if (!cycle) return apiError('NOT_FOUND', '当前没有进行中的训练周期', 404)
+  if (cycleError) return apiError('DATABASE_ERROR', t('apiErrors.today.loadCycleFailed'), 500)
+  if (!cycle) return apiError('NOT_FOUND', t('apiErrors.today.noActiveCycle'), 404)
 
   const { data: splitRows, error: splitsError } = await supabase
     .from('method_splits')
     .select('key,name_zh,order_index,is_required,day_type')
     .eq('method_release_id', enrollment.method_release_id)
     .order('order_index', { ascending: true })
-  if (splitsError) return apiError('DATABASE_ERROR', '暂时无法读取训练方法', 500)
+  if (splitsError) return apiError('DATABASE_ERROR', t('apiErrors.today.loadMethodFailed'), 500)
   const releaseSplits = (splitRows ?? []) as ReleaseSplit[]
-  if (releaseSplits.length === 0) return apiError('NOT_FOUND', '当前训练方法没有训练日', 404)
+  if (releaseSplits.length === 0) return apiError('NOT_FOUND', t('apiErrors.today.methodHasNoDays'), 404)
   const splitKeys = releaseSplits.map((split) => split.key)
   const isProgramDaySplit = (value: string | null): value is string =>
     value != null && splitKeys.includes(value)
   if (requestedSplitParam != null && !isProgramDaySplit(requestedSplitParam)) {
-    return apiError('VALIDATION_ERROR', '训练日无效', 400)
+    return apiError('VALIDATION_ERROR', t('apiErrors.today.invalidSplit'), 400)
   }
   const requestedSplit = requestedSplitParam
 
@@ -182,7 +186,7 @@ export async function GET(request: Request) {
     .eq('user_id', user.id)
     .neq('status', 'cancelled')
     .order('generated_at', { ascending: true })
-  if (prescriptionsError) return apiError('DATABASE_ERROR', '暂时无法读取训练日', 500)
+  if (prescriptionsError) return apiError('DATABASE_ERROR', t('apiErrors.today.loadDayFailed'), 500)
 
   // Never assume one session per prescription: the released uniqueness invariant
   // is dropped in supabase/cutover/, and Program Days can be re-executed.
@@ -220,7 +224,7 @@ export async function GET(request: Request) {
         p_cycle_id: cycle.id,
         p_split_key: split,
       })
-      if (createError) return apiError('DATABASE_ERROR', '暂时无法准备该训练日', 500)
+      if (createError) return apiError('DATABASE_ERROR', t('apiErrors.today.prepareDayFailed'), 500)
       if (createdId) {
         bySplit.set(split, {
           id: createdId as string,
@@ -234,7 +238,7 @@ export async function GET(request: Request) {
   }
 
   const targetPrescription = bySplit.get(targetSplit)
-  if (!targetPrescription) return apiError('NOT_FOUND', '该训练日还没有可执行的处方', 404)
+  if (!targetPrescription) return apiError('NOT_FOUND', t('apiErrors.today.noPrescription'), 404)
 
   const { data: prescription, error } = await supabase
     .from('session_prescriptions')
@@ -242,8 +246,8 @@ export async function GET(request: Request) {
     .eq('user_id', user.id)
     .eq('id', targetPrescription.id)
     .maybeSingle()
-  if (error) return apiError('DATABASE_ERROR', '暂时无法读取训练要求', 500)
-  if (!prescription) return apiError('NOT_FOUND', '该训练日还没有可执行的处方', 404)
+  if (error) return apiError('DATABASE_ERROR', t('apiErrors.today.loadPrescriptionFailed'), 500)
+  if (!prescription) return apiError('NOT_FOUND', t('apiErrors.today.noPrescription'), 404)
 
   const rawExercises = (prescription.exercises ?? []) as unknown as RawExercisePrescription[]
   const exercises = rawExercises.map((item) => {
