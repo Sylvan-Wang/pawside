@@ -6,6 +6,7 @@ import { CASES_RECIPES } from './fixtures-recipes'
 import { CASES_PERSONAL } from './fixtures-personal'
 import { CASES_COMPOSITE } from './fixtures-composite'
 import { CASES_USER_NUMBERS } from './fixtures-user-numbers'
+import { CASES_MID_WORKOUT } from './fixtures-mid-workout'
 import type { UserContext } from '../../lib/coach-chat/user-context'
 
 /**
@@ -529,4 +530,5 @@ export const CASES: EvalCase[] = [
   ...CASES_PERSONAL,
   ...CASES_COMPOSITE,
   ...CASES_USER_NUMBERS,
+  ...CASES_MID_WORKOUT,
 ]
