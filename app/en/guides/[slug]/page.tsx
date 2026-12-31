@@ -78,9 +78,19 @@ export default async function EnglishGuidePage({ params }: { params: Promise<{ s
     author: { '@type': 'Organization', name: 'Pawside', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'Pawside', url: SITE_URL },
   }
+  // There is no English guide index yet, so the trail is home → this guide.
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Pawside', item: `${SITE_URL}/en` },
+      { '@type': 'ListItem', position: 2, name: guide.title, item: url },
+    ],
+  }
   return (
     <>
       <JsonLd data={article} />
+      <JsonLd data={crumbs} />
       <article>
         <section className="page-hero">
           <div className="wrap">
