@@ -30,4 +30,12 @@ describe('site SEO metadata', () => {
     const updated = page.match(/const UPDATED = '([\d-]+)'/)?.[1]
     expect(read('app/sitemap.ts')).toContain(`{ path: '/welcome/method', lastModified: '${updated}'`)
   })
+
+  it('gives every guide page, Chinese and English, a breadcrumb trail', () => {
+    for (const page of ['app/welcome/guides/[slug]/page.tsx', 'app/en/guides/[slug]/page.tsx']) {
+      const text = read(page)
+      expect(text, page).toMatch(/'@type': 'BreadcrumbList'/)
+      expect(text, page).toMatch(/<JsonLd data=\{crumbs\} \/>/)
+    }
+  })
 })
